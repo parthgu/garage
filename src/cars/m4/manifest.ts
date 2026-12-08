@@ -79,12 +79,10 @@ export const m4: CarManifest = {
   title: "M4",
   subtitle: "Competition xDrive",
   chassis: "G82",
-  edgeWord: "Competition",
   fullName: "BMW M4 Competition xDrive Coupe",
   modelYear: "2025",
   // length x width x height, metres (see docs/SOURCES.md)
   dimensions: [4.8, 1.89, 1.39],
-  description: "Twin-turbo straight-six, rear-biased all-wheel drive, carbon roof. Click the car to take it apart.",
   headline,
   overview,
   info,

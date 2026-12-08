@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { carBySlug, cars } from "@/cars";
 import { carMetadata } from "@/cars/metadata";
-import { Experience } from "@/components/Experience";
+import { Garage } from "@/components/Garage";
 
 /** Only the cars in the registry exist; anything else is a 404. */
 export const dynamicParams = false;
 
-/** One statically generated page per car in the registry. */
+/** One statically generated address per car in the registry. */
 export function generateStaticParams() {
   return cars.map((car) => ({ car: car.slug }));
 }
@@ -20,5 +20,6 @@ export async function generateMetadata({ params }: PageProps<"/[car]">): Promise
 export default async function Page({ params }: PageProps<"/[car]">) {
   const { car: slug } = await params;
   if (!carBySlug(slug)) notFound();
-  return <Experience slug={slug} />;
+  // the same page as the lineup, opened on this car
+  return <Garage initial={slug} />;
 }

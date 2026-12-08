@@ -1,3 +1,6 @@
 /** The project's public repository. */
 export const REPO = "https://github.com/parthgu/garage";
-export const SOURCES = `${REPO}/blob/main/docs/SOURCES.md`;
+/** The long form of the sources: every number, with the wording it was taken from. */
+export const SOURCES_DOC = `${REPO}/blob/main/docs/SOURCES.md`;
+
+export const SITE_TITLE = "Garage";

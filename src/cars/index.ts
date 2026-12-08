@@ -26,10 +26,10 @@ export function modelDirFor(car: CarManifest) {
 }
 
 // ---------------------------------------------------------------------------------
-// The car on show. A page shows exactly one car, and switching cars is a full page
-// load, so in the browser this is fixed for the life of the page. <Experience> sets
-// it before anything else renders. Code that also runs while prerendering (the DOM
-// components) must NOT read it - use `useCar()` from ./context there.
+// The car in the viewer. The store's `open` sets it, before anything renders, when a
+// car is picked from the lineup. Browser-only code (the 3D scene, event handlers) reads
+// it here; code that also runs while prerendering (the DOM components) must NOT - use
+// `useCar()` from ./context there.
 // ---------------------------------------------------------------------------------
 
 let current: CarManifest = defaultCar;
@@ -41,7 +41,7 @@ export function setCurrentCar(car: CarManifest) {
   partById = new Map(car.parts.map((p) => [p.id, p]));
 }
 
-/** The car on show - browser-only code (the 3D scene, event handlers, the store). */
+/** The car in the viewer - browser-only code (the 3D scene, event handlers, the store). */
 export function getCar() {
   return current;
 }

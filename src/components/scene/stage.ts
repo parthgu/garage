@@ -4,28 +4,26 @@
  * and by the DOM layers that move with the scene.
  */
 export const stage = {
-  /** 0 = hero pose, 1 = explore pose. Driven by the rig's transition tween. */
+  /** 0 = lineup, 1 = viewer. Driven by the rig's transition tween. */
   swoop: 0,
-  /** raw pointer position, -1..1 (x right, y up) */
-  pointer: { x: 0, y: 0 },
-  /** smoothed pointer used for parallax */
-  parallax: { x: 0, y: 0 },
-  /** decaying impulse from wheel/scroll input in the hero, -1..1 */
-  scroll: 0,
   /** smoothed exploded-view amount actually applied to the car, 0..1 */
   explode: 0,
   /** true while the user is dragging to orbit */
   dragging: false,
   /** true while a camera transition tween is running */
   transitioning: false,
-  /** bumps whenever car geometry moved (explode) so the baked shadow can refresh */
-  shadowVersion: 0,
+  /** lineup row under the pointer (or holding focus), -1 for none: its car edges forward */
+  row: -1,
+  /** the element the lineup scrolls in: the scene reads its position every frame */
+  scroller: null as HTMLElement | null,
+  /** asks the canvas for a frame; null until it has mounted */
+  invalidate: null as (() => void) | null,
 };
 
 /**
- * Called by the rig at the end of every rendered frame. DOM layers that follow
- * the scene (the giant word, the faded edge text) subscribe here, so they move
- * in the same frame as the canvas and - like it - do nothing while idle.
+ * Called at the end of every rendered frame. DOM layers that follow the scene
+ * (the lineup's words and rows) subscribe here, so they move in the same frame
+ * as the canvas and - like it - do nothing while idle.
  */
 export const frameListeners = new Set<() => void>();
 

@@ -251,7 +251,6 @@ const fragmentShader = /* glsl */ `
 
 export function Airflow() {
   const airflow = useGarage((s) => s.airflow);
-  const ready = useGarage((s) => s.ready);
   const reducedMotion = useGarage((s) => s.reducedMotion);
   const size = useThree((s) => s.size);
   const dpr = useThree((s) => s.viewport.dpr);
@@ -261,7 +260,8 @@ export function Airflow() {
   const [used, setUsed] = useState(false);
   if (airflow && !used) setUsed(true);
 
-  const geometry = useMemo(() => (ready && used && runtime.car ? buildGeometry(runtime.car) : null), [ready, used]);
+  // (mounted once per car in the viewer - see Scene - so `runtime.car` is the car it is for)
+  const geometry = useMemo(() => (used && runtime.car ? buildGeometry(runtime.car) : null), [used]);
 
   const material = useMemo(
     () =>

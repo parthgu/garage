@@ -4,8 +4,8 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { Color, DoubleSide, type Mesh, NoBlending, OrthographicCamera, ShaderMaterial, Vector2, WebGLRenderTarget } from "three";
 import { FULLSCREEN_VERTEX, FullscreenPass } from "./fullscreen";
-import { runtime } from "./runtime";
-import { LAYER_CAR, stage } from "./stage";
+import { type CarSlot, runtime } from "./runtime";
+import { LAYER_CAR } from "./stage";
 
 /**
  * Baked contact shadow - no realtime shadow maps anywhere.
@@ -14,6 +14,9 @@ import { LAYER_CAR, stage } from "./stage";
  * close each point is to the ground; that is blurred twice and laid on the
  * floor. It is re-baked only when the car's geometry actually moves (model
  * load, exploded-view scrubbing), never per frame.
+ *
+ * One per car, inside the car's group. Every car stands at the origin, so the
+ * others are hidden while this one is baked.
  */
 
 const WIDTH = 9.6; // metres along the car (X)
@@ -95,7 +98,7 @@ const floorMaterial = () =>
     toneMapped: false,
   });
 
-export function ContactShadow() {
+export function ContactShadow({ slot }: { slot: CarSlot }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const plane = useRef<Mesh>(null);
@@ -131,9 +134,11 @@ export function ContactShadow() {
 
   useFrame(() => {
     // the shadow belongs to the whole car: let it recede with the ghosting in inspect mode
-    r.material.uniforms.uOpacity.value = 0.78 - 0.56 * (runtime.car?.staticPart.ghost ?? 0);
-    if (baked.current === stage.shadowVersion) return;
-    baked.current = stage.shadowVersion;
+    r.material.uniforms.uOpacity.value = 0.78 - 0.56 * slot.bound.staticPart.ghost;
+    if (baked.current === slot.shadowVersion) return;
+    baked.current = slot.shadowVersion;
+    // (the render pass decides who is visible for every pass it draws, so nothing to restore)
+    for (const other of runtime.cars) if (other) other.group.visible = other === slot;
 
     const prevTarget = gl.getRenderTarget();
     const prevBackground = scene.background;

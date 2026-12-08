@@ -80,20 +80,16 @@ export interface CarManifest {
   slug: string;
   /** manufacturer, as shown in front of the name (e.g. "BMW") */
   make: string;
-  /** massive hero word */
+  /** the model word: giant behind the car in the lineup, small in the viewer's corner */
   title: string;
-  /** secondary hero lines */
+  /** the rest of the name, after the word */
   subtitle: string;
   chassis: string;
-  /** faded word running up the edge of the hero */
-  edgeWord: string;
   /** full descriptive name for small print / metadata */
   fullName: string;
   modelYear: string;
   /** overall size in metres: [length, width, height] - used to normalise models and frame cameras */
   dimensions: Vec3;
-  /** one or two sentences for the hero */
-  description: string;
   /**
    * The three headline numbers, the same three for every car and in this order:
    * acceleration, top speed, power. A figure the manufacturer never published is

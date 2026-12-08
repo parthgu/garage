@@ -10,7 +10,7 @@ const eslintConfig = defineConfig([
     // `useFrame` is to mutate cameras, materials and matrices every frame without going
     // through React. The React Compiler immutability rule doesn't model that (and this
     // project doesn't use the compiler), so it is off for the scene graph code only.
-    files: ["src/components/scene/**", "src/components/lineup/LineupScene.tsx"],
+    files: ["src/components/scene/**"],
     rules: { "react-hooks/immutability": "off" },
   },
   // Override default ignores of eslint-config-next.

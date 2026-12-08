@@ -34,7 +34,6 @@ export function InspectPanel() {
   const focus = useGarage((s) => s.focus);
   const mode = useGarage((s) => s.mode);
   const specs = useGarage((s) => s.specs);
-  const credit = useGarage((s) => s.credit);
   const inspect = useGarage((s) => s.inspect);
   const sheet = mode === "explore" && specs;
   const open = sheet || (mode === "inspect" && !!focus);
@@ -105,57 +104,11 @@ export function InspectPanel() {
 
             {!partId && (
               <p className="mt-6 text-[0.6875rem] leading-relaxed text-ink-soft">
-                Figures: BMW press material and the US EPA; every number is quoted in{" "}
-                <a
-                  className="underline underline-offset-2 hover:text-ink"
-                  href="https://github.com/parthgu/garage/blob/main/docs/SOURCES.md"
-                >
-                  the sources
+                Where every number comes from, and the credit for the 3D model:{" "}
+                <a className="underline underline-offset-2 hover:text-ink" href={`/sources#${car.slug}`}>
+                  Sources
                 </a>
                 .
-                {credit && (
-                  <>
-                    {" "}
-                    3D model:{" "}
-                    <a className="underline underline-offset-2 hover:text-ink" href={credit.url}>
-                      {credit.title}
-                    </a>{" "}
-                    by{" "}
-                    {credit.authorUrl ? (
-                      <a className="underline underline-offset-2 hover:text-ink" href={credit.authorUrl}>
-                        {credit.author}
-                      </a>
-                    ) : (
-                      credit.author
-                    )}
-                    {credit.basedOn && (
-                      <>
-                        , based on{" "}
-                        <a className="underline underline-offset-2 hover:text-ink" href={credit.basedOn.url}>
-                          {credit.basedOn.title}
-                        </a>{" "}
-                        by{" "}
-                        {credit.basedOn.authorUrl ? (
-                          <a className="underline underline-offset-2 hover:text-ink" href={credit.basedOn.authorUrl}>
-                            {credit.basedOn.author}
-                          </a>
-                        ) : (
-                          credit.basedOn.author
-                        )}
-                        {credit.basedOn.license !== credit.license && ` (${credit.basedOn.license})`}
-                      </>
-                    )}
-                    , licensed under{" "}
-                    {credit.licenseUrl ? (
-                      <a className="underline underline-offset-2 hover:text-ink" href={credit.licenseUrl}>
-                        {credit.license}
-                      </a>
-                    ) : (
-                      credit.license
-                    )}
-                    {credit.changes ? `; ${credit.changes}.` : "."}
-                  </>
-                )}
               </p>
             )}
           </div>

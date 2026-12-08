@@ -84,13 +84,10 @@ export const bmwM3GtrE46: CarManifest = {
   title: "M3",
   subtitle: "GTR",
   chassis: "E46",
-  edgeWord: "Homologation",
   fullName: "BMW M3 GTR (E46) road version",
   modelYear: "2001",
   // length x width x height, metres (see docs/SOURCES.md)
   dimensions: [4.617, 1.784, 1.345],
-  description:
-    "The road version of BMW's 2001 ALMS race car: a 4.0-litre V8 M3, built in a small series by BMW M. Click the car to take it apart.",
   headline,
   overview,
   info,

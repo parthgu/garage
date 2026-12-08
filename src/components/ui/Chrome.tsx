@@ -1,36 +1,21 @@
 "use client";
 
-import { useCar } from "@/cars/context";
 import { useGarage } from "@/state/store";
 import { Controls } from "./Controls";
 import { CornerLabel } from "./CornerLabel";
 import { DebugHud } from "./DebugHud";
-import { HeroOverlay } from "./HeroOverlay";
 import { InspectPanel } from "./InspectPanel";
-import { Loader } from "./Loader";
-import { Wordmark } from "./Wordmark";
 
-/** All DOM UI. Sits above the canvas; only the actual controls take pointer events. */
+/** The viewer's DOM UI. Sits above the canvas; only the actual controls take pointer events. */
 export function Chrome() {
-  const car = useCar();
   const mode = useGarage((s) => s.mode);
   const specs = useGarage((s) => s.specs);
   const back = useGarage((s) => s.back);
+  const inLineup = mode === "lineup";
   const panelOpen = mode === "inspect" || (mode === "explore" && specs);
 
   return (
     <div className="pointer-events-none absolute inset-0 z-20">
-      {/* the wordmark stays put in every mode (it steps aside for the panel on small screens) */}
-      <p
-        className={`absolute top-5 left-1/2 -translate-x-1/2 text-ink transition-opacity duration-300 sm:top-6 ${panelOpen ? "max-lg:opacity-0" : ""}`}
-      >
-        {/* back to the lineup, at this car's row (a fresh page, like every car) */}
-        <a href={`/#${car.slug}`} aria-label="Garage: all cars" className="pointer-events-auto block">
-          <Wordmark />
-        </a>
-      </p>
-
-      <HeroOverlay />
       <CornerLabel />
       <Controls />
       <InspectPanel />
@@ -38,10 +23,10 @@ export function Chrome() {
       <button
         type="button"
         onClick={back}
-        aria-label={panelOpen ? "Close the panel" : "Back to the start"}
-        tabIndex={mode === "hero" ? -1 : 0}
+        aria-label={panelOpen ? "Close the panel" : "Back to all cars"}
+        tabIndex={inLineup ? -1 : 0}
         className={`label pointer-events-auto absolute top-5 right-6 flex h-9 cursor-pointer items-center gap-3 rounded-full bg-ink pr-2.5 pl-4 text-paper-hi transition-[opacity,translate,background-color] duration-300 ease-snap hover:bg-ink/80 sm:top-6 sm:right-7 ${
-          mode === "hero" ? "pointer-events-none translate-x-3 opacity-0" : "opacity-100 delay-500"
+          inLineup ? "pointer-events-none translate-x-3 opacity-0" : "opacity-100 delay-500"
         }`}
       >
         <span>{panelOpen ? "Close" : "Back"}</span>
@@ -50,7 +35,6 @@ export function Chrome() {
         </kbd>
       </button>
 
-      <Loader />
       <DebugHud />
     </div>
   );

@@ -105,13 +105,6 @@ body {
   border-radius: 2px;
 }
 
-/* Going from the lineup to a car and back is a page load: let the two pages cross-fade. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,14 +1,9 @@
 "use client";
 
-import { createContext, useContext } from "react";
-import { defaultCar } from ".";
-import type { CarManifest } from "./types";
+import { useGarage } from "@/state/store";
+import { cars } from ".";
 
-const CarContext = createContext<CarManifest>(defaultCar);
-
-export const CarProvider = CarContext.Provider;
-
-/** The car this page shows. Safe in components that are prerendered. */
+/** The car in the viewer (or the one that was there last). Safe in components that are prerendered. */
 export function useCar() {
-  return useContext(CarContext);
+  return cars[useGarage((s) => s.active)];
 }

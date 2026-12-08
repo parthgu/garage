@@ -1,6 +1,6 @@
-import { Lineup } from "@/components/lineup/Lineup";
+import { Garage } from "@/components/Garage";
 
-/** The home page is the lineup: every car in the registry, each a link to its own page. */
+/** The home page is the lineup: every car in the registry. Picking one opens it in the viewer, on this same page. */
 export default function Page() {
-  return <Lineup />;
+  return <Garage />;
 }

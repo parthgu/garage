@@ -2,7 +2,7 @@
 
 import { useFrame, useThree } from "@react-three/fiber";
 import { useRef } from "react";
-import { useGarage } from "@/state/store";
+import { runtime } from "./runtime";
 
 /**
  * Keeps motion smooth by trading resolution for frame time.
@@ -18,7 +18,7 @@ const SLOW = 1 / 45;
 const FAST = 1 / 57;
 const STEP = 0.25;
 
-export function AdaptiveResolution({ ready = () => useGarage.getState().ready }: { ready?: () => boolean }) {
+export function AdaptiveResolution() {
   const setDpr = useThree((s) => s.setDpr);
   const s = useRef({ dpr: 0, max: 0, time: 0, frames: 0, fastRuns: 0, settle: 0 });
 
@@ -29,7 +29,7 @@ export function AdaptiveResolution({ ready = () => useGarage.getState().ready }:
       m.dpr = state.viewport.dpr;
     }
     // not part of a continuous run, or still loading / compiling shaders
-    if (dt > 0.1 || !ready()) {
+    if (dt > 0.1 || !runtime.cars.some(Boolean)) {
       m.time = m.frames = 0;
       return;
     }

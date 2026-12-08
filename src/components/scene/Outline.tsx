@@ -10,8 +10,8 @@ import { COLORS, LAYER_CAR, LAYER_OUTLINE } from "./stage";
 /**
  * Hover outline, the cheap way.
  *
- * No post-processing chain: the scene renders straight to the canvas as usual.
- * Only while a part is hovered do we draw two extra things - the hovered
+ * No post-processing chain: the scene renders straight to the canvas as usual
+ * (see ./Render). Only while a part is hovered do we draw two extra things - the hovered
  * part's silhouette into a mask (depth-tested against the rest of the car, so
  * hidden bits stay hidden), and one fullscreen triangle that turns the mask's
  * edge into a line. Works for any mesh, hard edges or not.
@@ -99,12 +99,10 @@ export function Outline() {
     [r],
   );
 
-  // priority 1 = this component owns the render call
+  // after the render pass (priority 1), over what it drew: the car in the viewer, alone
   useFrame(({ scene, camera }) => {
-    gl.render(scene, camera);
-
     const { hover, mode } = useGarage.getState();
-    if (!hover) return;
+    if (!hover || mode === "lineup") return;
 
     const layers = camera.layers.mask;
     const background = scene.background;
@@ -133,7 +131,7 @@ export function Outline() {
     gl.autoClear = true;
 
     r.pass.render(gl, null, false);
-  }, 1);
+  }, 1.5);
 
   return null;
 }

@@ -1,3 +1,6 @@
+/** type settings of the giant model words, and of the small copy of the word in the viewer's corner */
+export const WORD_STYLE = { fontWeight: 800, fontStretch: "75%", letterSpacing: "-0.02em" } as const;
+
 /**
  * Vertical metrics of the display face at its heaviest weight, as fractions of the
  * font size: the cap height, and where the baseline sits in a `line-height: 1` box.

@@ -1,20 +1,22 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { cars, modelDirFor } from "@/cars";
-import type { ModelCredit } from "@/cars/types";
-import { REPO, SOURCES } from "@/site";
-import { loadBinding } from "../scene/loadModel";
-import { WORD_STYLE } from "../ui/Backdrop";
-import { displayMetrics } from "../ui/displayMetrics";
-import { Wordmark } from "../ui/Wordmark";
-import { facing, lineupLayout, rowTravel } from "./layout";
-import { lineupFrame, lineupStage, PARALLAX_WORD, WORD_LAG } from "./stage";
-import { useLineup } from "./store";
+import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from "react";
+import { carBySlug, cars } from "@/cars";
+import { carTitle } from "@/cars/metadata";
+import { REPO, SITE_TITLE } from "@/site";
+import { useGarage } from "@/state/store";
+import { facing, lineupLayout, rowTravel } from "./lineup/layout";
+import { frameListeners, stage as sceneStage } from "./scene/stage";
+import { Chrome } from "./ui/Chrome";
+import { displayMetrics, WORD_STYLE } from "./ui/displayMetrics";
+import { Wordmark } from "./ui/Wordmark";
 
 // three.js needs a browser: the canvas is client-only and code-split from the shell
-const LineupScene = dynamic(() => import("./LineupScene"), { ssr: false });
+const Scene = dynamic(() => import("./scene/Scene"), { ssr: false });
+
+/** how far a word lags behind its row while it scrolls through the viewport, px per screen of travel */
+const WORD_LAG = 46;
 
 const two = (n: number) => String(n).padStart(2, "0");
 const smooth = (a: number, b: number, x: number) => {
@@ -47,17 +49,23 @@ interface Metrics {
 }
 
 /**
- * The home page: every car, one per row, alternating sides. Pick one to open its page.
+ * The whole site, on one page.
  *
- * The page scrolls natively, but nothing you see is in the scrolling flow: a stage is
- * pinned to the viewport and holds three layers, back to front -
+ * It opens on the lineup: every car, one per row, alternating sides. Picking one
+ * swoops the camera from that row into the 3D viewer - same canvas, same car - and
+ * the address becomes `/<slug>`. Opening `/<slug>` directly shows the lineup at
+ * that car's row and opens it as soon as its model has loaded.
+ *
+ * The lineup scrolls natively, but nothing you see is in the scrolling flow: a stage
+ * is pinned to the viewport and holds, back to front -
  *   1. the giant model words (DOM)
  *   2. the transparent WebGL canvas with the cars
- *   3. the rows themselves: one link per car, with its name and numbers (DOM)
- * - and all three are moved by the scroll position in the same frame. (Letting the DOM
+ *   3. the rows: one link per car, with its name and numbers (DOM)
+ *   4. the viewer's controls and panels (DOM; see ui/Chrome)
+ * - and 1 to 3 are moved by the scroll position in the same frame. (Letting the DOM
  * scroll natively under a pinned canvas would put the type a frame ahead of the cars.)
  */
-export function Lineup() {
+export function Garage({ initial }: { initial?: string }) {
   const scroller = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLDivElement>(null);
@@ -71,8 +79,9 @@ export function Lineup() {
   const [size, setSize] = useState({ w: 1440, h: 900, measured: false });
   const [metrics, setMetrics] = useState<Metrics | null>(null);
   const [hover, setHover] = useState(-1);
-  const [credits, setCredits] = useState<(ModelCredit | null)[]>([]);
-  const status = useLineup((s) => s.status);
+  const status = useGarage((s) => s.status);
+  const pending = useGarage((s) => s.pending);
+  const inLineup = useGarage((s) => s.mode === "lineup");
 
   const layout = lineupLayout(size.w, size.h);
   const total = layout.intro + cars.length * layout.rowH + layout.footer;
@@ -102,8 +111,8 @@ export function Lineup() {
   // ---- follow the scroll (and the canvas, frame for frame) ---------------------------
   useEffect(() => {
     const el = scroller.current!;
-    lineupStage.scroller = el;
-    let active = -1;
+    sceneStage.scroller = el;
+    let current = -1;
 
     const apply = () => {
       const scroll = el.scrollTop;
@@ -111,36 +120,30 @@ export function Lineup() {
       back.current!.style.transform = shift;
       front.current!.style.transform = shift;
 
-      // the words sit deeper than the cars: they follow the pointer less, and lag behind the scroll a little
-      const p = lineupStage.parallax;
+      // the words sit deeper than the cars: they lag behind the scroll a little
+      const still = useGarage.getState().reducedMotion;
       for (let i = 0; i < cars.length; i++) {
         const word = words.current[i];
-        if (!word) continue;
-        const lag = lineupStage.reducedMotion ? 0 : rowTravel(layout, i, scroll, size.h) * WORD_LAG;
-        word.style.transform = `translate3d(${-p.x * PARALLAX_WORD}px, ${p.y * PARALLAX_WORD * 0.3 + lag}px, 0)`;
+        if (word) word.style.transform = `translate3d(0, ${still ? 0 : rowTravel(layout, i, scroll, size.h) * WORD_LAG}px, 0)`;
       }
 
       // the row nearest the middle of the screen is the current one
       const middle = Math.round((scroll + size.h / 2 - layout.intro - layout.rowH / 2) / layout.rowH);
-      const current = Math.min(cars.length - 1, Math.max(0, middle));
-      if (current !== active) {
-        active = current;
-        if (counter.current) counter.current.textContent = two(current + 1);
+      const nearest = Math.min(cars.length - 1, Math.max(0, middle));
+      if (nearest !== current) {
+        current = nearest;
+        if (counter.current) counter.current.textContent = two(nearest + 1);
       }
       if (hint.current) hint.current.style.opacity = String(1 - smooth(8, 140, scroll));
       // models load a row ahead of the lowest row that has been on screen
-      useLineup.getState().setReach(Math.floor((scroll + size.h - layout.intro) / layout.rowH));
+      useGarage.getState().setReach(Math.floor((scroll + size.h - layout.intro) / layout.rowH));
     };
 
-    const onScroll = () => {
-      apply();
-      lineupStage.invalidate?.();
-    };
-    // Coming back from a car (`/#<slug>`) starts at that car's row; the browser's Back button
-    // returns to where the page was left. Once, as soon as the real size is known.
+    // Once, as soon as the real size is known: a car's own address starts at that car's row,
+    // and the browser's Back button returns to where the lineup was left.
     if (size.measured && !placed.current) {
       placed.current = true;
-      const row = cars.findIndex((car) => car.slug === decodeURIComponent(window.location.hash.slice(1)));
+      const row = cars.findIndex((car) => car.slug === initial);
       const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
       const left = navigation?.type === "back_forward" ? Number(read(SCROLL_KEY)) : NaN;
       if (row >= 0) el.scrollTop = layout.intro + row * layout.rowH - (size.h - layout.rowH) / 2;
@@ -148,52 +151,78 @@ export function Lineup() {
     }
     const onLeave = () => write(SCROLL_KEY, String(Math.round(el.scrollTop)));
 
+    const onScroll = () => {
+      apply();
+      sceneStage.invalidate?.();
+    };
     onScroll();
     window.addEventListener("pagehide", onLeave);
     el.addEventListener("scroll", onScroll, { passive: true });
-    lineupFrame.add(apply);
+    frameListeners.add(apply);
     return () => {
       window.removeEventListener("pagehide", onLeave);
       el.removeEventListener("scroll", onScroll);
-      lineupFrame.delete(apply);
-      lineupStage.scroller = null;
+      frameListeners.delete(apply);
+      sceneStage.scroller = null;
     };
     // `layout` is derived from `size`
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size]);
 
-  // ---- reduced motion; model credits ---------------------------------------------------
+  // ---- keys, reduced motion, and the address bar ------------------------------------
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onMotion = () => {
-      lineupStage.reducedMotion = mq.matches;
-      lineupStage.invalidate?.();
+    const store = useGarage.getState();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") useGarage.getState().back();
     };
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onMotion = () => useGarage.getState().setReducedMotion(mq.matches);
     onMotion();
-    mq.addEventListener("change", onMotion);
-    // the bindings are a few hundred bytes each: the credits do not wait for the models
-    let alive = true;
-    Promise.all(
-      cars.map((car) =>
-        loadBinding(modelDirFor(car)).then(
-          (b) => b.credit ?? null,
-          () => null,
-        ),
-      ),
-    ).then((all) => {
-      if (alive) setCredits(all);
+
+    // The address follows what is on screen (a car in the viewer is `/<slug>`, the lineup is `/`)...
+    const unsubscribe = useGarage.subscribe((s, prev) => {
+      if (s.mode === prev.mode && s.active === prev.active) return;
+      const car = s.mode === "lineup" ? null : cars[s.active];
+      const path = car ? `/${car.slug}` : "/";
+      if (window.location.pathname !== path) window.history.pushState(null, "", path);
+      document.title = car ? carTitle(car) : SITE_TITLE;
     });
+    // ...and Back / Forward put on screen what the address says.
+    const onPop = () => {
+      const s = useGarage.getState();
+      const index = cars.findIndex((car) => `/${car.slug}` === window.location.pathname);
+      if (index < 0) s.close();
+      else if (s.mode === "lineup") s.open(index);
+    };
+
+    // a car's own address: open it (as soon as its model is there)
+    const first = carBySlug(initial);
+    if (first) store.open(cars.indexOf(first));
+
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("popstate", onPop);
+    mq.addEventListener("change", onMotion);
     return () => {
-      alive = false;
+      unsubscribe();
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("popstate", onPop);
       mq.removeEventListener("change", onMotion);
     };
-  }, []);
+  }, [initial]);
 
-  // the canvas nudges the car of the row being pointed at
+  // the canvas edges the car of the row being pointed at forward
   useEffect(() => {
-    lineupStage.hover = hover;
-    lineupStage.invalidate?.();
+    sceneStage.row = hover;
+    sceneStage.invalidate?.();
   }, [hover]);
+
+  const pick = (e: MouseEvent, index: number) => {
+    // a new tab, a new window, a download: leave those to the browser
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    // not while another car is still on its way back to its row
+    if (!sceneStage.transitioning) useGarage.getState().open(index);
+  };
 
   const wordStyle = (i: number): CSSProperties => {
     const { x0, x1, hug, baseline, cap } = layout.word;
@@ -209,8 +238,14 @@ export function Lineup() {
     };
   };
 
+  // the lineup's own layers make way for the viewer, and come back once the car is nearly home
+  const fade = `transition-opacity duration-300 ${inLineup ? "opacity-100 delay-[700ms]" : "opacity-0"}`;
+
   return (
-    <main ref={scroller} className="paper fixed inset-0 overflow-x-hidden overflow-y-auto overscroll-none select-none">
+    <main
+      ref={scroller}
+      className={`paper fixed inset-0 overflow-x-hidden overscroll-none select-none ${inLineup ? "overflow-y-auto" : "overflow-y-hidden"}`}
+    >
       {/* `clip`, not `hidden`: this must not become a scroll container, or focusing a row would scroll it instead of the page */}
       <div
         ref={stage}
@@ -218,17 +253,31 @@ export function Lineup() {
       >
         {/* ---- header: stays put ---- */}
         <header className="pointer-events-none absolute inset-x-0 top-0 z-30">
-          <p className="label absolute top-7 left-6 text-ink-soft sm:top-8 sm:left-7" aria-hidden>
+          <p className={`label absolute top-7 left-6 text-ink-soft sm:top-8 sm:left-7 ${fade}`} aria-hidden>
             <span ref={counter} className="text-ink">
               01
             </span>{" "}
             / {two(cars.length)}
           </p>
+          {/* the wordmark is the way home from the viewer */}
           <p className="absolute top-5 left-1/2 -translate-x-1/2 text-ink sm:top-6">
-            <Wordmark />
+            <button
+              type="button"
+              onClick={() => useGarage.getState().close()}
+              aria-label="Garage: all cars"
+              tabIndex={inLineup ? -1 : 0}
+              className={inLineup ? "" : "pointer-events-auto cursor-pointer"}
+            >
+              <Wordmark />
+            </button>
           </p>
-          <nav className="absolute top-7 right-6 flex gap-5 max-sm:hidden sm:top-8 sm:right-7" aria-label="Project">
-            <a className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink" href={SOURCES}>
+          <nav
+            className={`absolute top-7 right-6 flex gap-5 max-sm:hidden sm:top-8 sm:right-7 ${fade}`}
+            aria-label="Project"
+            inert={!inLineup}
+          >
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a plain page; coming back is a fresh start */}
+            <a className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink" href="/sources">
               Sources
             </a>
             <a className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink" href={REPO}>
@@ -237,10 +286,10 @@ export function Lineup() {
           </nav>
         </header>
 
-        {/* Everything that scrolls fades out under the header, so its labels never sit on a black car. */}
-        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_1.25rem,black_6.5rem)]">
+        {/* In the lineup, everything that scrolls fades out under the header, so its labels never sit on a black car. */}
+        <div className={`absolute inset-0 ${inLineup ? "[mask-image:linear-gradient(to_bottom,transparent_1.25rem,black_6.5rem)]" : ""}`}>
           {/* ---- 1. the giant words, behind the canvas ---- */}
-          <div ref={back} className="pointer-events-none absolute inset-x-0 top-0 z-0 will-change-transform" aria-hidden>
+          <div ref={back} className={`pointer-events-none absolute inset-x-0 top-0 z-0 will-change-transform ${fade}`} aria-hidden>
             {cars.map((car, i) => (
               <div
                 key={car.slug}
@@ -257,19 +306,19 @@ export function Lineup() {
             ))}
           </div>
 
-          {/* ---- 2. the cars ---- */}
-          <div className="pointer-events-none absolute inset-0 z-10" aria-hidden>
-            <LineupScene />
+          {/* ---- 2. the cars. In the lineup the rows in front take the pointer; in the viewer the canvas does. ---- */}
+          <div className={`absolute inset-0 z-10 ${inLineup ? "pointer-events-none" : ""}`} aria-hidden>
+            <Scene />
           </div>
 
           {/* ---- 3. the rows: one link per car ---- */}
-          <div ref={front} className="absolute inset-x-0 top-0 z-20 will-change-transform">
+          <div ref={front} className={`absolute inset-x-0 top-0 z-20 will-change-transform ${fade}`} inert={!inLineup}>
             <h1 className="sr-only">Garage: choose a car</h1>
             <ol style={{ paddingTop: layout.intro }}>
               {cars.map((car, i) => {
                 const carLeft = facing(i) > 0;
                 const { x0, x1, top } = layout.caption;
-                // on wide screens the caption stands on the far side of the car and starts from its nose
+                // the caption stands on the far side of the car and starts from its nose
                 const alignLeft = carLeft;
                 const state = status[car.slug] ?? "idle";
                 return (
@@ -277,6 +326,7 @@ export function Lineup() {
                     <a
                       href={`/${car.slug}`}
                       className="group absolute inset-0 block -outline-offset-8"
+                      onClick={(e) => pick(e, i)}
                       onPointerEnter={(e) => e.pointerType !== "touch" && setHover(i)}
                       onPointerLeave={() => setHover(-1)}
                       onFocus={() => setHover(i)}
@@ -299,13 +349,14 @@ export function Lineup() {
                         >
                           <span className="text-ink-soft">{car.make}</span> {car.title} {car.subtitle}
                         </h2>
-                        {/* always in the same order, whichever side the caption is on */}
-                        <dl className="mt-4 flex gap-7">
+                        {/* the same three numbers for every car, always in the same order */}
+                        <dl className="mt-4 flex gap-7 text-left">
                           {car.headline.map((s) => (
                             <div key={s.label}>
                               <dd
                                 className="font-display text-[1.25rem] leading-none font-semibold whitespace-nowrap text-ink"
                                 style={{ fontStretch: "75%" }}
+                                title={s.note}
                               >
                                 {s.value}
                                 {s.unit && <span className="ml-1 text-[0.8125rem] font-medium text-ink/70">{s.unit}</span>}
@@ -331,7 +382,11 @@ export function Lineup() {
                           className="label absolute text-ink-soft"
                           style={{ top: layout.groundY - 34, [carLeft ? "left" : "right"]: layout.margin }}
                         >
-                          {state === "missing" ? "Model not in this build" : "Loading model"}
+                          {state === "missing"
+                            ? "Model not in this build"
+                            : pending === i
+                              ? "Opening as soon as it has loaded"
+                              : "Loading model"}
                         </p>
                       )}
                     </a>
@@ -341,47 +396,29 @@ export function Lineup() {
             </ol>
 
             <footer
-              className={`flex flex-col justify-end gap-1.5 px-6 pb-6 text-[0.625rem] leading-snug text-ink/45 sm:px-7 sm:pb-7`}
+              className="label flex flex-wrap items-end justify-between gap-x-8 gap-y-2 px-6 pb-6 text-[0.6875rem] text-ink-soft sm:px-7 sm:pb-7"
               style={{ height: layout.footer }}
             >
-              {credits.some(Boolean) && (
-                <p className="max-w-[60rem]">
-                  3D models:{" "}
-                  {cars.map((car, i) => {
-                    const credit = credits[i];
-                    if (!credit) return null;
-                    return (
-                      <span key={car.slug}>
-                        {car.make} {car.title} from{" "}
-                        <a className="underline decoration-ink/20 underline-offset-2 hover:text-ink" href={credit.url}>
-                          {credit.title}
-                        </a>{" "}
-                        by {credit.author}
-                        {credit.basedOn && (
-                          <>
-                            , based on{" "}
-                            <a className="underline decoration-ink/20 underline-offset-2 hover:text-ink" href={credit.basedOn.url}>
-                              {credit.basedOn.title}
-                            </a>{" "}
-                            by {credit.basedOn.author}
-                          </>
-                        )}{" "}
-                        ({credit.license}, modified).{" "}
-                      </span>
-                    );
-                  })}
-                </p>
-              )}
-              <p>Not affiliated with or endorsed by any manufacturer. Car names are used descriptively.</p>
+              <p>
+                3D models, licences and figures:{" "}
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a plain page; coming back is a fresh start */}
+                <a className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink" href="/sources">
+                  Sources
+                </a>
+              </p>
+              <p>Not affiliated with or endorsed by any manufacturer</p>
             </footer>
           </div>
         </div>
+
+        {/* ---- 4. the viewer's controls and panels ---- */}
+        <Chrome />
 
         {/* on narrow screens the next car already shows in this corner, and says it better */}
         <p
           ref={hint}
           className={`label pointer-events-none absolute right-6 bottom-6 z-30 flex items-center gap-3 text-ink-soft sm:right-7 sm:bottom-7 ${
-            layout.portrait ? "hidden" : ""
+            layout.portrait || !inLineup ? "hidden" : ""
           }`}
           aria-hidden
         >

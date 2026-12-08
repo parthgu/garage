@@ -88,13 +88,10 @@ export const porsche911Gt3Rs: CarManifest = {
   title: "911",
   subtitle: "GT3 RS",
   chassis: "992",
-  edgeWord: "GT3 RS",
   fullName: "Porsche 911 GT3 RS",
   modelYear: "2023",
   // length x width x height, metres (see docs/SOURCES.md)
   dimensions: [4.572, 1.9, 1.322],
-  description:
-    "A naturally aspirated flat-six that revs to 9,000 rpm, and a rear wing that stands taller than the roof. Click the car to take it apart.",
   headline,
   overview,
   info,
