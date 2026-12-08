@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { cars } from "@/cars";
 import type { CarManifest, ModelBinding, ModelCredit } from "@/cars/types";
 import { Wordmark } from "@/components/ui/Wordmark";
-import { REPO, SITE_TITLE, SOURCES_DOC } from "@/site";
+import { AUTHOR, REPO, SITE_TITLE, SOURCES_DOC } from "@/site";
 
 export const metadata: Metadata = {
   title: `${SITE_TITLE} - Sources`,
@@ -97,7 +97,7 @@ export default function Sources() {
         <p className="mt-6 max-w-[38rem] text-[0.9375rem] leading-relaxed text-ink-soft">
           The cars on this site are 3D models made by other people and shared under Creative Commons licences. Each is credited below, with
           its licence and what was changed. The figures come from the manufacturers&apos; own published material; the few that no
-          manufacturer published are estimates, marked with a ~ on the site and explained below.
+          manufacturer published are estimates, and say so below.
         </p>
 
         {cars.map((car, i) => {
@@ -170,6 +170,9 @@ export default function Sources() {
             Everything else
           </h2>
           <div className="space-y-4 text-[0.9375rem] leading-relaxed text-ink">
+            <p>
+              Made by <External href={AUTHOR.url}>{AUTHOR.name}</External>.
+            </p>
             <p>
               This is a non-commercial project: no ads, no sponsorship, nothing for sale. It is not affiliated with or endorsed by any
               manufacturer; car names are used descriptively.

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { cars, infoForPart, setCurrentCar } from "@/cars";
 import type { ModelCredit } from "@/cars/types";
 import { runtime } from "@/components/scene/runtime";
+import { stage } from "@/components/scene/stage";
 
 /**
  * lineup  - the home page: every car, one per row; scroll and pick one
@@ -42,7 +43,10 @@ interface GarageState {
   reach: number;
   reducedMotion: boolean;
 
-  /** lineup -> viewer. If the car's model is still loading, it opens when that has finished. */
+  /**
+   * Put a car in the viewer: from the lineup (the swoop), or in place of the car that is there.
+   * If its model is still loading, it opens when that has finished.
+   */
   open: (index: number) => void;
   /** straight back to the lineup, from anywhere */
   close: () => void;
@@ -76,7 +80,7 @@ export const useGarage = create<GarageState>((set, get) => ({
 
   open: (index) => {
     const car = cars[index];
-    if (!car || get().mode !== "lineup") return;
+    if (!car || (get().mode !== "lineup" && index === get().active)) return;
     const status = get().status[car.slug] ?? "idle";
     if (status === "missing" || !runtime.cars[index]) {
       // not there (yet): keep the wish, and make sure this car's model is being loaded
@@ -86,6 +90,8 @@ export const useGarage = create<GarageState>((set, get) => ({
     // the viewer's code reads the car on show imperatively: make it this one before anything renders
     setCurrentCar(car);
     runtime.car = runtime.cars[index]!.bound;
+    // a car swapped in for another starts in one piece, whatever the last one was doing
+    if (get().mode !== "lineup") stage.explode = 0;
     set({ mode: "explore", active: index, pending: null, focus: null, hover: null, explode: 0, airflow: false, specs: false });
   },
   close: () => set(lineup),

@@ -4,3 +4,6 @@ export const REPO = "https://github.com/parthgu/garage";
 export const SOURCES_DOC = `${REPO}/blob/main/docs/SOURCES.md`;
 
 export const SITE_TITLE = "Garage";
+
+/** Who made the site. */
+export const AUTHOR = { name: "Parth Gupta", url: "https://github.com/parthgu" };

@@ -1,6 +1,7 @@
 "use client";
 
 import { useGarage } from "@/state/store";
+import { CarMenu } from "./CarMenu";
 import { Controls } from "./Controls";
 import { CornerLabel } from "./CornerLabel";
 import { DebugHud } from "./DebugHud";
@@ -20,20 +21,27 @@ export function Chrome() {
       <Controls />
       <InspectPanel />
 
-      <button
-        type="button"
-        onClick={back}
-        aria-label={panelOpen ? "Close the panel" : "Back to all cars"}
-        tabIndex={inLineup ? -1 : 0}
-        className={`label pointer-events-auto absolute top-5 right-6 flex h-9 cursor-pointer items-center gap-3 rounded-full bg-ink pr-2.5 pl-4 text-paper-hi transition-[opacity,translate,background-color] duration-300 ease-snap hover:bg-ink/80 sm:top-6 sm:right-7 ${
-          inLineup ? "pointer-events-none translate-x-3 opacity-0" : "opacity-100 delay-500"
+      {/* top right: another car, or back */}
+      <div
+        inert={inLineup}
+        className={`absolute top-5 right-6 flex items-center gap-2 transition-[opacity,translate] duration-300 ease-snap sm:top-6 sm:right-7 ${
+          inLineup ? "translate-x-3 opacity-0" : "opacity-100 delay-500"
         }`}
       >
-        <span>{panelOpen ? "Close" : "Back"}</span>
-        <kbd className="rounded-full border border-paper-hi/30 px-2 py-1 font-display text-[0.625rem] leading-none tracking-wider max-sm:hidden">
-          Esc
-        </kbd>
-      </button>
+        {/* (not over an open panel: that corner is the panel's own) */}
+        {!panelOpen && <CarMenu variant="pill" />}
+        <button
+          type="button"
+          onClick={back}
+          aria-label={panelOpen ? "Close the panel" : "Back to all cars"}
+          className="label pointer-events-auto flex h-9 cursor-pointer items-center gap-3 rounded-full bg-ink pr-2.5 pl-4 text-paper-hi transition-colors duration-300 hover:bg-ink/80"
+        >
+          <span>{panelOpen ? "Close" : "Back"}</span>
+          <kbd className="rounded-full border border-paper-hi/30 px-2 py-1 font-display text-[0.625rem] leading-none tracking-wider max-sm:hidden">
+            Esc
+          </kbd>
+        </button>
+      </div>
 
       <DebugHud />
     </div>

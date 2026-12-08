@@ -4,10 +4,11 @@ import dynamic from "next/dynamic";
 import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from "react";
 import { carBySlug, cars } from "@/cars";
 import { carTitle } from "@/cars/metadata";
-import { REPO, SITE_TITLE } from "@/site";
+import { AUTHOR, REPO, SITE_TITLE } from "@/site";
 import { useGarage } from "@/state/store";
 import { facing, lineupLayout, rowTravel } from "./lineup/layout";
 import { frameListeners, stage as sceneStage } from "./scene/stage";
+import { CarMenu } from "./ui/CarMenu";
 import { Chrome } from "./ui/Chrome";
 import { displayMetrics, WORD_STYLE } from "./ui/displayMetrics";
 import { Wordmark } from "./ui/Wordmark";
@@ -192,7 +193,7 @@ export function Garage({ initial }: { initial?: string }) {
       const s = useGarage.getState();
       const index = cars.findIndex((car) => `/${car.slug}` === window.location.pathname);
       if (index < 0) s.close();
-      else if (s.mode === "lineup") s.open(index);
+      else s.open(index);
     };
 
     // a car's own address: open it (as soon as its model is there)
@@ -209,6 +210,23 @@ export function Garage({ initial }: { initial?: string }) {
       mq.removeEventListener("change", onMotion);
     };
   }, [initial]);
+
+  // While a car is in the viewer the lineup stays at that car's row, so that going back lands
+  // where the car belongs - whichever way it was opened (a row, the menu, another car). Moved
+  // once the lineup is out of sight: the swoop starts from the row as it was.
+  const active = useGarage((s) => s.active);
+  useEffect(() => {
+    if (inLineup || !size.measured) return;
+    const still = useGarage.getState().reducedMotion;
+    const id = window.setTimeout(
+      () => {
+        const row = lineupLayout(size.w, size.h);
+        if (scroller.current) scroller.current.scrollTop = row.intro + active * row.rowH - (size.h - row.rowH) / 2;
+      },
+      still ? 0 : 1150,
+    );
+    return () => window.clearTimeout(id);
+  }, [inLineup, active, size]);
 
   // the canvas edges the car of the row being pointed at forward
   useEffect(() => {
@@ -259,8 +277,8 @@ export function Garage({ initial }: { initial?: string }) {
             </span>{" "}
             / {two(cars.length)}
           </p>
-          {/* the wordmark is the way home from the viewer */}
-          <p className="absolute top-5 left-1/2 -translate-x-1/2 text-ink sm:top-6">
+          {/* the wordmark is the way home from the viewer (on a phone it makes room there for the Cars and Back buttons) */}
+          <p className={`absolute top-5 left-1/2 -translate-x-1/2 text-ink sm:top-6 ${inLineup ? "" : "max-sm:hidden"}`}>
             <button
               type="button"
               onClick={() => useGarage.getState().close()}
@@ -271,16 +289,13 @@ export function Garage({ initial }: { initial?: string }) {
               <Wordmark />
             </button>
           </p>
-          <nav
-            className={`absolute top-7 right-6 flex gap-5 max-sm:hidden sm:top-8 sm:right-7 ${fade}`}
-            aria-label="Project"
-            inert={!inLineup}
-          >
+          <nav className={`absolute top-7 right-6 flex items-center gap-5 sm:top-8 sm:right-7 ${fade}`} aria-label="Site" inert={!inLineup}>
+            <CarMenu variant="text" />
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a plain page; coming back is a fresh start */}
-            <a className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink" href="/sources">
+            <a className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink max-sm:hidden" href="/sources">
               Sources
             </a>
-            <a className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink" href={REPO}>
+            <a className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink max-sm:hidden" href={REPO}>
               GitHub
             </a>
           </nav>
@@ -358,7 +373,6 @@ export function Garage({ initial }: { initial?: string }) {
                                 style={{ fontStretch: "75%" }}
                                 title={s.note}
                               >
-                                {s.estimate && <span className="mr-0.5 font-medium text-ink/70">~</span>}
                                 {s.value}
                                 {s.unit && <span className="ml-1 text-[0.8125rem] font-medium text-ink/70">{s.unit}</span>}
                               </dd>
@@ -400,13 +414,21 @@ export function Garage({ initial }: { initial?: string }) {
               className="label flex flex-wrap items-end justify-between gap-x-8 gap-y-2 px-6 pb-6 text-[0.6875rem] text-ink-soft sm:px-7 sm:pb-7"
               style={{ height: layout.footer }}
             >
-              <p>
-                3D models, licences and figures:{" "}
-                {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a plain page; coming back is a fresh start */}
-                <a className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink" href="/sources">
-                  Sources
-                </a>
-              </p>
+              <div className="space-y-2.5">
+                <p>
+                  Made by{" "}
+                  <a className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink" href={AUTHOR.url}>
+                    {AUTHOR.name}
+                  </a>
+                </p>
+                <p>
+                  3D models, licences and figures:{" "}
+                  {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a plain page; coming back is a fresh start */}
+                  <a className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink" href="/sources">
+                    Sources
+                  </a>
+                </p>
+              </div>
               <p>Not affiliated with or endorsed by any manufacturer</p>
             </footer>
           </div>

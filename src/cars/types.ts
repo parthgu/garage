@@ -34,7 +34,7 @@ export interface Spec {
   unit?: string;
   /** small print shown under the value (conditions, options) */
   note?: string;
-  /** not a published figure but a best estimate: shown with a "~" in front, and explained in `note` */
+  /** not a published figure but a best estimate: shown like any other number, and declared on the Sources page */
   estimate?: boolean;
   /** id of the entry in docs/SOURCES.md that this number was verified against */
   source: string;

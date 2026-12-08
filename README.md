@@ -44,7 +44,7 @@ Append `?debug` to the URL for a small performance read-out (frame time, draw ca
 - `src/components/Garage.tsx` — the **whole site on one page**. The lineup scrolls natively, but everything you see sits in a stage pinned to the viewport: the giant words, the canvas, the rows of links and the viewer's controls. The words and rows are moved by the scroll position in the same frame as the canvas, so the type and the cars never drift apart. `/` and `/<slug>` both render it; picking a car changes the address with `history.pushState`, not a page load.
 - `src/components/scene/` — the 3D scene on **one transparent canvas**, shared by the lineup and the viewer. Every car stands at the origin; `Render.tsx` draws a frame as a series of passes, each showing one car through one camera (a lineup row's, with the picture shifted to where the row is, or the viewer's). `poses.ts` has those cameras, `Rig.tsx` tweens between them and handles orbiting. Also here: car loading/binding, ground ring + floor reflection, baked contact shadows, hover outline, airflow. Models load one at a time, a row ahead of the scroll.
 - `src/components/lineup/layout.ts` — where everything in a lineup row goes, shared by the canvas and the DOM.
-- `src/components/ui/` — the viewer's DOM: corner label, controls, inspect / spec panel.
+- `src/components/ui/` — the viewer's DOM: corner label, controls, inspect / spec panel; and the Cars dropdown that both headers share.
 - `src/app/sources/` — the **Sources page**: each 3D model with its author, licence and what was changed (from its `binding.json`), and the documents the figures come from (read from `docs/SOURCES.md` at build time).
 - `scripts/` — model tooling (Blender split scripts, glTF-Transform optimiser, inspector).
 
