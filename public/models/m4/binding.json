@@ -1,5 +1,5 @@
 {
-  "name": "BMW M4 (G82) wide-body - \"BMW M4 Widebody Modified\" by VTDAT23, based on \"BMW M4 Modified Widebody @knitro_builds\" by keyframesvisual (knitro_builds); CC-BY-4.0, modified",
+  "name": "BMW M4 (G82) wide-body - \"BMW M4 Modified Widebody\" by VTX (credits \"BMW M4 Modified Widebody @knitro_builds\"); CC-BY-NC-SA-4.0, modified",
   "file": "car.glb",
   "forward": "+z",
   "defaultRole": "trim",
@@ -8,12 +8,12 @@
   },
   "doubleSided": true,
   "credit": {
-    "title": "BMW M4 Widebody Modified",
-    "author": "VTDAT23",
-    "license": "CC-BY-4.0",
-    "url": "https://sketchfab.com/3d-models/bmw-m4-widebody-modified-c6870c570283466ba7948bfbb814ba2f",
-    "authorUrl": "https://sketchfab.com/VTDAT23",
-    "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+    "title": "BMW M4 Modified Widebody",
+    "author": "VTX",
+    "license": "CC-BY-NC-SA-4.0",
+    "url": "https://sketchfab.com/3d-models/bmw-m4-modified-widebody-61b1259b14ae4840ba1b0e9d819e60c1",
+    "authorUrl": "https://sketchfab.com/VTX_car",
+    "licenseUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
     "basedOn": {
       "title": "BMW M4 Modified Widebody @knitro_builds",
       "author": "keyframesvisual (knitro_builds)",
@@ -21,6 +21,6 @@
       "url": "https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8",
       "authorUrl": "https://sketchfab.com/keyframesvisual"
     },
-    "changes": "modified: repainted, split into parts, simplified and compressed"
+    "changes": "modified: repainted, split into parts, simplified and compressed; this adaptation is also CC-BY-NC-SA-4.0"
   }
 }
