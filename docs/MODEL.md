@@ -5,6 +5,7 @@
 Contents:
 
 1. [The M4 model](#the-m4-model) — source, licence, what the pipeline does, how to rebuild it
+   - [The Mercedes-AMG GT4 model](#the-mercedes-amg-gt4-model) — CC-BY-NC-SA, so built locally and not committed
 2. [Candidates](#candidates) — the earlier research: what else exists, and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app) — folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -75,6 +76,57 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-m4.sh
 ```
 
 Known rough edges, all in `classify()` / `split_faces()` in `build_m4.py` if they want refining: the bumper / front-fender seam is a straight cut at one station rather than the real shut line; the door inner frames stay with the body (only the door skin, handle and door card move); the rear quarter panels are part of the body.
+
+---
+
+## The Mercedes-AMG GT4 model
+
+|                 |                                                                                                                                                                            |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model           | ["Mercedes AMG GT4 \| www.vecarz.com"](https://sketchfab.com/3d-models/mercedes-amg-gt4-wwwvecarzcom-27ca7f92ae284ec58962e1b5e34deb65) — the GT4-class race car            |
+| Author          | vecarz ([sketchfab.com/heynic](https://sketchfab.com/heynic))                                                                                                              |
+| Licence         | [**CC-BY-NC-SA-4.0**](http://creativecommons.org/licenses/by-nc-sa/4.0/) — NonCommercial, ShareAlike                                                                       |
+| Source file     | glTF download: 645 nodes, 151 meshes, 61 materials, 49 textures, 351,426 triangles, 39 MB                                                                                  |
+| Built           | `public/models/local/mercedes-amg-gt4/car.glb` (**2.24 MB**, 241,890 triangles, 83 mesh nodes, 4 textures) — **git-ignored, not committed**                                |
+| In the repo     | `public/models/mercedes-amg-gt4/binding.json` (its `file` points at the git-ignored GLB), `scripts/build-mercedes-amg-gt4.sh`, `scripts/blender/build_mercedes_amg_gt4.py` |
+| Not in the repo | the raw download (`public/models/local/mercedes-amg-gt4/src/`) and the built GLB                                                                                           |
+
+Required credit (also in the README, `docs/SOURCES.md` and the site UI), copied from the download's `license.txt`:
+
+> This work is based on "Mercedes AMG GT4 | www.vecarz.com" (https://sketchfab.com/3d-models/mercedes-amg-gt4-wwwvecarzcom-27ca7f92ae284ec58962e1b5e34deb65) by vecarz (https://sketchfab.com/heynic) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/). Modified: repainted black metallic (livery included), sponsor stickers removed, split into parts, simplified and compressed.
+
+### Why the GLB is not committed
+
+This is the only model in the repo that is not CC-BY/CC0. NonCommercial means the site must stay non-commercial while it shows this car; ShareAlike means our optimised GLB is a derivative that may only be shared under CC-BY-NC-SA-4.0 too. So, unlike the M4, the GLB is **built locally** into the git-ignored `public/models/local/mercedes-amg-gt4/` and only the scripts, binding, manifest and docs are committed. On a machine (or a deploy) that has not built it, the `/mercedes-amg-gt4` page stays up and says "model unavailable". If the owner later decides to commit it, it must be labelled CC-BY-NC-SA-4.0 with the credit above, and the site must remain non-commercial.
+
+### A note on provenance
+
+As with the M4, worth having on file. The download's internal names look like a racing-simulator car rather than an original modelling job: Portuguese part names (`ESCAPAMENTO` exhaust, `MANGUEIRAS` hoses, `BATENTE` door jamb, `RADIADOR`), sim-style cockpit assets (`RPMLED_*`, `RPMBAR_*`, `DISPLAY_RACELOGIC`, `sas_driver_info`, `LUMIRANK`), a buckled and an unbuckled set of belts, and a real team livery. The Sketchfab description credits another user ("credit [MattDoesBlender]") but links to an unrelated McMurtry model. None of this proves anything, but it means the uploader's right to license the geometry is unverified. Another reason, besides NC-SA, to keep the GLB out of the public repo; the owner should weigh it before ever publishing the built model.
+
+### What the pipeline does
+
+`scripts/build-mercedes-amg-gt4.sh` runs the same two steps as the M4:
+
+1. **`scripts/blender/build_mercedes_amg_gt4.py`** (headless Blender), written from `inspect_source.py`'s output:
+   - The painted body is **one connected shell** — hood, bumpers, fenders, roof and hatch are welded together, so connected islands cannot separate them. But the livery is unwrapped panel by panel, so the shell is split along its **UV seams** (which follow the real shut lines) and each UV island is classified by position (`classify_panel`). Doors, mirrors (split off the door skin), wheels, brakes, lamps and glass come as separate meshes or islands and are classified like the M4 (`classify`, `part_at`).
+   - Materials become **roles**. The livery — sponsor logos, race number, stripes — is all in the paint texture, so it simply goes black with the `paint` role; the tyre sidewall branding goes with the `tire` role. The wing is `carbon`; splitter and diffuser are `trim`.
+   - Dropped: the race-number light boxes, the second (unbuckled) set of seat belts, the inner copies of the glass, and two third-party stickers that are separate geometry (a yellow window marker and a fuel-filler sticker).
+   - **Kept with their original look** (`keep_*`): the chrome **star** on the hatch and chrome **AMG** letters in the grille, the **star in the grille** and the **"Mercedes-Benz" laurel badge** on the nose and the **AMG sun strip**. The grille star is drawn in the 4K livery texture and the other textured badges sit on a shared decal sheet, so the script **crops each badge's region into its own small texture** and remaps its UVs: the GLB carries none of the sponsor artwork.
+   - The interior (cage, wiring, switch panels, devices) is scenery only: one `body__interior` node with the `interior` role, so its third-party device labels are not shown.
+2. **`scripts/optimize-model.mjs`**. Nearly half the source is the race interior (167k triangles); it is simplified to 15%. Rims go to 45%, black hardware to 60–70%. Painted panels, glass and lamps are left untouched (the glossy black metallic paint shows any faceting).
+
+### Building it
+
+```bash
+# 1. download the glTF from Sketchfab (needs a free account: "Autoconverted format (glTF)")
+#    and unzip it to public/models/local/mercedes-amg-gt4/src/   (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-mercedes-amg-gt4.sh
+#    -> public/models/local/mercedes-amg-gt4/car.glb, then prints the binding check
+# 3. pnpm dev and open /mercedes-amg-gt4
+```
+
+Known rough edges: the rear quarter panels and side skirts stay with the body; the door glass moves with the door (there are no separate `glass_side_*` parts); the hatch's UV islands are grouped by a position test (`decklid`), so a shut line there is approximate. Coordinates in the script are the model's own units (nose to −Y, the car's right to −X, ~4.02 units long).
 
 ---
 
