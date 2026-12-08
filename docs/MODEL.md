@@ -32,7 +32,7 @@ Contents:
 
 CC-BY-NC-SA-4.0 has three conditions, and all three bind this repo:
 
-- **Attribution (BY).** The credit below appears in the README, `docs/SOURCES.md`, and the site UI (the hero footer and the inspect panel, both from `binding.json`'s `credit`). The first sentence is the `license.txt` line verbatim. The second credits the CC-BY model VTX names.
+- **Attribution (BY).** The credit below appears in the README, `docs/SOURCES.md`, and the site UI (the Sources page, `/sources`, from `binding.json`'s `credit`). The first sentence is the `license.txt` line verbatim. The second credits the CC-BY model VTX names.
 - **NonCommercial (NC).** No commercial use of the model or of anything built from it. The owner has confirmed the site is non-commercial: no ads, no sponsorship, no paid features. If that ever changes, this model has to go first.
 - **ShareAlike (SA).** Our `car.glb` is an adaptation (repainted, split, simplified), so it is distributed under CC-BY-NC-SA-4.0 too, and the credit says so. This applies to the model file only. The code and the rest of the repo are unaffected.
 
@@ -276,7 +276,7 @@ The real BMW M3 GTR road version (2001) is the street-legal twin of BMW's ALMS r
 |            | Source                    | Built                                         |
 | ---------- | ------------------------- | --------------------------------------------- |
 | Triangles  | 78,982                    | 106,868 (back faces added; cabin, calipers ½) |
-| Draw calls | —                         | ~220 in the hero with shadows (`?debug`)      |
+| Draw calls | —                         | ~220 with shadows (`?debug`)                  |
 | File size  | 14 MB (glTF + bin + PNGs) | 1.24 MB                                       |
 
 Parts: the same ids as the M4 where the car has the part (`hood`, `grille`, `bumper_front/rear`, `fender_fl/fr`, `door_l/r`, `mirror_l/r`, `gill_l/r`, `wheel_*`, `brake_*`, `headlight_l/r`, `taillight_l/r`, `roof`, `decklid`, `exhaust`, `glass_*`), plus **`wing`**; there is no `diffuser` (the rear bumper runs down to the tailpipes, and its small vents stay with it). The inner halves of the taillights are on the decklid, as on the real E46 coupe.
@@ -414,7 +414,7 @@ At load time (`src/components/scene/bindModel.ts`) the model is rotated so its n
 
   "doubleSided": false, // true: role materials render both faces (for single-surface panels authored double-sided)
 
-  // shown in the hero footer and the inspect panel. `basedOn` is for remixes: CC-BY needs both credited.
+  // shown on the Sources page (/sources). `basedOn` is for remixes: CC-BY needs both credited.
   "credit": {
     "title": "…",
     "author": "…",

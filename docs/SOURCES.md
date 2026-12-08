@@ -1,6 +1,6 @@
 # Sources
 
-Everything factual on the site — every number in the hero, the spec sheet and the inspect panels — comes from the sources below. In the code each spec carries a `source` id (`src/cars/m4/info.ts`) that points at an entry here. **Nothing is filled in from memory**; where BMW publishes no figure, the site says nothing (see [Not published](#not-published--deliberately-left-out)).
+Everything factual on the site — every number in the lineup, the spec sheet and the inspect panels — comes from the sources below. In the code each spec carries a `source` id (`src/cars/m4/info.ts`) that points at an entry here. **Nothing is filled in from memory**; where BMW publishes no figure, the site says nothing (see [Not published](#not-published--deliberately-left-out)).
 
 Car: **2025 BMW M4 Competition xDrive Coupe** (G82, LCI), **US specification**.
 

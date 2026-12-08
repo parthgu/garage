@@ -1,6 +1,6 @@
 # Garage — Design & Build Brief
 
-A for-fun website where you look at a sports car, click it, and explore how it's put together. First (and only, for now) car: **2025 BMW M4 Competition xDrive (G82, LCI)**. Later: other sports cars (Porsche, Mercedes, …) using the same experience as a template.
+A for-fun website where you pick a sports car from a lineup, and explore how it's put together. It started with one car, the **2025 BMW M4 Competition xDrive (G82, LCI)**; the others (Porsche, Mercedes, …) use the same experience as a template.
 
 This brief is the source of truth. If something here turns out to be impossible or a bad idea, say so in the PR description and propose an alternative rather than silently diverging.
 
@@ -8,38 +8,29 @@ This brief is the source of truth. If something here turns out to be impossible 
 
 ## 1. The experience
 
-### Act 0 — Lineup (home page)
-- The home page shows **every car**, one per row, and you scroll through them to choose one. Clicking a row opens that car's page (Act 1 onwards).
+### Act 1 — Lineup (home page)
+- The site opens on **every car**, one per row, and you scroll through them to choose one.
 - The cars **alternate sides**: the first stands on the left with its nose pointing right, the next on the right with its nose pointing left, and so on. Each is cropped by its edge of the screen, so only the **front half of the car, in side profile**, is on screen.
-- **Giant model word behind the car**, as in the hero, but off to the other side of the row: its near end is tucked behind the nose, the rest stands clear so it can be read.
-- Next to it, small: the row number, year and chassis, the car's name, its three headline numbers and the way in.
-- Same look as the rest of the site (section 2): monochrome paper, black metallic cars, contact shadow and soft floor reflection. Every car is drawn at the same scale.
-- It is still **one canvas**, rendered on demand: it draws only while the page scrolls or the pointer moves.
-- Parallax as in the hero: the words follow the pointer less than the cars, and lag a little behind the scroll; each car rolls forward slightly as its row passes.
+- **Monochrome.** Off-white / very light-grey background, near-black type, light-grey secondary tones. No accent colour and no coloured stripes: the black cars are the only heavy dark masses.
+- **Giant model word behind the car** (e.g. `M4`), set in the display face, a light-grey tone so it never competes with the car. It stands on the other side of the row: its near end is tucked behind the nose, the rest stands clear so it can be read.
+- Next to it, small: the row number, year and chassis, the car's name, and the three headline numbers. **Every car shows the same three, in the same order: acceleration, top speed, power.** Verified numbers only (`docs/SOURCES.md`); a figure the manufacturer never published is a dash, not a guess.
+- **Under each car:** a baked contact shadow and a soft floor reflection. Every car is drawn at the same scale.
+- **Minimal header:** a small `garage` wordmark and very few nav items. Credits and sources are **one link to a Sources page** (`/sources`: each model with its author, licence and changes, and the documents the figures come from), not a block of small print.
+- **Motion comes from the scroll only**: the words lag a little behind their rows and each car rolls forward slightly as its row passes. **No pointer parallax** (tried, and the owner did not like it).
 - A car whose model is not in the build keeps its row (word, name, numbers, link) and says so.
-
-### Act 1 — Hero (side profile)
-- The car, side-on, in a single full-viewport WebGL canvas.
-- **Monochrome.** Off-white / very light-grey background, near-black type, light-grey secondary tones. No accent colour and no coloured stripes: the black car is the only heavy dark mass. (If any stripe/ribbon shape is used, it is a subtle light-grey tone, never a colour.)
-- **Giant model word behind the car** (e.g. `M4`), set in the display face; the car overlaps its lower part. It is a light-grey tone, not black, so it never competes with the car.
-- **Faded giant vertical text** along the left edge in light grey (e.g. `COMPETITION`), cropped by the viewport.
-- **Right edge: small rotated labels**, and they are functional — `Explore`, `Exploded view`, `Airflow`, `Specs`.
-- **Under the car:** a soft floor reflection / contact shadow and a **thin elliptical ground ring**.
-- **Bottom row:** car name + short description, and three stat cards (e.g. 0–60, top speed, hp) as subtle light-grey / translucent cards — verified numbers only (`docs/SOURCES.md`). A small pill/tag (e.g. `2025 · G82`). No colour-swatch dots (the car is always black).
-- **Minimal header:** a small `garage` wordmark and very few nav items.
-- **Parallax** on pointer move (and subtly on scroll), back → front: vertical faded text (slowest), giant model word, car + ring, UI. Depth is the point.
-- **Logos.** The car's own brand marks are allowed: the badges on the car itself stay (see section 2), and the car brand's own logo (e.g. the BMW roundel, M logo) may be used in the UI if it helps the design. **Still out:** the F1 logo, Red Bull, and any other third-party logo. Text names of the car are fine.
+- **Logos.** The car's own brand marks are allowed: the badges on the car itself stay (see section 2), and the car brand's own logo may be used in the UI if it helps the design. **Still out:** the F1 logo, Red Bull, and any other third-party logo. Text names of the car are fine.
 
 #### Typography
 - **Display:** [Saira](https://fonts.google.com/specimen/Saira) (variable, with its width axis, via `next/font`) — tall, narrow, monoline, squared-off letterforms with rounded-rectangle curves; slightly technical / motorsport. Used for the giant model word (a heavier weight of the same family), the faded edge text, the side labels and headings. Chosen over Rajdhani (runner-up) and Oxanium.
 - **Body:** a neutral small sans (Inter) for running text and stat descriptions.
 - Optional: a small checkered-square motif in the `garage` wordmark, black/grey only.
 
-### Act 2 — The swoop (click the car)
-- Clicking the car animates the camera in ~0.8–1.0s (eased, snappy) from side profile to a **top-down** view.
-- It must be **one continuous scene** — the hero car IS the 3D model, so the transition is a camera move, not an image swap.
-- The huge type collapses into a small corner label. The **ground ring carries over**: the thin ellipse under the car in the hero becomes the orbit / ground ring of the top-down view, so the swoop feels continuous.
-- `Esc` / a back control returns to the hero with the reverse animation.
+### Act 2 — The swoop (pick a car)
+- Clicking a row takes you **straight into the 3D viewer**: no intermediate screen, no second click. The camera animates in about a second (eased, snappy) from that row's side profile to the viewer's opening view.
+- It must be **one continuous scene**: the car in the lineup IS the car in the viewer, on the same canvas, so the transition is a camera move, not a page change or an image swap. The other rows slide away and the lineup's type fades.
+- **Opening view: a front three-quarter**, at a natural standing height, from the side the car showed in the lineup. A car from the left of the lineup (seen from its right) is approached with its **front-right headlight nearest**; a car from the right, with its front-left headlight nearest.
+- The address becomes `/<slug>`. Opening that address directly shows the lineup at the car's row and opens it as soon as its model has loaded. Browser Back, `Esc` and a back control return to the lineup with the reverse animation.
+- In the viewer the car stands on a **ground ring with tick marks**, and a small corner label says which car it is.
 
 ### Act 3 — Explore & inspect
 - Click-drag orbits the camera around the car (sensible polar/zoom limits; never go under the ground or inside the car).
@@ -55,7 +46,7 @@ Candidate inspectable parts (adjust to what the model actually has): front kidne
 3. **Spec callouts** — real numbers (engine, power, torque, 0–60, transmission, weight, top speed, etc.) shown in the inspect panel and/or as clean leader-line callouts. **Verify every number from a reliable source** (BMW press/USA config site) and list the sources in `docs/SOURCES.md`. Do not invent specs.
 
 ### Explicitly out of scope (for now)
-Pulsing hotspots, sound, comparisons/year scrubber, reassembly game, interior, multiple cars, any backend.
+Pulsing hotspots, sound, comparisons/year scrubber, reassembly game, interior, any backend.
 
 ---
 
@@ -102,8 +93,8 @@ The repo is **public**, so the model's license must allow redistribution.
 ## 5. Milestones (commit at each; small, logical commits)
 
 1. **Scaffold** — Next.js + R3F, lint/format, README, part manifest skeleton, model research → `docs/MODEL.md`.
-2. **Hero** — studio scene, black car (stand-in or real), giant type, ground ring, parallax.
-3. **Swoop** — side → top-down camera transition and back; type collapse; ground ring becomes the orbit ring.
+2. **Hero** — studio scene, black car (stand-in or real), giant type, ground ring, parallax. (Since replaced by the lineup: see Act 1.)
+3. **Swoop** — side → top-down camera transition and back; type collapse; ground ring becomes the orbit ring. (Now lineup row → front three-quarter: see Act 2.)
 4. **Explore & inspect** — orbit, hover outline, click-to-focus, ghosting, side panel.
 5. **Exploded-view slider.**
 6. **Airflow mode.**

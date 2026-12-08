@@ -6,9 +6,9 @@ The cars: **BMW M4 Competition xDrive (G82)**, **Porsche 911 GT3 RS (992)**, **M
 
 ![The lineup: the front half of a black metallic M4, cropped by the left edge of the screen, in front of a giant grey "M4"](docs/screenshots/lineup.jpg)
 
-The home page is the lineup: one row per car, alternating sides, each showing the front of the car in profile with its model word standing behind the nose. Scroll through and open the one you want.
+The site opens on the lineup: one row per car, alternating sides, each showing the front of the car in profile with its model word standing behind the nose. Scroll through and click the one you want: the camera swoops from that row straight into the 3D viewer, on the same canvas, and the address becomes `/<slug>`.
 
-![A car page: the M4 in side profile in front of a giant grey "M4"](docs/screenshots/hero.jpg)
+![The viewer: the M4 from its front right, standing on a ground ring, with the explode slider and the airflow, parts and specs buttons underneath](docs/screenshots/viewer.jpg)
 
 | Exploded view                                   | Inspect a part                                          | Airflow                                       |
 | ----------------------------------------------- | ------------------------------------------------------- | --------------------------------------------- |
@@ -39,18 +39,20 @@ Append `?debug` to the URL for a small performance read-out (frame time, draw ca
 - **Next.js** (App Router, TypeScript) + **Tailwind** for the DOM UI. Fully static — no backend.
 - **React Three Fiber + drei** for the single WebGL canvas, rendered **on demand** (no frames while nothing moves). **GSAP** drives the camera transitions.
 - `src/cars/` — the **part manifest**: logical parts, explode vectors, inspect framing, copy and specs for a car. No mesh names in here.
-- `src/cars/index.ts` — the **registry** of cars. The home page lists them in this order; every car has a page at `/<slug>`, and its model lives in `public/models/<slug>/`.
+- `src/cars/index.ts` — the **registry** of cars. The lineup lists them in this order; every car has an address, `/<slug>`, and its model lives in `public/models/<slug>/`.
 - `public/models/<slug>/binding.json` — maps one model file onto the car's manifest. `NEXT_PUBLIC_MODEL_DIR=/models/standin` swaps the first car's model for the stand-in.
-- `src/components/scene/` — the 3D scene on a transparent canvas: camera rig, car loading/binding, ground ring + floor reflection, baked contact shadow, hover outline, airflow.
-- `src/components/ui/` — the DOM layers: the backdrop behind the canvas (giant model word, faded edge text) and the chrome in front of it (hero overlay, corner label, controls, inspect / spec panel).
-- `src/components/lineup/` — the **home page**. The page scrolls natively, but everything you see sits in a stage pinned to the viewport: the giant words, one canvas holding every car, and the rows of links. All three are moved by the scroll position in the same frame, so the type and the cars never drift apart. Each car is drawn with the camera's picture shifted to wherever its row currently is; models load one at a time, a row ahead of the scroll.
+- `src/components/Garage.tsx` — the **whole site on one page**. The lineup scrolls natively, but everything you see sits in a stage pinned to the viewport: the giant words, the canvas, the rows of links and the viewer's controls. The words and rows are moved by the scroll position in the same frame as the canvas, so the type and the cars never drift apart. `/` and `/<slug>` both render it; picking a car changes the address with `history.pushState`, not a page load.
+- `src/components/scene/` — the 3D scene on **one transparent canvas**, shared by the lineup and the viewer. Every car stands at the origin; `Render.tsx` draws a frame as a series of passes, each showing one car through one camera (a lineup row's, with the picture shifted to where the row is, or the viewer's). `poses.ts` has those cameras, `Rig.tsx` tweens between them and handles orbiting. Also here: car loading/binding, ground ring + floor reflection, baked contact shadows, hover outline, airflow. Models load one at a time, a row ahead of the scroll.
+- `src/components/lineup/layout.ts` — where everything in a lineup row goes, shared by the canvas and the DOM.
+- `src/components/ui/` — the viewer's DOM: corner label, controls, inspect / spec panel.
+- `src/app/sources/` — the **Sources page**: each 3D model with its author, licence and what was changed (from its `binding.json`), and the documents the figures come from (read from `docs/SOURCES.md` at build time).
 - `scripts/` — model tooling (Blender split scripts, glTF-Transform optimiser, inspector).
 
 ## Adding a car
 
-1. **Manifest:** `src/cars/<slug>/manifest.ts` + `info.ts`, shaped like `src/cars/m4/` — `slug`, `make`, the names for the hero, dimensions, the parts (explode vectors, inspect framing), panel copy and specs. Every number needs a source in `docs/SOURCES.md`.
+1. **Manifest:** `src/cars/<slug>/manifest.ts` + `info.ts`, shaped like `src/cars/m4/` — `slug`, `make`, the names, dimensions, the three headline numbers (the same three for every car, in this order: acceleration, top speed, power; `unpublished(...)` where the manufacturer gives none), the parts (explode vectors, inspect framing), panel copy and specs. Every number needs a source in `docs/SOURCES.md`.
 2. **Model:** a build script that turns the download into `public/models/<slug>/car.glb` with nodes named `<part>__<material>`, plus `binding.json` next to it (see [`docs/MODEL.md`](docs/MODEL.md); `scripts/blender/build_m4.py` and `scripts/build-m4.sh` are the template). If a model's licence does not allow committing it, keep the GLB in the git-ignored `public/models/local/<slug>/` and point the binding's `file` at it (`"/models/local/<slug>/car.glb"`): the page then shows "model unavailable" on machines that have not built it, instead of breaking.
-3. **Register it:** add the manifest to `cars` in `src/cars/index.ts`. That creates the `/<slug>` page, adds a row to the lineup on the home page (the side alternates by itself) and adds it to the car switcher.
+3. **Register it:** add the manifest to `cars` in `src/cars/index.ts`. That adds a row to the lineup (the side alternates by itself), the `/<slug>` address and an entry on the Sources page.
 
 Code that runs only in the browser (the 3D scene, the store) reads the car with `getCar()`; components that are prerendered use `useCar()`.
 
