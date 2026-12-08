@@ -6,6 +6,7 @@ import { heroLayout } from "../heroLayout";
 import { runtime } from "../scene/runtime";
 import { frameListeners, stage } from "../scene/stage";
 import { useGarage } from "@/state/store";
+import { displayMetrics } from "./displayMetrics";
 
 /** id of the corner label's word (ui/CornerLabel) - the giant word lands exactly on it */
 export const CORNER_WORD_ID = "corner-word";
@@ -49,15 +50,7 @@ export function Backdrop() {
       const carHeight = runtime.car?.bounds.max.y;
       const layout = heroLayout(car, w, h, carHeight);
 
-      // font metrics: cap height, and where the baseline sits in a line-height:1 box
-      const family = getComputedStyle(el).fontFamily;
-      const ctx = document.createElement("canvas").getContext("2d")!;
-      ctx.font = `800 100px ${family}`;
-      const m = ctx.measureText("M");
-      const capRatio = (m.actualBoundingBoxAscent || 70) / 100;
-      const ascent = (m.fontBoundingBoxAscent || 90) / 100;
-      const descent = (m.fontBoundingBoxDescent || 25) / 100;
-      const baselineRatio = (1 - (ascent + descent)) / 2 + ascent;
+      const { capRatio, baselineRatio } = displayMetrics(getComputedStyle(el).fontFamily);
 
       let size = layout.word.cap / capRatio;
       el.style.fontSize = `${size}px`;

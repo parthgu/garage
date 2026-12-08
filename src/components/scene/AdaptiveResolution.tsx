@@ -18,7 +18,7 @@ const SLOW = 1 / 45;
 const FAST = 1 / 57;
 const STEP = 0.25;
 
-export function AdaptiveResolution() {
+export function AdaptiveResolution({ ready = () => useGarage.getState().ready }: { ready?: () => boolean }) {
   const setDpr = useThree((s) => s.setDpr);
   const s = useRef({ dpr: 0, max: 0, time: 0, frames: 0, fastRuns: 0, settle: 0 });
 
@@ -29,7 +29,7 @@ export function AdaptiveResolution() {
       m.dpr = state.viewport.dpr;
     }
     // not part of a continuous run, or still loading / compiling shaders
-    if (dt > 0.1 || !useGarage.getState().ready) {
+    if (dt > 0.1 || !ready()) {
       m.time = m.frames = 0;
       return;
     }

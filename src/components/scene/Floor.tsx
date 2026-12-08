@@ -2,11 +2,11 @@
 
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
-import { Color, DoubleSide, NoBlending, ShaderMaterial, Vector2, WebGLRenderTarget } from "three";
+import { Color, ShaderMaterial, Vector2 } from "three";
 import { RING_RADIUS } from "../heroLayout";
-import { FULLSCREEN_VERTEX, FullscreenPass } from "./fullscreen";
+import { FloorReflection, REFLECTION_STRENGTH } from "./reflection";
 import { runtime } from "./runtime";
-import { COLORS, LAYER_CAR, stage } from "./stage";
+import { COLORS, stage } from "./stage";
 
 /**
  * The studio floor. The canvas is transparent (the paper and the big type are
@@ -15,52 +15,13 @@ import { COLORS, LAYER_CAR, stage } from "./stage";
  *  - the ground ring: a thin ellipse under the car in the hero that becomes the
  *    orbit ring - with tick marks - once the camera swoops overhead. It grows
  *    with the exploded view.
- *  - a soft floor reflection: the car is rendered once more, mirrored, into a
- *    half-resolution mask (unlit, fading with height), blurred, and laid on
- *    the floor in screen space. Skipped entirely when the camera looks down
- *    (the reflection would be hidden under the car anyway).
+ *  - a soft floor reflection (see ./reflection), laid on the floor in screen
+ *    space. Skipped entirely when the camera looks down (the reflection would
+ *    be hidden under the car anyway).
  *
  * One quad, one draw call; the extra mirror pass only runs on frames that are
  * being rendered anyway.
  */
-
-const REFLECTION_HEIGHT = 1.15; // metres of car that reflect before fading out
-const REFLECTION_STRENGTH = 0.34;
-
-const mirrorMaterial = new ShaderMaterial({
-  vertexShader: /* glsl */ `
-    varying float vY;
-    void main() {
-      vec4 world = modelMatrix * vec4(position, 1.0);
-      vY = world.y;
-      gl_Position = projectionMatrix * viewMatrix * world;
-    }
-  `,
-  fragmentShader: /* glsl */ `
-    varying float vY;
-    uniform float uHeight;
-    void main() {
-      // mirrored geometry lives below the floor: fade with depth below it
-      float f = 1.0 - smoothstep(0.0, uHeight, -vY);
-      gl_FragColor = vec4(f * f, 0.0, 0.0, 1.0);
-    }
-  `,
-  uniforms: { uHeight: { value: REFLECTION_HEIGHT } },
-  side: DoubleSide,
-  blending: NoBlending,
-});
-
-const blurFragment = /* glsl */ `
-  varying vec2 vUv;
-  uniform sampler2D tMap;
-  uniform vec2 uStep;
-  void main() {
-    float sum = texture2D(tMap, vUv).r * 0.227;
-    sum += (texture2D(tMap, vUv + uStep * 1.385).r + texture2D(tMap, vUv - uStep * 1.385).r) * 0.316;
-    sum += (texture2D(tMap, vUv + uStep * 3.231).r + texture2D(tMap, vUv - uStep * 3.231).r) * 0.0703;
-    gl_FragColor = vec4(sum, 0.0, 0.0, 1.0);
-  }
-`;
 
 const floorVertex = /* glsl */ `
   varying vec3 vWorld;
@@ -119,23 +80,12 @@ export function Floor() {
   const dpr = useThree((s) => s.viewport.dpr);
 
   const r = useMemo(() => {
-    const a = new WebGLRenderTarget(4, 4, { depthBuffer: true });
-    const b = new WebGLRenderTarget(4, 4, { depthBuffer: false });
-    const blur = new FullscreenPass(
-      new ShaderMaterial({
-        vertexShader: FULLSCREEN_VERTEX,
-        fragmentShader: blurFragment,
-        uniforms: { tMap: { value: null }, uStep: { value: new Vector2() } },
-        depthTest: false,
-        depthWrite: false,
-        blending: NoBlending,
-      }),
-    );
+    const reflection = new FloorReflection();
     const material = new ShaderMaterial({
       vertexShader: floorVertex,
       fragmentShader: floorFragment,
       uniforms: {
-        tReflection: { value: a.texture },
+        tReflection: { value: reflection.texture },
         uResolution: { value: new Vector2(1, 1) },
         uReflection: { value: 0 },
         uRing: { value: RING_RADIUS },
@@ -147,26 +97,19 @@ export function Floor() {
       depthWrite: false,
       toneMapped: false,
     });
-    return { a, b, blur, material, texel: new Vector2() };
+    return { reflection, material };
   }, []);
 
   useEffect(() => {
     const w = Math.max(2, Math.round(size.width * dpr));
     const h = Math.max(2, Math.round(size.height * dpr));
     (r.material.uniforms.uResolution.value as Vector2).set(w, h);
-    // half resolution is plenty for something that gets blurred
-    const rw = Math.max(2, Math.round(w / 2));
-    const rh = Math.max(2, Math.round(h / 2));
-    r.a.setSize(rw, rh);
-    r.b.setSize(rw, rh);
-    r.texel.set(1 / rw, 1 / rh);
+    r.reflection.setSize(w, h);
   }, [size, dpr, r]);
 
   useEffect(
     () => () => {
-      r.a.dispose();
-      r.b.dispose();
-      r.blur.dispose();
+      r.reflection.dispose();
       r.material.dispose();
     },
     [r],
@@ -190,37 +133,7 @@ export function Floor() {
     }
     u.uReflection.value = visible * REFLECTION_STRENGTH;
 
-    const layers = camera.layers.mask;
-    const background = scene.background;
-    const clearAlpha = gl.getClearAlpha();
-    gl.getClearColor(savedColor);
-
-    // mirror the car through the floor and draw it as a height-faded mask
-    group.scale.y = -1;
-    group.updateMatrixWorld(true);
-    scene.background = null;
-    scene.overrideMaterial = mirrorMaterial;
-    camera.layers.set(LAYER_CAR);
-    gl.setClearColor(0x000000, 1);
-    gl.setRenderTarget(r.a);
-    gl.clear();
-    gl.render(scene, camera);
-    scene.overrideMaterial = null;
-    scene.background = background;
-    camera.layers.mask = layers;
-    group.scale.y = 1;
-    group.updateMatrixWorld(true);
-    gl.setClearColor(savedColor, clearAlpha);
-
-    // soften it: a satin floor, not a mirror
-    const b = r.blur.material.uniforms;
-    b.tMap.value = r.a.texture;
-    (b.uStep.value as Vector2).set(r.texel.x * 1.6, 0);
-    r.blur.render(gl, r.b);
-    b.tMap.value = r.b.texture;
-    (b.uStep.value as Vector2).set(0, r.texel.y * 1.6);
-    r.blur.render(gl, r.a);
-    gl.setRenderTarget(null);
+    r.reflection.render(gl, scene, camera, group);
   }, 0.5);
 
   return (
@@ -230,7 +143,6 @@ export function Floor() {
   );
 }
 
-const savedColor = new Color();
 const smoothstep = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);

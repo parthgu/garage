@@ -6,32 +6,15 @@ import gsap from "gsap";
 import { use, useEffect, useMemo, useRef } from "react";
 import { type Group, MathUtils, type Object3D } from "three";
 import { getCar, infoForPart, modelDirFor } from "@/cars";
-import type { ModelBinding } from "@/cars/types";
 import { useGarage } from "@/state/store";
-import { type BoundCar, bindModel, partTravel } from "./bindModel";
+import { partTravel } from "./bindModel";
 import { ContactShadow } from "./ContactShadow";
+import { bindOnce, loadBinding, modelUrl } from "./loadModel";
 import { baseOpacity } from "./materials";
 import { runtime } from "./runtime";
 import { LAYER_OUTLINE, stage } from "./stage";
 
 const GHOST_OPACITY = 0.05;
-
-const bindings = new Map<string, Promise<ModelBinding>>();
-function loadBinding(dir: string) {
-  if (!bindings.has(dir)) {
-    const url = `${dir}/binding.json`;
-    bindings.set(
-      dir,
-      fetch(url).then((r) => {
-        if (!r.ok) throw new Error(`Could not load ${url} (${r.status}). See docs/MODEL.md.`);
-        return r.json() as Promise<ModelBinding>;
-      }),
-    );
-  }
-  return bindings.get(dir)!;
-}
-
-const boundCache = new WeakMap<Object3D, BoundCar>();
 
 /** Which parts stay solid / get outlined for a given part id. */
 function related(partId: string | null): Set<string> {
@@ -50,23 +33,13 @@ export function Car() {
   const dir = modelDirFor(car);
   const binding = use(loadBinding(dir));
   // Meshopt is decoded locally; Draco is off so nothing is fetched from a third-party CDN.
-  const gltf = useGLTF(binding.file.startsWith("/") ? binding.file : `${dir}/${binding.file}`, false, true);
+  const gltf = useGLTF(modelUrl(dir, binding), false, true);
   const invalidate = useThree((s) => s.invalidate);
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
 
-  const bound = useMemo(() => {
-    let b = boundCache.get(gltf.scene);
-    if (!b) {
-      b = bindModel(gltf.scene, binding, car);
-      boundCache.set(gltf.scene, b);
-      if (b.missing.length && process.env.NODE_ENV !== "production") {
-        console.warn(`[garage] model has no geometry for parts: ${b.missing.join(", ")}`);
-      }
-    }
-    return b;
-  }, [gltf, binding, car]);
+  const bound = useMemo(() => bindOnce(gltf.scene, binding, car), [gltf, binding, car]);
 
   const slide = useRef<Group>(null);
   const applied = useRef(-1);

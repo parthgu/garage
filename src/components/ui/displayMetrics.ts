@@ -1,0 +1,14 @@
+/**
+ * Vertical metrics of the display face at its heaviest weight, as fractions of the
+ * font size: the cap height, and where the baseline sits in a `line-height: 1` box.
+ * The giant words are placed by their baseline and sized by their cap height.
+ */
+export function displayMetrics(family: string) {
+  const ctx = document.createElement("canvas").getContext("2d")!;
+  ctx.font = `800 100px ${family}`;
+  const m = ctx.measureText("M");
+  const capRatio = (m.actualBoundingBoxAscent || 70) / 100;
+  const ascent = (m.fontBoundingBoxAscent || 90) / 100;
+  const descent = (m.fontBoundingBoxDescent || 25) / 100;
+  return { capRatio, baselineRatio: (1 - (ascent + descent)) / 2 + ascent };
+}
