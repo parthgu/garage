@@ -26,7 +26,8 @@ function corners(base: string, def: Omit<PartDef, "id">): PartDef[] {
 /**
  * Explode choreography, same order as the M4: wheels and aero first, then the
  * skin, then glass, roof and the wing lift off last. The doors carry their
- * glass (a race car's door is one unit with its window).
+ * glass (a race car's door is one unit with its window). The exhausts exit
+ * through the side sills and stay with the body.
  */
 const parts: PartDef[] = [
   // --- static core: shell, cage, interior, underbody ----------------------------
@@ -43,7 +44,7 @@ const parts: PartDef[] = [
     viewDir: [1, 0.25, 0.7],
     viewDistance: 1.05,
   }),
-  { id: "hood", info: "hood", explode: [0.5, 0.65, 0], window: [0.2, 1], viewDir: [0.75, 0.85, 0.5], viewDistance: 1.2 },
+  { id: "hood", explode: [0.5, 0.65, 0], window: [0.2, 1] },
   ...pair("fender_f", { explode: [0.3, 0.04, 0.72], window: [0.15, 0.9] }, ""),
 
   // --- sides -----------------------------------------------------------------
@@ -69,21 +70,20 @@ const parts: PartDef[] = [
     viewDistance: 0.95,
   }),
   { id: "diffuser", info: "rear", explode: [-1.4, -0.04, 0], window: [0, 0.7], viewDir: [-1, 0.15, 0.4], viewDistance: 1.15 },
-  { id: "exhaust", info: "rear", explode: [-1.9, 0, 0], window: [0, 0.7], viewDir: [-1, 0.15, 0.4], viewDistance: 2.3 },
 ];
 
-export const mercedesAmgGt4: CarManifest = {
-  id: "mercedes-amg-gt4",
-  slug: "mercedes-amg-gt4",
+export const mercedesAmgGt3Evo: CarManifest = {
+  id: "mercedes-amg-gt3-evo",
+  slug: "mercedes-amg-gt3-evo",
   make: "Mercedes-AMG",
-  title: "GT4",
-  subtitle: "Race car",
+  title: "GT3",
+  subtitle: "Evo",
   chassis: "Customer Racing",
   edgeWord: "Customer Racing",
-  fullName: "Mercedes-AMG GT4",
-  modelYear: "2020",
+  fullName: "Mercedes-AMG GT3 Evo",
+  modelYear: "2019",
   dimensions,
-  description: "A GT4-class customer race car built on the AMG GT R. Click the car to take it apart.",
+  description: "Mercedes-AMG's GT3-class customer race car, in its 2019 evolution. Click the car to take it apart.",
   headline,
   overview,
   info,
