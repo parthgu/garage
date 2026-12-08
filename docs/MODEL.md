@@ -1,6 +1,6 @@
 # The 3D model
 
-**Status:** the site ships a **real M4**: `public/models/m4/car.glb`, built from ["BMW M4 Widebody Modified" by VTDAT23](https://sketchfab.com/3d-models/bmw-m4-widebody-modified-c6870c570283466ba7948bfbb814ba2f), itself based on ["BMW M4 Modified Widebody @knitro_builds" by keyframesvisual](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8) (both CC-BY-4.0). A scripted pipeline repaints it black metallic, splits it into the manifest's parts, and simplifies and compresses it to **2.94 MB**. The CC0 stand-in car is kept as a fallback (`NEXT_PUBLIC_MODEL_DIR=/models/standin`).
+**Status:** the site ships a **real M4**: `public/models/m4/car.glb`, built from ["BMW M4 Modified Widebody" by VTX](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-61b1259b14ae4840ba1b0e9d819e60c1) (**CC-BY-NC-SA-4.0**), which credits ["BMW M4 Modified Widebody @knitro_builds"](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8) (CC-BY-4.0). A scripted pipeline repaints it black metallic, splits it into the manifest's parts, and simplifies and compresses it to **3.15 MB**. Because of ShareAlike, **the GLB in this repo is itself CC-BY-NC-SA-4.0** (see [Licence](#licence)). The CC0 stand-in car is kept as a fallback (`NEXT_PUBLIC_MODEL_DIR=/models/standin`).
 
 Contents:
 
@@ -18,94 +18,108 @@ Contents:
 
 ## The M4 model
 
-|                 |                                                                                                                                                                                                                                                                                                                           |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Model           | ["BMW M4 Widebody Modified"](https://sketchfab.com/3d-models/bmw-m4-widebody-modified-c6870c570283466ba7948bfbb814ba2f) (G82, wide-body), by VTDAT23 ([sketchfab.com/VTDAT23](https://sketchfab.com/VTDAT23)), uploaded 28 Sep 2026                                                                                       |
-| Based on        | ["BMW M4 Modified Widebody @knitro_builds"](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8), by the Sketchfab account keyframesvisual ([sketchfab.com/keyframesvisual](https://sketchfab.com/keyframesvisual)), who signs as knitro_builds, uploaded 13 Dec 2025 |
-| Licence         | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) on both (checked on each listing and through the Sketchfab API). VTDAT23's description credits the knitro_builds model and says "Materials, new car parts added by me".                                                                                          |
-| Source file     | glTF download: 151 nodes, 101 meshes, 65 materials, 47 textures, 385,081 triangles, 26 MB                                                                                                                                                                                                                                 |
-| In the repo     | `public/models/m4/car.glb` (**2.94 MB**, 283,089 triangles, 111 mesh nodes, 17 textures) + `binding.json`                                                                                                                                                                                                                 |
-| Not in the repo | the raw download, which lives in the git-ignored `public/models/local/bmw-m4-widebody/`                                                                                                                                                                                                                                   |
+|                 |                                                                                                                                                                                                                                                            |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model           | ["BMW M4 Modified Widebody"](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-61b1259b14ae4840ba1b0e9d819e60c1) (G82, wide-body), by VTX ([sketchfab.com/VTX_car](https://sketchfab.com/VTX_car)), uploaded 9 Sep 2026                             |
+| Credits         | ["BMW M4 Modified Widebody @knitro_builds"](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8), uploaded 13 Dec 2025 by the Sketchfab account keyframesvisual, who signs as knitro_builds; CC-BY-4.0 |
+| Licence         | [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) (from `license.txt`; also on the listing and in the Sketchfab API). Chosen by the owner for a non-commercial site.                                                                    |
+| Source file     | glTF download: 177 nodes, 61 meshes, 29 materials, 17 textures, 533,906 triangles, 21 MB                                                                                                                                                                   |
+| In the repo     | `public/models/m4/car.glb` (**3.15 MB**, 334,114 triangles, 71 mesh nodes, 6 textures) + `binding.json`                                                                                                                                                    |
+| Not in the repo | the raw download, which lives in the git-ignored `public/models/local/bmw-m4-modified-widebody/`                                                                                                                                                           |
 
-Required credit. It appears in the README, `docs/SOURCES.md`, and the site UI (the hero footer and the inspect panel, both from `binding.json`'s `credit`). The first sentence is the `license.txt` line verbatim. CC-BY also needs the model it remixes credited, hence the second.
+### Licence
 
-> This work is based on "BMW M4 Widebody Modified" (https://sketchfab.com/3d-models/bmw-m4-widebody-modified-c6870c570283466ba7948bfbb814ba2f) by VTDAT23 (https://sketchfab.com/VTDAT23) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). That model is itself based on "BMW M4 Modified Widebody @knitro_builds" (https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8) by keyframesvisual (knitro_builds) (https://sketchfab.com/keyframesvisual), licensed under CC-BY-4.0. Modified: repainted, split into parts, simplified and compressed.
+CC-BY-NC-SA-4.0 has three conditions, and all three bind this repo:
+
+- **Attribution (BY).** The credit below appears in the README, `docs/SOURCES.md`, and the site UI (the hero footer and the inspect panel, both from `binding.json`'s `credit`). The first sentence is the `license.txt` line verbatim. The second credits the CC-BY model VTX names.
+- **NonCommercial (NC).** No commercial use of the model or of anything built from it. The owner has confirmed the site is non-commercial: no ads, no sponsorship, no paid features. If that ever changes, this model has to go first.
+- **ShareAlike (SA).** Our `car.glb` is an adaptation (repainted, split, simplified), so it is distributed under CC-BY-NC-SA-4.0 too, and the credit says so. This applies to the model file only. The code and the rest of the repo are unaffected.
+
+> This work is based on "BMW M4 Modified Widebody" (https://sketchfab.com/3d-models/bmw-m4-modified-widebody-61b1259b14ae4840ba1b0e9d819e60c1) by VTX (https://sketchfab.com/VTX_car) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/). VTX credits "BMW M4 Modified Widebody @knitro_builds" (https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8) by keyframesvisual (knitro_builds) (https://sketchfab.com/keyframesvisual), licensed under CC-BY-4.0. Modified: repainted, split into parts, simplified and compressed. The modified model (`public/models/m4/car.glb`) is licensed under CC-BY-NC-SA-4.0.
 
 ### What this particular car is
 
 It is a G82 M4 with a **wide-body / track kit**, not a stock Competition:
 
-- a swan-neck rear wing and a ducktail on the decklid;
-- a carbon splitter with canards, carbon kidneys and intake frames;
-- a vented hood, and wide front fenders with an open vent behind the wheel;
-- bolt-on rear arches and carbon side skirts;
-- a finned diffuser with a centre rain light, and twin titanium/carbon tailpipes each side;
+- a swan-neck rear wing;
+- a front splitter and canards;
+- vented front fenders;
+- a centre rain light in the diffuser, and two pairs of tailpipes;
 - the same wheel and tyre size at all four corners;
 - bucket seats.
 
-It is about **2.04 m wide** over the arches (the stock car is 1.89 m) and sits low. The base body's internal names say 2021, i.e. the pre-facelift car. VTDAT23 replaced the lamps: the headlights have the two arrowhead DRLs of the 2025 facelift, and a "BMW Laser" script.
+It is about **2.04 m wide** over the arches (the stock car is 1.89 m). It is the pre-facelift (2021–2024) body, headlights included. The front plate reads **"KNITRO BUILDS / IG: knitro_builds"**, the upstream creator's tag. It is kept like any other plate artwork (`bumper_front__keep_plate_front`); blank it in the build script if that is unwanted.
 
-The rear plate reads **"VTDAT23"**, the uploader's name. It is kept like any other plate artwork (`decklid__keep_plate`); blank it in the build script if that is unwanted.
+**It is the same car the site shipped first.** The site's first M4 was ["BMW M4" by Huzaifa Zaeem](https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a), CC-BY-4.0. This download is the same mesh at 1.61× the scale. After classification, every part has the same triangle count as that download, with the same "KNITRO BUILDS" plate; only the texture files are re-encoded. A few materials are named differently, and the build handles those (see below).
 
 The site's copy and numbers describe the stock 2025 M4 Competition xDrive. Some panels contradict what is on screen; see the list in the PR / hand-over notes.
 
 ### A note on provenance
 
-This is for the owner's information. The owner has already accepted the same pattern once.
+This is for the owner's information.
 
-- **The base car is the same mesh as the previous model.** The body, interior, engine and badges use exactly the material names of the previous M4 (["BMW M4" by Huzaifa Zaeem](https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a)), at a third of its scale: `bBMW_M4CompetitionG82TNR0_2021PaintTNR…`, `…Coloured…`, `…EngineA…`, `…GrilleNoAlpha5A…9A`. Those names follow a racing game's car-asset scheme, which is why this doc already flagged that model's provenance as uncertain. The previous model was also a wide-body car, and it had 533,897 triangles. keyframesvisual's upload lists 534,108 faces on Sketchfab, within 0.04% of that. Most likely one is a re-upload of the other, or both come from the same source.
-- **VTDAT23's added parts use a second naming scheme.** These are the lamps, wheels, tyres, brakes, exhaust tips and some badges: `EXT_HL_PLASTIC_AO`, `EXT_TL_GLASS`, `EXT_RIM.001`, `INT_ENGINE_BMW_LOGO_RED_AO`, `RIM_BMW_BADGE_NM`, `apex_rim`. That `EXT_`/`INT_` + `_AO`/`_NM` style is also typical of game or game-mod car assets. Where they come from is not stated.
-- So the CC-BY grant now passes through two re-uploads. Each uploader can only license what they made. The basis for using it is the same as before: the owner's decision to rely on the published CC-BY-4.0 licence. Backing out stays a small change: set `NEXT_PUBLIC_MODEL_DIR=/models/standin`, or delete `public/models/m4/car.glb`, and the page shows "model unavailable".
+- The same mesh is on Sketchfab under three accounts and two licences:
+  - keyframesvisual / knitro_builds, CC-BY-4.0, 534,108 faces;
+  - Huzaifa Zaeem, CC-BY-4.0;
+  - VTX, CC-BY-NC-SA-4.0, 534,107 faces.
+
+  VTX's description credits the knitro_builds model and describes it as "Ultra Detailed Custom Performance Model". The geometry matches that model. VTX's own contribution appears to be the upload and the stricter licence.
+
+- The base car's internal names (`bBMW_M4CompetitionG82TNR0_2021…`, `GrilleNoAlpha5A…9A`, `ManufacturerPlate`) follow a racing game's car-asset scheme. So the geometry may come from a game rather than from any of the uploaders, as this doc already noted for the first M4.
+- The owner chose this upload and its NC-SA terms. Backing out stays a small change: set `NEXT_PUBLIC_MODEL_DIR=/models/standin`, or delete `public/models/m4/car.glb`, and the page shows "model unavailable".
 
 ### What the pipeline does
 
 `scripts/build-m4.sh` runs two steps:
 
-1. **`scripts/blender/build_m4.py`** (headless Blender). The download is a kit-bash. The base body is organised by _material_: one mesh for all the paint, one for all the glass. One "Carbonblack" mesh holds the whole wide-body kit, plus the wing, ducktail, roof, mirror caps, kidneys and gills. The lamps, wheels and brakes are already one mesh per corner or per lamp material. The script:
-   - imports the glTF and bakes every mesh to world space, which **flattens** the `Sketchfab_model / root / GLTF_SceneRootNode` wrappers;
-   - finds each mesh's **connected islands**. Edges are matched by position, so the mesh and its authored normals are left untouched. It classifies every island into a manifest part by where it is and what it is made of, splitting left/right and front/rear as it goes. Two kinds of island hold more than one part and are divided face by face: the front clip (bumper + both wide fenders, cut at one station ahead of the wheel arch) and the right-hand side frame (door frame + mirror base);
-   - maps every source material through an explicit table (`KINDS`, `HEADLIGHT`, `TAILLIGHT`) to a **role** (`paint`, `glass`, `rim`, …) that the app shades itself. This repaints the car black metallic, including the download's white paint (it is "white" in the converted glTF; see the uploader's note), the grey-textured calipers, the white light guides and the taillight inserts. The big outer taillight lens is `light_glass`, so only the light graphic glows;
+1. **`scripts/blender/build_m4.py`** (headless Blender). The download is organised by _material_ (one mesh for all the paint, one for all the glass, one for each axle's rims), inside several nested Sketchfab wrapper nodes. The script:
+   - imports the glTF and **normalises the scale**: every mesh is scaled about the origin so the car is 14.7 units long. That is the frame the classifier's thresholds were written in (for the first M4, which is the same mesh at 1/1.61 the size). It then bakes every mesh to world space, which **flattens** the `Sketchfab_model / root / GLTF_SceneRootNode` wrappers;
+   - finds each mesh's **connected islands** and classifies every island into a manifest part by where it is and what it is made of. Edges are matched by position, so the mesh and its authored normals are left untouched. It splits left/right and front/rear as it goes. Two islands hold more than one part and are divided face by face: the front clip (bumper + both fenders) and each side frame (door frame + mirror; a face goes to the mirror only if all its corners are inside the mirror's box, so the cut leaves no slivers);
+   - replaces materials with **roles** (`paint`, `glass`, `rim`, …) that the app shades itself. That is what makes the car black metallic: the download's gold paint, the red calipers and the wheel nuts all become black. The roof panel is authored as dark glass and is mapped to `carbon`. On the taillights, the big outer red lens is smoked `light_glass` and the light guides behind it are `light_emissive_rear`, so the lamp reads as a lit graphic rather than one flat glowing slab;
    - **keeps** the original textured materials where the artwork matters. These are exported as `keep_*` materials, which the binding maps to `keep`:
-     - the badges: front and rear roundels, "M4 competition", the M stripes, the M badges on the gills and the interior;
-     - the BMW-roundel wheel centre caps and the M logos on the calipers;
-     - the rear plate;
-     - the textured headlight internals and the "BMW Laser" script;
+     - the badges: roundels, M4 Competition, the M badges (logos are allowed);
+     - the front plate;
+     - the headlight internals and the cabin light strips;
      - the engine;
    - joins everything into one node per part and material, named `<part>__<material>`. That is the [naming convention](#naming-convention), so `binding.json` needs no part map at all.
-2. **`scripts/optimize-model.mjs`** with per-part budgets. The interior, engine, calipers and rims are simplified hard, and so are the wing (`decklid__carbon`), the splitter and the tailpipes. Painted panels, glass and the lamp lenses are left alone. Textures go to 512px WebP; geometry is Meshopt-compressed.
 
-|                                         | Source                       | Shipped |
-| --------------------------------------- | ---------------------------- | ------- |
-| Triangles                               | 385,081                      | 283,089 |
-| Brakes (4)                              | 31k                          | 23k     |
-| Wheels (4)                              | 52k                          | 37k     |
-| Interior, engine, cabin carbon, skirts  | 111k                         | 66k     |
-| Body, lights, glass, kit, wing, exhaust | 190k                         | 157k    |
-| File size                               | 26 MB (glTF + bin + 47 PNGs) | 2.94 MB |
+   The materials named differently from the first M4 download are:
+   - the front plate, which is `Material` (matched by exact name);
+   - the tailpipes, which use the lamp material (`LightA`) and are taken by position;
+   - the mesh in the bumper's outer intakes, which has its own grille material and goes to `bumper_front`.
 
-The binding sets **`doubleSided: true`**. Every material in the source is double-sided, and the kit's panels are single surfaces. With the app's default front-face-only role materials, you could see the studio through the back of the arch vents.
+2. **`scripts/optimize-model.mjs`** with per-part budgets. More than half of the source's triangles are brake and wheel hardware (32k per caliper, 30k per rim) plus a full interior, so those are simplified hard and the body is left alone. Textures go to 512px WebP; geometry is Meshopt-compressed.
+
+|                                    | Source                       | Shipped |
+| ---------------------------------- | ---------------------------- | ------- |
+| Triangles                          | 533,906                      | 334,114 |
+| Brakes (4)                         | 181k                         | 96k     |
+| Wheels (4)                         | 121k                         | 62k     |
+| Interior, engine, cabin carbon     | 111k                         | 67k     |
+| Body, lights, glass, aero, exhaust | 121k                         | 110k    |
+| File size                          | 21 MB (glTF + bin + 17 PNGs) | 3.15 MB |
+
+The binding sets **`doubleSided: true`**. Every material in the source is authored double-sided, and some aero pieces are single surfaces, which would otherwise be see-through from behind.
 
 The **interior** is kept (simplified) because it is visible through the glass and when the doors and roof come off in the exploded view; it is not interactive. The **engine** is a real mesh under the hood: it is kept as the node `body__keep_engine`, hidden by the hood until the exploded view lifts it away, and is there for a later engine-inspect feature.
 
-**Git LFS is not needed**: the only binary is 2.94 MB, far below GitHub's limits (50 MB warning, 100 MB hard limit).
+**Git LFS is not needed**: the only binary is 3.15 MB, far below GitHub's limits (50 MB warning, 100 MB hard limit).
 
 ### Rebuilding it
 
 ```bash
 # 1. download the glTF from Sketchfab ("Autoconverted format (glTF)"; needs a free account) and unzip it to
-#    public/models/local/bmw-m4-widebody/   (scene.gltf, scene.bin, textures/, license.txt)
+#    public/models/local/bmw-m4-modified-widebody/   (scene.gltf, scene.bin, textures/, license.txt)
 # 2. build
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-m4.sh
 #    -> public/models/m4/car.glb, then prints the binding check
 ```
 
-Built and checked with Blender 4.5 LTS. Known rough edges, all in `classify()` / `split_faces()` in `build_m4.py` if they want refining:
+Built and checked with Blender 4.5 LTS. Because the scale is normalised, the same script also builds the first M4's download unchanged. Known rough edges, all in `classify()` / `split_faces()` in `build_m4.py` if they want refining:
 
 - The bumper / front-fender seam is a straight cut at one station rather than the real shut line.
-- The door inner frames and door cards mostly stay with the body; only the door skin, handle and some trim move.
-- The rear quarter panels and the bolt-on rear arches are part of the body.
-- The inner sections of the taillights sit in the decklid but move with the taillights.
-- The rear plate moves with the decklid.
+- The door inner frames stay with the body; only the door skin, handle and door card move.
+- The rear quarter panels are part of the body.
 
 ---
 
@@ -188,7 +202,7 @@ Required credit (also in the README, `docs/SOURCES.md` and the site UI), copied 
 
 ### Why the GLB is not committed
 
-This is the only model in the repo that is not CC-BY/CC0. NonCommercial means the site must stay non-commercial while it shows this car; ShareAlike means our optimised GLB is a derivative that may only be shared under CC-BY-NC-SA-4.0 too. So, unlike the M4, the GLB is **built locally** into the git-ignored `public/models/local/mercedes-amg-gt4/` and only the scripts, binding, manifest and docs are committed. On a machine (or a deploy) that has not built it, the `/mercedes-amg-gt4` page stays up and says "model unavailable". If the owner later decides to commit it, it must be labelled CC-BY-NC-SA-4.0 with the credit above, and the site must remain non-commercial.
+Like the M4's source, this model is not CC-BY/CC0. NonCommercial means the site must stay non-commercial while it shows this car; ShareAlike means our optimised GLB is a derivative that may only be shared under CC-BY-NC-SA-4.0 too. So, unlike the M4 (whose NC-SA GLB the owner chose to commit; see [its licence](#licence)), the GLB is **built locally** into the git-ignored `public/models/local/mercedes-amg-gt4/` and only the scripts, binding, manifest and docs are committed. On a machine (or a deploy) that has not built it, the `/mercedes-amg-gt4` page stays up and says "model unavailable". If the owner later decides to commit it, it must be labelled CC-BY-NC-SA-4.0 with the credit above, and the site must remain non-commercial.
 
 ### A note on provenance
 
@@ -223,7 +237,7 @@ Known rough edges: the rear quarter panels and side skirts stay with the body; t
 
 ## Candidates
 
-_This is the research done before the owner picked the first M4 model ("BMW M4" by Huzaifa Zaeem, since replaced by the model above, which shares its base mesh). It is kept because it explains what else is out there._
+_This is the research done before the owner picked the first M4 model ("BMW M4" by Huzaifa Zaeem; the model above is the same mesh under another upload). It is kept because it explains what else is out there._
 
 Searched Sketchfab (API, sorted by likes, downloadable only) plus general web search. The rule applied: **the uploader has to actually hold the rights.** A Creative Commons label on a game rip or on a re-upload of somebody else's model is not a licence, and a public repo is exactly where that matters.
 
@@ -286,7 +300,7 @@ public/models/
     car.glb
     binding.json
   local/              git-ignored: raw downloads and anything you can't redistribute
-    bmw-m4-widebody/  the Sketchfab download the M4 is built from
+    bmw-m4-modified-widebody/  the Sketchfab download the M4 is built from
 ```
 
 ```bash
@@ -450,7 +464,7 @@ pnpm model:optimize <in.glb> <out.glb> [--ratio 0.7] [--part-ratio "brake_*=0.2"
 
 The app decodes Meshopt locally. Draco is deliberately not enabled in the loader (its decoder would be fetched from a third-party CDN), so run downloaded models through this script rather than using them raw.
 
-Budget: aim for under ~15 MB and roughly 500k triangles. The M4 is **2.94 MB, 283,089 triangles, 111 mesh nodes**; the stand-in is 2.96 MB, 499,568 triangles, 65 mesh nodes.
+Budget: aim for under ~15 MB and roughly 500k triangles. The M4 is **3.15 MB, 334,114 triangles, 71 mesh nodes**; the stand-in is 2.96 MB, 499,568 triangles, 65 mesh nodes.
 
 ---
 
