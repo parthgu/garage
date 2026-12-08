@@ -22,7 +22,7 @@ This brief is the source of truth. If something here turns out to be impossible 
 - **Logos.** The car's own brand marks are allowed: the badges on the car itself stay (see section 2), and the car brand's own logo may be used in the UI if it helps the design. **Still out:** the F1 logo, Red Bull, and any other third-party logo. Text names of the car are fine.
 
 #### Typography
-- **Display:** [Saira](https://fonts.google.com/specimen/Saira) (variable, with its width axis, via `next/font`) — tall, narrow, monoline, squared-off letterforms with rounded-rectangle curves; slightly technical / motorsport. Used for the giant model word (a heavier weight of the same family), the faded edge text, the side labels and headings. Chosen over Rajdhani (runner-up) and Oxanium.
+- **Display:** [Tomorrow](https://fonts.google.com/specimen/Tomorrow) (via `next/font`): wide, rounded-square letters with flat sides and a sturdy stroke, built like the logo's G. Two voices: **bold italic** for the giant model words and the numbers, **upright** for names, headings and the small labels. It should match the logo without shouting. Chosen over Chakra Petch (cut corners, but thin next to the logo) and Saira, which the site started with: tall, narrow and upright, the opposite posture to the logo.
 - **Body:** a neutral small sans (Inter) for running text and stat descriptions.
 - **Logo:** the owner's G mark (wide, hard-slanted, one rounded shoulder, diagonally cut bar ends, an arrow-like spur), and "GARAGE" in lettering drawn from the same parts. The G alone is the browser-tab icon. See `src/components/ui/Wordmark.tsx`.
 

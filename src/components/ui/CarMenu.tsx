@@ -82,7 +82,7 @@ export function CarMenu({ variant }: { variant: "text" | "pill" }) {
                   <span className={`label text-[0.6875rem] ${current ? "text-paper-hi/60" : "text-ink-soft"}`}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-display text-[1.0625rem] leading-none font-medium whitespace-nowrap" style={{ fontStretch: "75%" }}>
+                  <span className="font-display text-[0.9375rem] leading-none font-medium whitespace-nowrap">
                     <span className={current ? "text-paper-hi/60" : "text-ink-soft"}>{car.make}</span> {car.title} {car.subtitle}
                   </span>
                   {(state === "missing" || pending === i) && (

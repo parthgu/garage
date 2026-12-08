@@ -16,6 +16,8 @@ import { Wordmark } from "./ui/Wordmark";
 // three.js needs a browser: the canvas is client-only and code-split from the shell
 const Scene = dynamic(() => import("./scene/Scene"), { ssr: false });
 
+/** how far the slant carries the top of a giant word's last letter beyond its box, per px of font size */
+const ITALIC_OVERHANG = 0.14;
 /** how far a word lags behind its row while it scrolls through the viewport, px per screen of travel */
 const WORD_LAG = 46;
 
@@ -99,13 +101,26 @@ export function Garage({ initial }: { initial?: string }) {
       const first = words.current[0];
       if (!first) return;
       const widths = words.current.map((word) => (word ? word.offsetWidth / parseFloat(getComputedStyle(word).fontSize) : 1));
-      setMetrics({ ...displayMetrics(getComputedStyle(first).fontFamily), widths });
+      const next = { ...displayMetrics(getComputedStyle(first).fontFamily), widths };
+      // (the same numbers again must not re-render: resizing the words is what calls this)
+      const same = (a: number, b: number) => Math.abs(a - b) < 0.002;
+      setMetrics((m) =>
+        m && same(m.capRatio, next.capRatio) && same(m.baselineRatio, next.baselineRatio) && m.widths.every((w, i) => same(w, widths[i]))
+          ? m
+          : next,
+      );
     };
     measureStage();
     measureFont();
     document.fonts?.ready.then(measureFont);
-    const observer = new ResizeObserver(measureStage);
+    // The words are first laid out in a fallback face; when the real one arrives they change
+    // width, and have to be measured again or they are sized for the wrong letters.
+    const observer = new ResizeObserver(() => {
+      measureStage();
+      measureFont();
+    });
     observer.observe(el);
+    for (const word of words.current) if (word) observer.observe(word);
     return () => observer.disconnect();
   }, []);
 
@@ -245,7 +260,8 @@ export function Garage({ initial }: { initial?: string }) {
   const wordStyle = (i: number): CSSProperties => {
     const { x0, x1, hug, baseline, cap } = layout.word;
     const m = metrics ?? { capRatio: 0.7, baselineRatio: 0.85, widths: [] };
-    const fontSize = Math.min(cap / m.capRatio, (x1 - x0) / (m.widths[i] ?? 2));
+    // (the words are italic: the top of the last letter leans out past the word's own box)
+    const fontSize = Math.min(cap / m.capRatio, (x1 - x0) / ((m.widths[i] ?? 2) + ITALIC_OVERHANG));
     const near = hug === "car" ? x0 : size.w - x1; // distance from the edge the word starts at
     const startsLeft = facing(i) > 0 === (hug === "car");
     return {
@@ -361,7 +377,7 @@ export function Garage({ initial }: { initial?: string }) {
                           </span>
                         </p>
                         <h2
-                          className="display mt-3 text-[1.75rem] font-medium tracking-[0.01em] text-ink sm:text-[2.125rem]"
+                          className="display mt-3 text-[1.375rem] font-medium text-ink sm:text-[1.625rem]"
                           style={{ textTransform: "none" }}
                         >
                           <span className="text-ink-soft">{car.make}</span> {car.title} {car.subtitle}
@@ -371,8 +387,7 @@ export function Garage({ initial }: { initial?: string }) {
                           {car.headline.map((s) => (
                             <div key={s.label}>
                               <dd
-                                className="font-display text-[1.25rem] leading-none font-semibold whitespace-nowrap text-ink"
-                                style={{ fontStretch: "75%" }}
+                                className="font-display text-[1.125rem] leading-none font-semibold whitespace-nowrap text-ink italic"
                                 title={s.note}
                               >
                                 {s.value}

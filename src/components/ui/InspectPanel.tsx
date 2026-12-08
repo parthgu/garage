@@ -75,7 +75,7 @@ export function InspectPanel() {
               )}
               {info.kicker}
             </p>
-            <h2 className="display mt-4 text-[2.5rem] font-medium text-balance text-ink min-[760px]:text-[3.25rem]">{info.name}</h2>
+            <h2 className="display mt-4 text-[1.625rem] font-semibold text-balance text-ink min-[760px]:text-[2rem]">{info.name}</h2>
             <p className="mt-5 text-[0.9375rem] leading-[1.6] text-ink/80">{info.blurb}</p>
 
             {info.specs.length > 0 && (
@@ -83,10 +83,7 @@ export function InspectPanel() {
                 {info.specs.map((s) => (
                   <div key={s.label} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-ink/12 py-3">
                     <dt className="text-[0.8125rem] leading-snug text-ink-soft">{s.label}</dt>
-                    <dd
-                      className="text-right font-display text-[1.25rem] leading-none font-semibold text-ink"
-                      style={{ fontStretch: "80%" }}
-                    >
+                    <dd className="text-right font-display text-[1.0625rem] leading-none font-semibold text-ink">
                       {s.value}
                       {s.unit && <span className="ml-1.5 text-[0.875rem] font-medium text-ink/60">{s.unit}</span>}
                     </dd>

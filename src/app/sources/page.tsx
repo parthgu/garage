@@ -97,7 +97,7 @@ export default function Sources() {
       </header>
 
       <div className="mx-auto max-w-[62rem] px-6 pt-10 pb-24 sm:px-7 sm:pt-16">
-        <h1 className="display text-[3.5rem] font-extrabold tracking-[-0.02em] text-ink sm:text-[5.5rem]">Sources</h1>
+        <h1 className="display text-[2.75rem] font-bold tracking-[-0.02em] text-ink italic sm:text-[4.5rem]">Sources</h1>
         <p className="mt-6 max-w-[38rem] text-[0.9375rem] leading-relaxed text-ink-soft">
           The cars on this site are 3D models made by other people and shared under Creative Commons licences. Each is credited below, with
           its licence and what was changed. The figures come from the manufacturers&apos; own published material; the few that no
@@ -117,7 +117,7 @@ export default function Sources() {
             >
               <div>
                 <p className="label text-ink-soft">{String(i + 1).padStart(2, "0")}</p>
-                <h2 className="display mt-3 text-[1.75rem] font-medium tracking-[0.01em] text-ink" style={{ textTransform: "none" }}>
+                <h2 className="display mt-3 text-[1.375rem] font-medium text-ink" style={{ textTransform: "none" }}>
                   <span className="text-ink-soft">{car.make}</span> {car.title} {car.subtitle}
                 </h2>
                 <p className="label mt-3 text-ink-soft">
@@ -170,7 +170,7 @@ export default function Sources() {
         })}
 
         <section className="mt-14 grid gap-x-12 gap-y-6 border-t border-ink/15 pt-7 md:grid-cols-[15rem_1fr]">
-          <h2 className="display text-[1.75rem] font-medium tracking-[0.01em] text-ink" style={{ textTransform: "none" }}>
+          <h2 className="display text-[1.375rem] font-medium text-ink" style={{ textTransform: "none" }}>
             Everything else
           </h2>
           <div className="space-y-4 text-[0.9375rem] leading-relaxed text-ink">
@@ -182,8 +182,8 @@ export default function Sources() {
               manufacturer; car names are used descriptively.
             </p>
             <p>
-              Typefaces: <External href="https://fonts.google.com/specimen/Saira">Saira</External> by Omnibus-Type and{" "}
-              <External href="https://rsms.me/inter/">Inter</External> by Rasmus Andersson, both under the SIL Open Font License 1.1.
+              Typefaces: <External href="https://fonts.google.com/specimen/Tomorrow">Tomorrow</External> by Tony de Marco and Monika Bartels
+              and <External href="https://rsms.me/inter/">Inter</External> by Rasmus Andersson, both under the SIL Open Font License 1.1.
             </p>
             <p className="text-ink-soft">
               Every number on the site, with the exact wording it was taken from, is in{" "}

@@ -9,7 +9,7 @@
   --color-tone: #dededb; /* faded edge text */
   --color-tone-strong: #c6c6c2; /* the giant word behind the car */
   --color-tone-deep: #b2b2ae; /* ...of the row under the pointer, in the lineup */
-  --font-display: var(--font-saira), "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-display: var(--font-tomorrow), "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
   --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -46,22 +46,20 @@ body {
     radial-gradient(ellipse 70% 60% at 50% 52%, #f6f6f4 0%, #ededeb 55%, #e3e3e0 100%);
 }
 
-/* Display face: Saira - tall, narrow, monoline, squared curves. Width is an axis. */
+/* Display face: Tomorrow - wide, rounded-square letters with flat sides, like the logo's G. */
 .display {
   font-family: var(--font-display);
-  font-stretch: 75%;
   text-transform: uppercase;
-  line-height: 0.92;
+  line-height: 1;
 }
 
 /* small uppercase labels used all over the chrome */
 .label {
   font-family: var(--font-display);
-  font-stretch: 87.5%;
   font-weight: 500;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
