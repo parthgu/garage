@@ -6,7 +6,7 @@ Contents:
 
 1. [The M4 model](#the-m4-model): source, licence, what the pipeline does, how to rebuild it
    - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
-   - [The Mercedes-AMG GT4 model](#the-mercedes-amg-gt4-model): CC-BY-NC-SA, so built locally and not committed
+   - [The Mercedes-AMG GT3 Evo model](#the-mercedes-amg-gt3-evo-model): source, licence, provenance, pipeline
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -170,54 +170,52 @@ Known rough edges: the engine-lid centre plaque is mapped onto the source's dash
 
 ---
 
-## The Mercedes-AMG GT4 model
+## The Mercedes-AMG GT3 Evo model
 
-|                 |                                                                                                                                                                            |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Model           | ["Mercedes AMG GT4 \| www.vecarz.com"](https://sketchfab.com/3d-models/mercedes-amg-gt4-wwwvecarzcom-27ca7f92ae284ec58962e1b5e34deb65) — the GT4-class race car            |
-| Author          | vecarz ([sketchfab.com/heynic](https://sketchfab.com/heynic))                                                                                                              |
-| Licence         | [**CC-BY-NC-SA-4.0**](http://creativecommons.org/licenses/by-nc-sa/4.0/) — NonCommercial, ShareAlike                                                                       |
-| Source file     | glTF download: 645 nodes, 151 meshes, 61 materials, 49 textures, 351,426 triangles, 39 MB                                                                                  |
-| Built           | `public/models/local/mercedes-amg-gt4/car.glb` (**2.24 MB**, 241,890 triangles, 83 mesh nodes, 4 textures) — **git-ignored, not committed**                                |
-| In the repo     | `public/models/mercedes-amg-gt4/binding.json` (its `file` points at the git-ignored GLB), `scripts/build-mercedes-amg-gt4.sh`, `scripts/blender/build_mercedes_amg_gt4.py` |
-| Not in the repo | the raw download (`public/models/local/mercedes-amg-gt4/src/`) and the built GLB                                                                                           |
+|                 |                                                                                                                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model           | ["Mercedes AMG GT3 Evo 2020 \| www.vecarz.com"](https://sketchfab.com/3d-models/mercedes-amg-gt3-evo-2020-wwwvecarzcom-39e77243109f4e5cb7134b6f31c8f619) — the GT3 race car |
+| Author          | vecarz ([sketchfab.com/heynic](https://sketchfab.com/heynic)); the description thanks "Gin Kern Creative Cloud" for sharing it (see provenance below)                       |
+| Licence         | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/)                                                                                                                    |
+| Source file     | glTF download: 179 nodes, 57 meshes, 34 materials, 41 textures, 496,612 triangles, 53 MB                                                                                    |
+| Built           | `public/models/mercedes-amg-gt3-evo/car.glb` (**2.87 MB**, 282,117 triangles, 86 mesh nodes) + `binding.json`                                                               |
+| Not in the repo | the raw download — it lives in the git-ignored `public/models/local/mercedes-amg-gt3-evo/src/`                                                                              |
 
 Required credit (also in the README, `docs/SOURCES.md` and the site UI), copied from the download's `license.txt`:
 
-> This work is based on "Mercedes AMG GT4 | www.vecarz.com" (https://sketchfab.com/3d-models/mercedes-amg-gt4-wwwvecarzcom-27ca7f92ae284ec58962e1b5e34deb65) by vecarz (https://sketchfab.com/heynic) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/). Modified: repainted black metallic (livery included), sponsor stickers removed, split into parts, simplified and compressed.
+> This work is based on "Mercedes AMG GT3 Evo 2020 | www.vecarz.com" (https://sketchfab.com/3d-models/mercedes-amg-gt3-evo-2020-wwwvecarzcom-39e77243109f4e5cb7134b6f31c8f619) by vecarz (https://sketchfab.com/heynic) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: repainted black metallic (livery included), stickers removed, split into parts, simplified and compressed.
 
-### Why the GLB is not committed
-
-This is the only model in the repo that is not CC-BY/CC0. NonCommercial means the site must stay non-commercial while it shows this car; ShareAlike means our optimised GLB is a derivative that may only be shared under CC-BY-NC-SA-4.0 too. So, unlike the M4, the GLB is **built locally** into the git-ignored `public/models/local/mercedes-amg-gt4/` and only the scripts, binding, manifest and docs are committed. On a machine (or a deploy) that has not built it, the `/mercedes-amg-gt4` page stays up and says "model unavailable". If the owner later decides to commit it, it must be labelled CC-BY-NC-SA-4.0 with the credit above, and the site must remain non-commercial.
+This replaced an earlier pick, vecarz's "Mercedes AMG GT4" (CC-BY-NC-SA-4.0; its GLB was never committed). Its pipeline, manifest and sources are in the git history.
 
 ### A note on provenance
 
-As with the M4, worth having on file. The download's internal names look like a racing-simulator car rather than an original modelling job: Portuguese part names (`ESCAPAMENTO` exhaust, `MANGUEIRAS` hoses, `BATENTE` door jamb, `RADIADOR`), sim-style cockpit assets (`RPMLED_*`, `RPMBAR_*`, `DISPLAY_RACELOGIC`, `sas_driver_info`, `LUMIRANK`), a buckled and an unbuckled set of belts, and a real team livery. The Sketchfab description credits another user ("credit [MattDoesBlender]") but links to an unrelated McMurtry model. None of this proves anything, but it means the uploader's right to license the geometry is unverified. Another reason, besides NC-SA, to keep the GLB out of the public repo; the owner should weigh it before ever publishing the built model.
+Worth having on file, as for the M4. The upload's description reads: "Thank you [Gin Kern Creative Cloud] for sharing this beautiful model, I am so sorry list your name here so late after I realise I forgot list your credit", linking to <https://sketchfab.com/3d-models/2020-mercedes-amg-gt3-evo-648f50c6e8994dc882fc9bce95579bcc> — a listing that **no longer exists** (the Sketchfab API returns 404), so the original uploader's licence cannot be checked. The file itself looks like a game asset rather than an original modelling job: material names in the Unreal Engine style (`MI_…_Inst` material instances, `*_Share` shared materials, the engine default `WorldGridMaterial`), "`.obj.cleaner.materialmerger.gles`" node names from Sketchfab's converter, and a real team's race livery with drivers' names. The car is in Assetto Corsa Competizione, a racing game built on Unreal Engine — this matches the pattern that ruled out most of the M4 [candidates](#candidates), and means the CC-BY label may not be the uploader's to give. The owner chose this model and asked for it to be committed; if that is ever challenged, backing out is removing the car from `src/cars/index.ts` and deleting `public/models/mercedes-amg-gt3-evo/car.glb`.
 
 ### What the pipeline does
 
-`scripts/build-mercedes-amg-gt4.sh` runs the same two steps as the M4:
+`scripts/build-mercedes-amg-gt3-evo.sh` runs the same two steps as the M4:
 
-1. **`scripts/blender/build_mercedes_amg_gt4.py`** (headless Blender), written from `inspect_source.py`'s output:
-   - The painted body is **one connected shell** — hood, bumpers, fenders, roof and hatch are welded together, so connected islands cannot separate them. But the livery is unwrapped panel by panel, so the shell is split along its **UV seams** (which follow the real shut lines) and each UV island is classified by position (`classify_panel`). Doors, mirrors (split off the door skin), wheels, brakes, lamps and glass come as separate meshes or islands and are classified like the M4 (`classify`, `part_at`).
-   - Materials become **roles**. The livery — sponsor logos, race number, stripes — is all in the paint texture, so it simply goes black with the `paint` role; the tyre sidewall branding goes with the `tire` role. The wing is `carbon`; splitter and diffuser are `trim`.
-   - Dropped: the race-number light boxes, the second (unbuckled) set of seat belts, the inner copies of the glass, and two third-party stickers that are separate geometry (a yellow window marker and a fuel-filler sticker).
-   - **Kept with their original look** (`keep_*`): the chrome **star** on the hatch and chrome **AMG** letters in the grille, the **star in the grille** and the **"Mercedes-Benz" laurel badge** on the nose and the **AMG sun strip**. The grille star is drawn in the 4K livery texture and the other textured badges sit on a shared decal sheet, so the script **crops each badge's region into its own small texture** and remaps its UVs: the GLB carries none of the sponsor artwork.
-   - The interior (cage, wiring, switch panels, devices) is scenery only: one `body__interior` node with the `interior` role, so its third-party device labels are not shown.
-2. **`scripts/optimize-model.mjs`**. Nearly half the source is the race interior (167k triangles); it is simplified to 15%. Rims go to 45%, black hardware to 60–70%. Painted panels, glass and lamps are left untouched (the glossy black metallic paint shows any faceting).
+1. **`scripts/blender/build_mercedes_amg_gt3_evo.py`** (headless Blender), written from `inspect_source.py`'s output:
+   - Most body panels are already **separate islands** of the livery mesh — hood, front bumper, front fenders, doors, mirrors, rear bumper, decklid, wing — and are classified by position (`classify_livery`). Only the central shell (roof, pillars, rear quarters, sills) is one piece; it is split along its **UV seams**, which follow the shut lines (`classify_shell_panel`). Black hardware is placed by position (`part_at`); the long pieces that run the length of the car (underbody, the carbon splitter-skirt-diffuser) are first split along their UV seams, and only an island that still runs the whole length is cut face by face (`region_at`). The splitter blade is a single sheet facing down (drawn double-sided in the source), so the script adds a flipped copy — the app's role materials are single-sided.
+   - Materials become **roles**. The livery — team and sponsor logos, race number, the large AMG lettering on hood and wing — is in the paint texture and goes black with `paint`; tyre sidewall branding goes with `tire`. The wing, splitter, skirts and diffuser carbon is `carbon`.
+   - Dropped: the interior sticker sheet, the window sticker strips and the `WorldGridMaterial` helper mesh.
+   - **Kept with their original look** (`keep_*`): the grille badge sheet (the "Mercedes-Benz" laurel badge on the nose, the AMG grille badge and the grille meshes — the sheet holds nothing else), the lamp internals (their texture carries only small AMG marks), and the chrome **stars** front and rear, which sit on a shared detail atlas and are **cropped** into their own small textures.
+   - The interior (cage, seat, dash, wiring) is scenery only: one `body__interior` node with the `interior` role. The engine and suspension stay in `body__trim`, visible when the exploded view lifts the hood.
+2. **`scripts/optimize-model.mjs`**: the 190k-triangle interior is simplified hardest, then engine/suspension, brake hardware and the 12.5k-triangle rims, with a looser error bound (`--error 0.002`) that only applies to simplified nodes. Painted panels, glass and lamps are left untouched (the glossy black metallic paint shows any faceting). Textures go to 512px WebP.
 
-### Building it
+**Git LFS is not needed**: the GLB is under 3 MB.
+
+### Rebuilding it
 
 ```bash
-# 1. download the glTF from Sketchfab (needs a free account: "Autoconverted format (glTF)")
-#    and unzip it to public/models/local/mercedes-amg-gt4/src/   (scene.gltf, scene.bin, textures/, license.txt)
+# 1. download the glTF from Sketchfab ("Autoconverted format (glTF)") and unzip it to
+#    public/models/local/mercedes-amg-gt3-evo/src/   (scene.gltf, scene.bin, textures/, license.txt)
 # 2. build
-BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-mercedes-amg-gt4.sh
-#    -> public/models/local/mercedes-amg-gt4/car.glb, then prints the binding check
-# 3. pnpm dev and open /mercedes-amg-gt4
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-mercedes-amg-gt3-evo.sh
+#    -> public/models/mercedes-amg-gt3-evo/car.glb, then prints the binding check
 ```
 
-Known rough edges: the rear quarter panels and side skirts stay with the body; the door glass moves with the door (there are no separate `glass_side_*` parts); the hatch's UV islands are grouped by a position test (`decklid`), so a shut line there is approximate. Coordinates in the script are the model's own units (nose to −Y, the car's right to −X, ~4.02 units long).
+Known rough edges: the rear quarters, sills and side exhausts stay with the body; the door glass moves with the door (there are no separate `glass_side_*` parts); the face-by-face splits of the underbody and carbon aero are straight cuts at fixed stations. Coordinates in the script are the model's own units, which are metres (nose to +X, the car's left to +Y).
 
 ---
 
