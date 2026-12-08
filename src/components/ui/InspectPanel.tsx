@@ -142,6 +142,7 @@ export function InspectPanel() {
                         ) : (
                           credit.basedOn.author
                         )}
+                        {credit.basedOn.license !== credit.license && ` (${credit.basedOn.license})`}
                       </>
                     )}
                     , licensed under{" "}

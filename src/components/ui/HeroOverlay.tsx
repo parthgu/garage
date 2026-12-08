@@ -208,6 +208,7 @@ export function HeroOverlay() {
                     {credit.basedOn.title}
                   </a>{" "}
                   by {credit.basedOn.author}
+                  {credit.basedOn.license !== credit.license && ` (${credit.basedOn.license})`}
                 </>
               )}
               , {credit.license}
