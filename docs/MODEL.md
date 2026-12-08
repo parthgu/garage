@@ -58,7 +58,7 @@ The owner has reviewed this and decided to use the model on the strength of its 
 | Wheels (4)                | 121k                      | 62k                                                                          |
 | Interior + engine         | 102k                      | 62k                                                                          |
 | Body, lights, glass, aero | 130k                      | 116k (splitter, diffuser and cabin carbon trimmed; painted panels untouched) |
-| File size                 | 22 MB (glTF + bin + PNGs) | 3.17 MB                                                                      |
+| File size                 | 22 MB (glTF + bin + PNGs) | 3.18 MB                                                                      |
 
 The **interior** is kept (simplified) because it is visible through the glass and when the doors and roof come off in the exploded view; it is not interactive. The **engine** is a real mesh under the hood: it is kept as the node `body__keep_engine`, hidden by the hood until the exploded view lifts it away, and is there for a later engine-inspect feature.
 
