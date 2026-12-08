@@ -7,7 +7,7 @@ Contents:
 1. [The M4 model](#the-m4-model): source, licence, what the pipeline does, how to rebuild it
    - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
    - [The Mercedes-AMG GT3 Evo model](#the-mercedes-amg-gt3-evo-model): source, licence, provenance, pipeline
-   - [The M3 GTR model](#the-m3-gtr-model): a non-commercial game-derived model that is **not committed**, and how to rebuild it locally
+   - [The M3 GTR model](#the-m3-gtr-model): source, licence (non-commercial), provenance, pipeline
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -240,10 +240,10 @@ Known rough edges: the rear quarters, sills and side exhausts stay with the body
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Model       | ["BMW M3 GTR E46 Street ACschnitzer BlackEdition"](https://sketchfab.com/3d-models/bmw-m3-gtr-e46-street-acschnitzer-blackedition-7f060f9d44b74c34a5184399a6cfc6d7) |
 | Author      | Alex.Ka. ([sketchfab.com/Alex.Ka.](https://sketchfab.com/Alex.Ka.))                                                                                                 |
-| Licence     | [CC-BY-NC-4.0](http://creativecommons.org/licenses/by-nc/4.0/) — **non-commercial**, and see the provenance note below                                              |
+| Licence     | [CC-BY-NC-4.0](http://creativecommons.org/licenses/by-nc/4.0/): **non-commercial**. See the licence and provenance notes below                                      |
 | Source file | glTF download: 56 meshes, 56 materials, 25 textures, 78,982 triangles, 14 MB                                                                                        |
-| Built file  | `public/models/local/bmw-m3-gtr-e46/car.glb` (**1.30 MB**, 106,868 triangles, 91 mesh nodes, 14 textures) — **git-ignored, not in the repo**                        |
-| In the repo | `public/models/bmw-m3-gtr-e46/binding.json` (its `file` is the absolute path `/models/local/bmw-m3-gtr-e46/car.glb`), the build scripts, and the car's manifest     |
+| In the repo | `public/models/bmw-m3-gtr-e46/car.glb` (**1.24 MB**, 106,868 triangles, 91 mesh nodes, 14 textures) + `binding.json`                                                |
+| Not in repo | the raw download, which lives in the git-ignored `public/models/local/bmw-m3-gtr-e46/source/`                                                                       |
 
 Required credit (also in the README, `docs/SOURCES.md` and the site UI, from the download's `license.txt`):
 
@@ -251,14 +251,10 @@ Required credit (also in the README, `docs/SOURCES.md` and the site UI, from the
 
 (The author's Sketchfab display name is a stylised spelling of "ALEX. KA." with a car emoji; the credit uses the account name.)
 
-### Why the GLB is not committed
+### Licence and provenance
 
-Two reasons, either of which is enough:
-
-1. **NonCommercial.** CC BY-NC allows use only for non-commercial purposes. That fits a for-fun site, but committing the file to a public repo hands it to anyone, for any purpose.
-2. **Provenance.** The Sketchfab description says the model comes from the video game _Need for Speed: Most Wanted_ (2005), modified by the uploader. Geometry taken from a game belongs to the game's publisher, so the uploader may not be able to grant any licence on it — the same reason most of the M4 [candidates](#candidates) were rejected.
-
-So the GLB is built locally into the git-ignored `public/models/local/bmw-m3-gtr-e46/`, and only the scripts, manifest, binding and docs are committed. On a machine (or a deployment) that has not built it, `/bmw-m3-gtr-e46` still renders and says "model unavailable". The repo owner decides whether to commit or deploy the file; until they do, it stays local.
+- **NonCommercial (NC).** CC BY-NC allows use for non-commercial purposes only, with credit. The owner has confirmed the site is non-commercial (no ads, no sponsorship, no paid features) and decided on that basis to commit and ship the built GLB, as with the M4. If the site ever stops being non-commercial, this model has to go first.
+- **Provenance.** For the owner's information: the Sketchfab description says the model comes from the video game _Need for Speed: Most Wanted_ (2005), modified by the uploader. A Creative Commons licence only covers what the uploader had the right to license, so being non-commercial does not settle this part. The site relies on the published licence, as it does for the other cars. Backing out is one change: delete `public/models/bmw-m3-gtr-e46/car.glb` (the car's row then says the model is not in the build), or remove the car from `cars` in `src/cars/index.ts`.
 
 ### What this particular car is
 
@@ -281,7 +277,7 @@ The real BMW M3 GTR road version (2001) is the street-legal twin of BMW's ALMS r
 | ---------- | ------------------------- | --------------------------------------------- |
 | Triangles  | 78,982                    | 106,868 (back faces added; cabin, calipers ½) |
 | Draw calls | —                         | ~220 in the hero with shadows (`?debug`)      |
-| File size  | 14 MB (glTF + bin + PNGs) | 1.30 MB                                       |
+| File size  | 14 MB (glTF + bin + PNGs) | 1.24 MB                                       |
 
 Parts: the same ids as the M4 where the car has the part (`hood`, `grille`, `bumper_front/rear`, `fender_fl/fr`, `door_l/r`, `mirror_l/r`, `gill_l/r`, `wheel_*`, `brake_*`, `headlight_l/r`, `taillight_l/r`, `roof`, `decklid`, `exhaust`, `glass_*`), plus **`wing`**; there is no `diffuser` (the rear bumper runs down to the tailpipes, and its small vents stay with it). The inner halves of the taillights are on the decklid, as on the real E46 coupe.
 
@@ -293,7 +289,7 @@ Parts: the same ids as the M4 where the car has the part (`hood`, `grille`, `bum
 #    (scene.gltf, scene.bin, textures/, license.txt)
 # 2. build
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bmw-m3-gtr-e46.sh
-#    -> public/models/local/bmw-m3-gtr-e46/car.glb, then prints the binding check
+#    -> public/models/bmw-m3-gtr-e46/car.glb, then prints the binding check
 # 3. pnpm dev and open /bmw-m3-gtr-e46
 ```
 
@@ -367,10 +363,10 @@ public/models/
   standin/            the CC0 stand-in car, kept as a fallback
     car.glb
     binding.json
-  bmw-m3-gtr-e46/     the M3 GTR: binding.json only - its GLB is built locally (see above)
+  bmw-m3-gtr-e46/     the M3 GTR
   local/              git-ignored: raw downloads and anything you can't redistribute
     bmw-m4-modified-widebody/  the Sketchfab download the M4 is built from
-    bmw-m3-gtr-e46/   the M3 GTR download (source/) and its built car.glb
+    bmw-m3-gtr-e46/   the M3 GTR download (source/)
 ```
 
 ```bash

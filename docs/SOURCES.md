@@ -319,7 +319,7 @@ The model's Sketchfab description thanks "Gin Kern Creative Cloud" for sharing i
 
 This work is based on "BMW M3 GTR E46 Street ACschnitzer BlackEdition" (https://sketchfab.com/3d-models/bmw-m3-gtr-e46-street-acschnitzer-blackedition-7f060f9d44b74c34a5184399a6cfc6d7) by Alex.Ka. (https://sketchfab.com/Alex.Ka.) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/).
 
-**Modified:** repainted (paint to black metallic, wheels and trim to black; original badges, plates, lamp and grille-mesh textures kept), a dashboard decal removed, split into separately named parts and compressed. **Non-commercial licence, and the uploader states the geometry comes from the game _Need for Speed: Most Wanted_ (2005), so the built file is not committed** — see [`MODEL.md`](MODEL.md#the-m3-gtr-model). The pipeline is `scripts/build-bmw-m3-gtr-e46.sh`.
+**Modified:** repainted (paint to black metallic, wheels and trim to black; original badges, plates, lamp and grille-mesh textures kept), a dashboard decal removed, split into separately named parts and compressed. **Non-commercial licence**; the uploader states the geometry comes from the game _Need for Speed: Most Wanted_ (2005) — see the licence and provenance notes in [`MODEL.md`](MODEL.md#the-m3-gtr-model). The pipeline is `scripts/build-bmw-m3-gtr-e46.sh`.
 
 ### Other assets
 

@@ -1,6 +1,6 @@
 {
-  "name": "BMW M3 GTR (E46) - \"BMW M3 GTR E46 Street ACschnitzer BlackEdition\" by Alex.Ka., CC-BY-NC-4.0, modified. Not committed: built locally by scripts/build-bmw-m3-gtr-e46.sh",
-  "file": "/models/local/bmw-m3-gtr-e46/car.glb",
+  "name": "BMW M3 GTR (E46) - \"BMW M3 GTR E46 Street ACschnitzer BlackEdition\" by Alex.Ka., CC-BY-NC-4.0, modified",
+  "file": "car.glb",
   "forward": "+z",
   "defaultRole": "trim",
   "materials": {

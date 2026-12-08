@@ -6,15 +6,13 @@
 # Needs Blender 4.2+ (set BLENDER=/path/to/blender if it is not on PATH).
 # See docs/MODEL.md ("The M3 GTR model").
 #
-# The model is CC-BY-NC-4.0 and its geometry comes from a video game, so the
-# GLB is NOT committed: it is written to the git-ignored
-# public/models/local/bmw-m3-gtr-e46/car.glb, which the committed
-# public/models/bmw-m3-gtr-e46/binding.json points at.
+# The model is CC-BY-NC-4.0 (non-commercial, like this site). The raw download
+# stays in the git-ignored public/models/local/; the built GLB is committed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 SRC="${1:-public/models/local/bmw-m3-gtr-e46/source/scene.gltf}"
-OUT="public/models/local/bmw-m3-gtr-e46/car.glb"
+OUT="public/models/bmw-m3-gtr-e46/car.glb"
 BLENDER="${BLENDER:-blender}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
