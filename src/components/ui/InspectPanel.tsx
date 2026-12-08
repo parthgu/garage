@@ -128,6 +128,22 @@ export function InspectPanel() {
                     ) : (
                       credit.author
                     )}
+                    {credit.basedOn && (
+                      <>
+                        , based on{" "}
+                        <a className="underline underline-offset-2 hover:text-ink" href={credit.basedOn.url}>
+                          {credit.basedOn.title}
+                        </a>{" "}
+                        by{" "}
+                        {credit.basedOn.authorUrl ? (
+                          <a className="underline underline-offset-2 hover:text-ink" href={credit.basedOn.authorUrl}>
+                            {credit.basedOn.author}
+                          </a>
+                        ) : (
+                          credit.basedOn.author
+                        )}
+                      </>
+                    )}
                     , licensed under{" "}
                     {credit.licenseUrl ? (
                       <a className="underline underline-offset-2 hover:text-ink" href={credit.licenseUrl}>

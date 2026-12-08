@@ -196,7 +196,21 @@ export function HeroOverlay() {
               >
                 {credit.title}
               </a>{" "}
-              by {credit.author}, {credit.license}
+              by {credit.author}
+              {credit.basedOn && (
+                <>
+                  , based on{" "}
+                  <a
+                    className="pointer-events-auto underline decoration-ink/20 underline-offset-2 hover:text-ink"
+                    href={credit.basedOn.url}
+                    tabIndex={tab}
+                  >
+                    {credit.basedOn.title}
+                  </a>{" "}
+                  by {credit.basedOn.author}
+                </>
+              )}
+              , {credit.license}
               {credit.changes ? ` — ${credit.changes}` : ""}
             </p>
           )}

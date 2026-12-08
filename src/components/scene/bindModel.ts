@@ -1,4 +1,4 @@
-import { Box3, Group, type Material, Matrix3, Matrix4, type Mesh, type Object3D, Sphere, Vector3 } from "three";
+import { Box3, DoubleSide, Group, type Material, Matrix3, Matrix4, type Mesh, type Object3D, Sphere, Vector3 } from "three";
 import type { CarManifest, MaterialRole, ModelBinding, PartDef } from "@/cars/types";
 import { baseOpacity, makeMaterial, ROLES } from "./materials";
 import { LAYER_CAR } from "./stage";
@@ -130,6 +130,7 @@ export function bindModel(scene: Object3D, binding: ModelBinding, car: CarManife
         const key = role === "keep" ? `keep:${m.uuid}` : role;
         if (!cache.has(key)) {
           const made = makeMaterial(role, m);
+          if (binding.doubleSided && role !== "keep") made.side = DoubleSide;
           baseOpacity(made);
           cache.set(key, made);
         }
