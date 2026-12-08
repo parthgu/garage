@@ -38,6 +38,9 @@ export interface Spec {
   source: string;
 }
 
+/** A headline figure the manufacturer did not publish: shown as a dash, never filled in from elsewhere. */
+export const unpublished = (label: string, source: string): Spec => ({ label, value: "—", note: "Not published", source });
+
 /** Copy + data shown when a part is inspected. Shared by mirrored parts (4 wheels -> 1 info). */
 export interface PartInfo {
   id: string;
@@ -91,8 +94,12 @@ export interface CarManifest {
   dimensions: Vec3;
   /** one or two sentences for the hero */
   description: string;
-  /** headline numbers for the hero stat cards */
-  headline: Spec[];
+  /**
+   * The three headline numbers, the same three for every car and in this order:
+   * acceleration, top speed, power. A figure the manufacturer never published is
+   * `unpublished(...)`: the slot stays, with a dash in it, rather than a made-up number.
+   */
+  headline: [Spec, Spec, Spec];
   /** whole-car spec sheet */
   overview: PartInfo;
   info: Record<string, PartInfo>;

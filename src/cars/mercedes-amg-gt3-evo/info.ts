@@ -1,4 +1,4 @@
-import type { PartInfo, Spec, Vec3 } from "../types";
+import { type PartInfo, type Spec, type Vec3, unpublished } from "../types";
 
 /**
  * Inspect-panel copy and spec callouts for the Mercedes-AMG GT3 race car in its
@@ -29,8 +29,12 @@ const power: Spec = { label: "Power", value: "550", unit: "hp", note: "404 kW", 
 const torque: Spec = { label: "Torque", value: "650", unit: "Nm", source: PAGE };
 const sprint: Spec = { label: "0-100 km/h", value: "3.0", unit: "sec", source: PAGE };
 
-/** The three stat cards in the hero. */
-export const headline: Spec[] = [sprint, power, { label: "Weight", value: "< 1,285", unit: "kg", note: BOP, source: L19 }];
+/**
+ * The three headline numbers: acceleration, top speed, power (the same order for every car).
+ * Mercedes-AMG publishes no top speed for the GT3 (it depends on gearing, aero trim and the
+ * Balance of Performance), so that slot is empty rather than borrowed from a road car.
+ */
+export const headline: [Spec, Spec, Spec] = [sprint, unpublished("Top speed", "amg-gt3-not-published"), power];
 
 /** The whole-car spec sheet ("Specs"). */
 export const overview: PartInfo = {

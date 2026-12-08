@@ -25,8 +25,8 @@ const TD = "porsche-td-2022";
 const PCOM = "porsche-com";
 const EPA = "epa-2023";
 
-/** The three stat cards in the hero. */
-export const headline: Spec[] = [
+/** The three headline numbers: acceleration, top speed, power (the same order for every car). */
+export const headline: [Spec, Spec, Spec] = [
   { label: "0-60 mph", value: "3.0", unit: "sec", source: US },
   { label: "Top speed", value: "184", unit: "mph", source: US },
   { label: "Power", value: "518", unit: "hp", source: US },

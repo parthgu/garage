@@ -299,7 +299,8 @@ export function Lineup() {
                         >
                           <span className="text-ink-soft">{car.make}</span> {car.title} {car.subtitle}
                         </h2>
-                        <dl className={`mt-4 flex gap-7 ${alignLeft ? "" : "flex-row-reverse"}`}>
+                        {/* always in the same order, whichever side the caption is on */}
+                        <dl className="mt-4 flex gap-7">
                           {car.headline.map((s) => (
                             <div key={s.label}>
                               <dd

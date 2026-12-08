@@ -22,8 +22,8 @@ const GL25 = "bmw-global-2025";
 const US21 = "bmw-us-2021";
 const EPA = "epa-2025";
 
-/** The three stat cards in the hero. */
-export const headline: Spec[] = [
+/** The three headline numbers: acceleration, top speed, power (the same order for every car). */
+export const headline: [Spec, Spec, Spec] = [
   { label: "0-60 mph", value: "3.4", unit: "sec", source: US25 },
   { label: "Top speed", value: "155", unit: "mph", note: "Limited", source: US25 },
   { label: "Power", value: "523", unit: "hp", source: US25 },

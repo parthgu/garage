@@ -1,4 +1,4 @@
-import type { PartInfo, Spec } from "../types";
+import { type PartInfo, type Spec, unpublished } from "../types";
 
 /**
  * Inspect-panel copy and spec callouts for the BMW M3 GTR (E46) road version.
@@ -10,7 +10,8 @@ import type { PartInfo, Spec } from "../types";
  * BMW's own later sources disagree with each other about this car's road-car
  * power (350 vs 380 hp), top speed and how many were built, and none gives a
  * 0-100 km/h time - so the site uses the 2001 specification sheet throughout
- * and leaves those out (see "Not published / conflicting" in SOURCES.md).
+ * and leaves those out (see "Not published / conflicting" in SOURCES.md). The one
+ * exception is the top speed in the headline numbers, which is BMW M's own figure.
  * Figures are metric, as BMW published them: the road car was never offered in
  * the US, and converting would put numbers on the site that BMW did not print.
  *
@@ -19,17 +20,23 @@ import type { PartInfo, Spec } from "../types";
  *                       + its attached specification sheet (road version)
  *   bmw-gtr-race-2001   BMW Group press release "New BMW M3 GTR unveiled for ALMS" (14 Mar 2001)
  *   bmw-alms-final-2001 BMW Group press release on the 2001 ALMS final (7 Oct 2001)
+ *   bmw-m-magazine      BMW M magazine article "The BMW M3 GTR Strassenversion" (bmw-m.com) - top speed only
  */
 
 const ROAD = "bmw-gtr-road-2001";
 const RACE = "bmw-gtr-race-2001";
 const ALMS = "bmw-alms-final-2001";
+const MMAG = "bmw-m-magazine";
 
-/** The three stat cards in the hero. */
-export const headline: Spec[] = [
-  { label: "Engine", value: "4.0", unit: "L V8", source: ROAD },
+/**
+ * The three headline numbers: acceleration, top speed, power (the same order for every car).
+ * BMW never published an acceleration time for the road car, so that slot is empty. The top
+ * speed is BMW M's figure; BMW Group Classic's page prints the standard M3's instead.
+ */
+export const headline: [Spec, Spec, Spec] = [
+  unpublished("0-100 km/h", "bmw-gtr-not-published"),
+  { label: "Top speed", value: "295", unit: "km/h", source: MMAG },
   { label: "Power", value: "350+", unit: "hp", note: "More than 258 kW", source: ROAD },
-  { label: "Weight", value: "1,350", unit: "kg", note: "Approx., empty", source: ROAD },
 ];
 
 /** The whole-car spec sheet ("Specs"). */

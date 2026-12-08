@@ -235,7 +235,7 @@ Car: **Mercedes-AMG GT3**, the customer race car for the GT3 class, in the evolu
 
 ### GT3 Evo: not published — deliberately left out
 
-Looked for in the sources above and not found, so the site does not state them: wheelbase and track, a top speed, a downforce figure, caliper piston counts and the brake disc material of the evolution car, the number of traction-control and ABS settings, and the hood material (the 2015 launch release lists carbon body panels for the original car; it is not used for the evolution model). Later special editions (e.g. "EDITION 55", "130Y") have different power, dimensions and prices and are not mixed in.
+Looked for in the sources above and not found, so the site does not state them: wheelbase and track, a top speed (`amg-gt3-not-published`: the headline numbers keep the slot and show a dash; figures quoted elsewhere belong to the road-going AMG GT or to unofficial lap-time sites), a downforce figure, caliper piston counts and the brake disc material of the evolution car, the number of traction-control and ABS settings, and the hood material (the 2015 launch release lists carbon body panels for the original car; it is not used for the evolution model). Later special editions (e.g. "EDITION 55", "130Y") have different power, dimensions and prices and are not mixed in.
 
 ## BMW M3 GTR (E46) road version
 
@@ -289,10 +289,19 @@ Car: **2001 BMW M3 GTR road version** (E46), the street-legal M3 GTR announced a
 | GT manufacturers | BMW first, 204 points | "Manufacturers 1. BMW, 204 2. Porsche, 180"                                    |
 | GT drivers       | Jörg Müller first     | "Final standings GT Class ALMS 2001, drivers: 1. Jörg Müller, BMW, 191 points" |
 
+### `bmw-m-magazine` — BMW M magazine
+
+"The BMW M3 GTR Strassenversion", BMW M magazine, bmw-m.com, undated.
+<https://www.bmw-m.com/en_PM/topics/magazine-article-pool/bmw-m3-gtr-strassenversion.html>
+
+| Used for  | Value    | Wording in the source                                                                                                                                                                            |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Top speed | 295 km/h | The article gives the road car's top speed (Vmax) as 295 km/h. The page could not be re-fetched when this entry was added (8 December 2026), so the wording is not quoted; check it on the page. |
+
 ### Not published, or conflicting — deliberately left out
 
-- **0–100 km/h / 0–60 mph:** BMW published no acceleration figure for the road car.
-- **Top speed:** BMW's sources disagree — the BMW M magazine article "The BMW M3 GTR Strassenversion" (bmw-m.com, undated) gives 295 km/h; the BMW Group Classic model page gives 250 km/h limited / 280 km/h unlimited (the standard M3's figures). Left out.
+- **0–100 km/h / 0–60 mph** (`bmw-gtr-not-published`): BMW published no acceleration figure for the road car. The headline numbers keep the slot and show a dash. Figures quoted elsewhere (4.7 s is common) are not BMW's.
+- **Top speed:** BMW's sources disagree. The BMW M magazine article gives 295 km/h (`bmw-m-magazine` above; used for the headline number); the BMW Group Classic model page gives 250 km/h limited / 280 km/h unlimited, which are the standard M3's figures.
 - **Road-car power:** the 2001 sheet and BMW's 2007 "Twenty Years of the BMW M3" press kit say 350 hp / 258 kW; BMW of North America (2015) and the BMW Group Classic page say 380 hp (Classic also prints 258 kW). The site uses the 2001 sheet.
 - **Race-car power:** quoted variously as over 400, 444, 450, 460 and 493 hp across BMW releases from 2001 to 2025. The site only repeats the 2001 road-car release's "in excess of 450 hp", in prose.
 - **Number built:** BMW M magazine and BMW Group Classic say ten; BMW of North America (2015) says six were completed. Left out (the site says "a small series", as the 2001 release does).
