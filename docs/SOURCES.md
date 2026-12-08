@@ -81,6 +81,68 @@ Looked for in the sources above and not found, so the site does not state them:
 
 Also note: BMW's metric and US figures come from different measurement standards (e.g. DIN/EU unladen weight vs. US curb weight). The site uses US figures throughout rather than mixing them.
 
+## BMW M3 GTR (E46) road version
+
+Car: **2001 BMW M3 GTR road version** (E46), the street-legal M3 GTR announced alongside the ALMS race car. In the code each spec carries one of the ids below (`src/cars/bmw-m3-gtr-e46/info.ts`). Figures are **metric, as BMW published them**: the road car was never offered in the US, and converting them would put numbers on the site that BMW did not print.
+
+### `bmw-gtr-road-2001` — BMW press release + specification sheet, road version
+
+"The BMW M3 GTR heads for the road – the truly ultimate driving machine", BMW AG media information, 25 September 2001, with its attached specification sheet "Specifications BMW M3 GTR (road version)".
+<https://newsroom.bmwgroup.com/americas/the-bmw-m3-gtr-heads-for-the-road---the-truly-ultimate-driving-machine> (formerly press.bmwgroup.com/usa/article/detail/T0022073EN_US; the sheet is the attachment "M3 GTR Specifications.pdf")
+
+| Used for                 | Value                                                          | Wording in the source                                                                                                                                                                                                                                    |
+| ------------------------ | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Engine                   | 4.0 L V8, 90°, naturally aspirated, 3,997.3 cc                 | "8-cylinder V naturally aspirated engine with 90 degree cylinder banks" · "Cubic capacity: 3997.3 ccm" · "The 4.0 litre V8 engine with a cylinder bank angle of 90 degrees"                                                                              |
+| Bore x stroke            | 94 x 72 mm                                                     | "Bore x stroke: 94 mm x 72 mm"                                                                                                                                                                                                                           |
+| Power                    | more than 350 hp / 258 kW at 7,250 rpm                         | "Max. output: More than 350 hp at 7250 rpm" · "the road version still generates more than 258 kW (350 hp)"                                                                                                                                               |
+| Race engine (blurb only) | in excess of 450 hp                                            | "resembles the race version featuring in excess of 450 hp. Due to the necessary adaptations regarding emissions and noise levels…"                                                                                                                       |
+| Torque                   | 365 Nm at 5,000 rpm                                            | "Max. torque: 365 Nm at 5000 rpm"                                                                                                                                                                                                                        |
+| Engine construction      | aluminium block and heads, 4 valves, 4 OHC, dry sump, MSS52    | "Cylinder block: Aluminium" · "Cylinder head: Aluminium, four valves per cylinder" · "Four overhead camshafts, chain drive, mechanical bucket tappets" · "Lubrication system: Dry sump" · "Engine management: BMW MSS52"                                 |
+| Transmission             | 6-speed manual, two-disc clutch, variable M diff lock          | "Two-disc sports clutch, 6-speed manual gearbox, variable M differential lock"                                                                                                                                                                           |
+| Close to the race car    | dry sump, gearbox, clutch, diff as on the racer                | "The M3 GTR road version is kept technically as close as possible to the racing version. Apart from the extremely light V8 engine this includes dry sump lubrication, a 6-speed gearbox, a two-disc sports clutch and the variable M differential lock." |
+| Weight                   | approx. 1,350 kg (empty)                                       | "Weight: Approx. 1350 kg (empty)"                                                                                                                                                                                                                        |
+| Dimensions               | 4,617 / 1,784 / 1,345 mm; wheelbase 2,731; clearance 95 mm     | "Length: 4617 mm" · "Width: 1784 mm" · "Height: 1345 mm" · "Ground clearance: 95 mm" · "Wheelbase: 2731 mm"                                                                                                                                              |
+| Body, carbon parts       | steel monocoque; CFRP roof, spoiler, aprons                    | "monocoque sheet steel body with roof and add-on pieces in carbon fibre, two sports seats" · "the roof, the rear spoiler as well as the front and rear aprons are made of carbon fibre reinforced plastic - just like in the race version"               |
+| Aero                     | extended aprons + rear spoiler                                 | "The extended front and rear apron as well as the rear spoiler optimise the aerodynamics of the M3 GTR."                                                                                                                                                 |
+| Bonnet vents             | extra cooling slits                                            | "Additional cooling slits in the bonnet ensure the high-performance powerplant's thermal well-being."                                                                                                                                                    |
+| No comfort equipment     |                                                                | "by completely foregoing any comfort equipment, the two-seater M3 GTR is a car for true purists"                                                                                                                                                         |
+| Suspension               | MacPherson front, central-link rear, extremely lowered         | "Leight-weight construction McPherson strut suspension" · "Leight-weight construction central-link arm axle" · "an extremely lowered suspension" (spelling as in the sheet)                                                                              |
+| Brakes                   | 325 x 28 mm front, 328 x 20 mm rear                            | "Inner-vented, perforated compund brake discs, front: 325 mm x 28 mm, rear: 328 mm x 20 mm" (spelling as in the sheet)                                                                                                                                   |
+| Wheels / tyres           | 8x19 / 9.5x19, 225/40-19 / 255/35-19, forged, 10 double spokes | "Front: 225/40-19 with rim size 8''x19''" · "rear: 255/35-19 with rim size 9.5''x19''" · "Forged aluminium rims in ten double spoke design"                                                                                                              |
+| Small series by BMW M    |                                                                | "will be built by BMW M from January 2002. The flexible production facilities of BMW Individual permit the production of a small series. Road licensing is possible."                                                                                    |
+| Price                    | approx. EUR 250,000                                            | "The price of approx. 250,000 euros"                                                                                                                                                                                                                     |
+
+### `bmw-gtr-race-2001` — BMW Group press release, race car
+
+"New BMW M3 GTR unveiled for ALMS", BMW Group, 14 March 2001.
+<https://newsroom.bmwgroup.com/global/new-bmw-m3-gtr-unveiled-for-alms> (formerly press.bmwgroup.com/global/article/detail/T0003841EN)
+
+| Used for                | Value                                               | Wording in the source                                                                                                                                                                 |
+| ----------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Why road cars exist     | ACO rules → limited production run                  | "In accordance with the regulations of the Automobil Club de l'Ouest (A.C.O.) … BMW Motorsport will be building a limited production run of M3 GTRs in addition to the race version." |
+| Race car carbon parts   | aprons, hood, doors, wings, arches, wing, lid, roof | "front and rear aprons, engine hood, doors, front wings, flared rear wheel arches, rear wing, rear lid and roof outer skin made of CFK"                                               |
+| Race car minimum weight | 1,120 kg                                            | "vehicle weight 1120 kg (minimum stipulated weight)"                                                                                                                                  |
+
+### `bmw-alms-final-2001` — BMW Group press release, 2001 ALMS final
+
+"Victory and titles for BMW in the American Le Mans Series final", BMW Group, 7 October 2001.
+<https://newsroom.bmwgroup.com/global/victory-and-titles-for-bmw-in-the-american-le-mans-series-final> (formerly press.bmwgroup.com/global/article/detail/T0004006EN)
+
+| Used for         | Value                 | Wording in the source                                                          |
+| ---------------- | --------------------- | ------------------------------------------------------------------------------ |
+| GT manufacturers | BMW first, 204 points | "Manufacturers 1. BMW, 204 2. Porsche, 180"                                    |
+| GT drivers       | Jörg Müller first     | "Final standings GT Class ALMS 2001, drivers: 1. Jörg Müller, BMW, 191 points" |
+
+### Not published, or conflicting — deliberately left out
+
+- **0–100 km/h / 0–60 mph:** BMW published no acceleration figure for the road car.
+- **Top speed:** BMW's sources disagree — the BMW M magazine article "The BMW M3 GTR Strassenversion" (bmw-m.com, undated) gives 295 km/h; the BMW Group Classic model page gives 250 km/h limited / 280 km/h unlimited (the standard M3's figures). Left out.
+- **Road-car power:** the 2001 sheet and BMW's 2007 "Twenty Years of the BMW M3" press kit say 350 hp / 258 kW; BMW of North America (2015) and the BMW Group Classic page say 380 hp (Classic also prints 258 kW). The site uses the 2001 sheet.
+- **Race-car power:** quoted variously as over 400, 444, 450, 460 and 493 hp across BMW releases from 2001 to 2025. The site only repeats the 2001 road-car release's "in excess of 450 hp", in prose.
+- **Number built:** BMW M magazine and BMW Group Classic say ten; BMW of North America (2015) says six were completed. Left out (the site says "a small series", as the 2001 release does).
+- The engine code (P60B40) appears only in the undated BMW M magazine article, so it is not used.
+- No official source describes the road car's lights, mirrors, side gills or exhaust; those parts are not inspectable.
+
 ## Assets
 
 ### 3D model
@@ -88,6 +150,10 @@ Also note: BMW's metric and US figures come from different measurement standards
 This work is based on "BMW M4" (https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a) by Huzaifa Zaeem (https://sketchfab.com/huzaifainnovator) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
 
 **Modified:** repainted (all paint and stripes to black metallic, wheel hardware to black; original badges, plates, lamp and engine textures kept), split into separately named parts, simplified and compressed. The pipeline is `scripts/build-m4.sh`; see [`MODEL.md`](MODEL.md).
+
+This work is based on "BMW M3 GTR E46 Street ACschnitzer BlackEdition" (https://sketchfab.com/3d-models/bmw-m3-gtr-e46-street-acschnitzer-blackedition-7f060f9d44b74c34a5184399a6cfc6d7) by Alex.Ka. (https://sketchfab.com/Alex.Ka.) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/).
+
+**Modified:** repainted (paint to black metallic, wheels and trim to black; original badges, plates, lamp and grille-mesh textures kept), a dashboard decal removed, split into separately named parts and compressed. **Non-commercial licence, and the uploader states the geometry comes from the game _Need for Speed: Most Wanted_ (2005), so the built file is not committed** — see [`MODEL.md`](MODEL.md#the-m3-gtr-model). The pipeline is `scripts/build-bmw-m3-gtr-e46.sh`.
 
 ### Other assets
 

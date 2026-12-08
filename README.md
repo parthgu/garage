@@ -52,6 +52,7 @@ Code that runs only in the browser (the 3D scene, the store) reads the car with 
 ## Credits
 
 - **3D model:** This work is based on "BMW M4" (https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a) by Huzaifa Zaeem (https://sketchfab.com/huzaifainnovator) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified for this project: repainted, split into parts, simplified and compressed (`scripts/build-m4.sh`; details in `docs/MODEL.md`).
+- **3D model (M3 GTR):** This work is based on "BMW M3 GTR E46 Street ACschnitzer BlackEdition" (https://sketchfab.com/3d-models/bmw-m3-gtr-e46-street-acschnitzer-blackedition-7f060f9d44b74c34a5184399a6cfc6d7) by Alex.Ka. (https://sketchfab.com/Alex.Ka.) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/). Modified: repainted, split into parts and compressed (`scripts/build-bmw-m3-gtr-e46.sh`). Non-commercial, and game-derived per its uploader, so the built file is **not** in this repo; see `docs/MODEL.md` to build it locally.
 - **Fallback stand-in model** (`public/models/standin`, not an M4): from the "BMW27" Blender demo scene by Mike Pan, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via [blender.org demo files](https://www.blender.org/download/demo-files/). Split into parts and stripped of textures.
 - **Typefaces:** [Saira](https://fonts.google.com/specimen/Saira) (Omnibus-Type) and [Inter](https://rsms.me/inter/) (Rasmus Andersson), both SIL Open Font License 1.1, self-hosted by `next/font`.
 
