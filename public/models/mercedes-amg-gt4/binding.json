@@ -1,0 +1,18 @@
+{
+  "name": "Mercedes-AMG GT4 - \"Mercedes AMG GT4 | www.vecarz.com\" by vecarz, CC-BY-NC-SA-4.0, modified",
+  "file": "/models/local/mercedes-amg-gt4/car.glb",
+  "forward": "+z",
+  "defaultRole": "trim",
+  "materials": {
+    "keep_*": "keep"
+  },
+  "credit": {
+    "title": "Mercedes AMG GT4 | www.vecarz.com",
+    "author": "vecarz",
+    "license": "CC-BY-NC-SA-4.0",
+    "url": "https://sketchfab.com/3d-models/mercedes-amg-gt4-wwwvecarzcom-27ca7f92ae284ec58962e1b5e34deb65",
+    "authorUrl": "https://sketchfab.com/heynic",
+    "licenseUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "changes": "modified: repainted black metallic (livery included), sponsor stickers removed, split into parts, simplified and compressed"
+  }
+}
