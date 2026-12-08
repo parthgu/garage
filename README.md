@@ -50,7 +50,7 @@ Append `?debug` to the URL for a small performance read-out (frame time, draw ca
 
 ## Adding a car
 
-1. **Manifest:** `src/cars/<slug>/manifest.ts` + `info.ts`, shaped like `src/cars/m4/` — `slug`, `make`, the names, dimensions, the three headline numbers (the same three for every car, in this order: acceleration, top speed, power; `unpublished(...)` where the manufacturer gives none), the parts (explode vectors, inspect framing), panel copy and specs. Every number needs a source in `docs/SOURCES.md`.
+1. **Manifest:** `src/cars/<slug>/manifest.ts` + `info.ts`, shaped like `src/cars/m4/` — `slug`, `make`, the names, dimensions, the three headline numbers (the same three for every car, in this order: acceleration, top speed, power; where the manufacturer gives none, a best estimate flagged `estimate: true`, with its basis in `docs/SOURCES.md`), the parts (explode vectors, inspect framing), panel copy and specs. Every number needs a source in `docs/SOURCES.md`.
 2. **Model:** a build script that turns the download into `public/models/<slug>/car.glb` with nodes named `<part>__<material>`, plus `binding.json` next to it (see [`docs/MODEL.md`](docs/MODEL.md); `scripts/blender/build_m4.py` and `scripts/build-m4.sh` are the template). If a model's licence does not allow committing it, keep the GLB in the git-ignored `public/models/local/<slug>/` and point the binding's `file` at it (`"/models/local/<slug>/car.glb"`): the page then shows "model unavailable" on machines that have not built it, instead of breaking.
 3. **Register it:** add the manifest to `cars` in `src/cars/index.ts`. That adds a row to the lineup (the side alternates by itself), the `/<slug>` address and an entry on the Sources page.
 

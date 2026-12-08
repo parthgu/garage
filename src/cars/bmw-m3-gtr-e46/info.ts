@@ -1,4 +1,4 @@
-import { type PartInfo, type Spec, unpublished } from "../types";
+import type { PartInfo, Spec } from "../types";
 
 /**
  * Inspect-panel copy and spec callouts for the BMW M3 GTR (E46) road version.
@@ -30,11 +30,19 @@ const MMAG = "bmw-m-magazine";
 
 /**
  * The three headline numbers: acceleration, top speed, power (the same order for every car).
- * BMW never published an acceleration time for the road car, so that slot is empty. The top
- * speed is BMW M's figure; BMW Group Classic's page prints the standard M3's instead.
+ * BMW never published an acceleration time for the road car, so that one is an estimate: the
+ * figure the motoring press quotes. The top speed is BMW M's figure; BMW Group Classic's page
+ * prints the standard M3's instead.
  */
 export const headline: [Spec, Spec, Spec] = [
-  unpublished("0-100 km/h", "bmw-gtr-not-published"),
+  {
+    label: "0-100 km/h",
+    value: "4.7",
+    unit: "sec",
+    estimate: true,
+    note: "Estimate: BMW published none. The figure quoted in the motoring press",
+    source: "bmw-gtr-sprint-estimate",
+  },
   { label: "Top speed", value: "295", unit: "km/h", source: MMAG },
   { label: "Power", value: "350+", unit: "hp", note: "More than 258 kW", source: ROAD },
 ];

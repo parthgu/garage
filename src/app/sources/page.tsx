@@ -96,7 +96,8 @@ export default function Sources() {
         <h1 className="display text-[3.5rem] font-extrabold tracking-[-0.02em] text-ink sm:text-[5.5rem]">Sources</h1>
         <p className="mt-6 max-w-[38rem] text-[0.9375rem] leading-relaxed text-ink-soft">
           The cars on this site are 3D models made by other people and shared under Creative Commons licences. Each is credited below, with
-          its licence and what was changed. The figures come from the manufacturers&apos; own published material.
+          its licence and what was changed. The figures come from the manufacturers&apos; own published material; the few that no
+          manufacturer published are estimates, marked with a ~ on the site and explained below.
         </p>
 
         {cars.map((car, i) => {

@@ -34,12 +34,11 @@ export interface Spec {
   unit?: string;
   /** small print shown under the value (conditions, options) */
   note?: string;
+  /** not a published figure but a best estimate: shown with a "~" in front, and explained in `note` */
+  estimate?: boolean;
   /** id of the entry in docs/SOURCES.md that this number was verified against */
   source: string;
 }
-
-/** A headline figure the manufacturer did not publish: shown as a dash, never filled in from elsewhere. */
-export const unpublished = (label: string, source: string): Spec => ({ label, value: "—", note: "Not published", source });
 
 /** Copy + data shown when a part is inspected. Shared by mirrored parts (4 wheels -> 1 info). */
 export interface PartInfo {
@@ -92,8 +91,8 @@ export interface CarManifest {
   dimensions: Vec3;
   /**
    * The three headline numbers, the same three for every car and in this order:
-   * acceleration, top speed, power. A figure the manufacturer never published is
-   * `unpublished(...)`: the slot stays, with a dash in it, rather than a made-up number.
+   * acceleration, top speed, power. Where the manufacturer never published one, it is
+   * a best estimate, marked as such (`estimate`), with its basis in docs/SOURCES.md.
    */
   headline: [Spec, Spec, Spec];
   /** whole-car spec sheet */

@@ -358,6 +358,7 @@ export function Garage({ initial }: { initial?: string }) {
                                 style={{ fontStretch: "75%" }}
                                 title={s.note}
                               >
+                                {s.estimate && <span className="mr-0.5 font-medium text-ink/70">~</span>}
                                 {s.value}
                                 {s.unit && <span className="ml-1 text-[0.8125rem] font-medium text-ink/70">{s.unit}</span>}
                               </dd>

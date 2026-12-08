@@ -233,9 +233,18 @@ Car: **Mercedes-AMG GT3**, the customer race car for the GT3 class, in the evolu
 | Headlights                | LED main lights, optional additional lights                           | "Next to the powerful LED main headlights that ensure a brilliant illumination of the track, high-performance additional lights are optionally available for endurance races."                                                           |
 | Seat                      | carbon seat box bolted to cage and spaceframe, six-point belt         | "The carbon seat box is part of the safety concept. It has been bolted to the steel roll cage and the aluminium space frame and, together with the integrated headrest and a six-point safety belt"                                      |
 
+### `amg-gt3-top-speed-estimate` — Estimate: FIA WEC timing sheets, Le Mans (not a Mercedes-AMG figure)
+
+Best top speeds of the Iron Lynx Mercedes-AMG LMGT3 cars at the 24 Hours of Le Mans, from the FIA WEC timing sheets (Al Kamel Systems): 291.6 km/h in free practice in 2025, 293.0 km/h in qualifying in 2026.
+<https://fiawec.alkamelsystems.com/Results/14_2025/04_LE%20MANS/600_FIA%20WEC/202506121445_Free%20Practice%203/14_BestTopSpeed_Free%20Practice%203.PDF>
+
+| Used for  | Value                    | Basis                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Top speed | ~290 km/h (**estimate**) | Mercedes-AMG publishes no top speed for the GT3: it depends on gearing, aero trim and the Balance of Performance. At the owner's request the site shows a best estimate, marked "~": roughly what the car's LMGT3 version reaches on the longest straights it races on. The timing figures were found through a web search on 8 December 2026; the sheets themselves would not load, so they are not quoted first-hand. Not the Edition 130Y's "over 315 km/h" (a non-homologated special). |
+
 ### GT3 Evo: not published — deliberately left out
 
-Looked for in the sources above and not found, so the site does not state them: wheelbase and track, a top speed (`amg-gt3-not-published`: the headline numbers keep the slot and show a dash; figures quoted elsewhere belong to the road-going AMG GT or to unofficial lap-time sites), a downforce figure, caliper piston counts and the brake disc material of the evolution car, the number of traction-control and ABS settings, and the hood material (the 2015 launch release lists carbon body panels for the original car; it is not used for the evolution model). Later special editions (e.g. "EDITION 55", "130Y") have different power, dimensions and prices and are not mixed in.
+Looked for in the sources above and not found, so the site does not state them: wheelbase and track, a top speed (the headline number is an estimate, `amg-gt3-top-speed-estimate` above, marked with a "~" on the site; figures quoted elsewhere mostly belong to the road-going AMG GT), a downforce figure, caliper piston counts and the brake disc material of the evolution car, the number of traction-control and ABS settings, and the hood material (the 2015 launch release lists carbon body panels for the original car; it is not used for the evolution model). Later special editions (e.g. "EDITION 55", "130Y") have different power, dimensions and prices and are not mixed in.
 
 ## BMW M3 GTR (E46) road version
 
@@ -294,13 +303,22 @@ Car: **2001 BMW M3 GTR road version** (E46), the street-legal M3 GTR announced a
 "The BMW M3 GTR Strassenversion", BMW M magazine, bmw-m.com, undated.
 <https://www.bmw-m.com/en_PM/topics/magazine-article-pool/bmw-m3-gtr-strassenversion.html>
 
-| Used for  | Value    | Wording in the source                                                                                                                                                                            |
-| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Top speed | 295 km/h | The article gives the road car's top speed (Vmax) as 295 km/h. The page could not be re-fetched when this entry was added (8 December 2026), so the wording is not quoted; check it on the page. |
+| Used for  | Value    | Wording in the source                                                                                                                                                   |
+| --------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Top speed | 295 km/h | The article lists the road car's Vmax as 295 km/h. Confirmed through two web searches on 8 December 2026; the page itself timed out, so the wording is not quoted here. |
+
+### `bmw-gtr-sprint-estimate` — Estimate: the motoring press (not a BMW figure)
+
+"Five ultimate BMW M3s, part 3: the E46 M3 GTR", MOTOR magazine / WhichCar (Australia): 0–100 km/h in 4.7 seconds, half a second quicker than the standard M3. Encycarpedia lists the same figure.
+<https://whichcar.com.au/features/five-ultimate-bmw-m3s-part-3-the-e46-m3-gtr>
+
+| Used for   | Value                 | Basis                                                                                                                                                                                                                                                                                                               |
+| ---------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0–100 km/h | ~4.7 s (**estimate**) | BMW never published an acceleration time for the road car, so at the owner's request the site shows the best available figure, marked "~". It is the one the motoring press quotes. Found through a web search on 8 December 2026; the article itself would not load (HTTP 403), so the wording is not quoted here. |
 
 ### Not published, or conflicting — deliberately left out
 
-- **0–100 km/h / 0–60 mph** (`bmw-gtr-not-published`): BMW published no acceleration figure for the road car. The headline numbers keep the slot and show a dash. Figures quoted elsewhere (4.7 s is common) are not BMW's.
+- **0–100 km/h / 0–60 mph:** BMW published no acceleration figure for the road car. The headline number is an estimate (`bmw-gtr-sprint-estimate` above), marked with a "~" on the site.
 - **Top speed:** BMW's sources disagree. The BMW M magazine article gives 295 km/h (`bmw-m-magazine` above; used for the headline number); the BMW Group Classic model page gives 250 km/h limited / 280 km/h unlimited, which are the standard M3's figures.
 - **Road-car power:** the 2001 sheet and BMW's 2007 "Twenty Years of the BMW M3" press kit say 350 hp / 258 kW; BMW of North America (2015) and the BMW Group Classic page say 380 hp (Classic also prints 258 kW). The site uses the 2001 sheet.
 - **Race-car power:** quoted variously as over 400, 444, 450, 460 and 493 hp across BMW releases from 2001 to 2025. The site only repeats the 2001 road-car release's "in excess of 450 hp", in prose.

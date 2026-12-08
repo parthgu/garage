@@ -1,4 +1,4 @@
-import { type PartInfo, type Spec, type Vec3, unpublished } from "../types";
+import type { PartInfo, Spec, Vec3 } from "../types";
 
 /**
  * Inspect-panel copy and spec callouts for the Mercedes-AMG GT3 race car in its
@@ -32,9 +32,21 @@ const sprint: Spec = { label: "0-100 km/h", value: "3.0", unit: "sec", source: P
 /**
  * The three headline numbers: acceleration, top speed, power (the same order for every car).
  * Mercedes-AMG publishes no top speed for the GT3 (it depends on gearing, aero trim and the
- * Balance of Performance), so that slot is empty rather than borrowed from a road car.
+ * Balance of Performance), so this one is an estimate: what the car's LMGT3 version reaches
+ * on the long straights of Le Mans.
  */
-export const headline: [Spec, Spec, Spec] = [sprint, unpublished("Top speed", "amg-gt3-not-published"), power];
+export const headline: [Spec, Spec, Spec] = [
+  sprint,
+  {
+    label: "Top speed",
+    value: "290",
+    unit: "km/h",
+    estimate: true,
+    note: "Estimate: Mercedes-AMG publishes none. About what the car reaches at Le Mans",
+    source: "amg-gt3-top-speed-estimate",
+  },
+  power,
+];
 
 /** The whole-car spec sheet ("Specs"). */
 export const overview: PartInfo = {
