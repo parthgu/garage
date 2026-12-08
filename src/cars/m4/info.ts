@@ -63,9 +63,9 @@ export const info: Record<string, PartInfo> = {
   grille: {
     id: "grille",
     kicker: "Front end",
-    name: "Kidney grille & intakes",
+    name: "Kidney grille",
     blurb:
-      "The tall, frameless kidney grille is there to breathe: BMW sized it for the cooling air the engine needs under hard use, with the main radiators stacked behind it. The intakes either side are split in two - the inner half ducts air to the front brakes, the outer half feeds remote coolant radiators ahead of the wheels.",
+      "The tall, frameless kidney grille is there to breathe: BMW sized it for the cooling air the engine needs under hard use, with the main radiators stacked behind it. Across both kidneys run the horizontal double slats that mark an M car.",
     specs: [
       { label: "Engine behind it", value: "3.0 L", unit: "inline-6", note: "S58, two mono-scroll turbochargers, 2,993 cc", source: US25 },
       { label: "Power", value: "523", unit: "hp", note: "at 6,250 rpm", source: US25 },
