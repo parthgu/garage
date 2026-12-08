@@ -254,7 +254,16 @@ If the framing or explode directions of a part look wrong for a new model, that 
 
 ## Splitting a model into parts (Blender)
 
-Most downloadable car models are split by _material_ (all paint in one mesh), not by _panel_. `scripts/blender/build_standin.py` is a worked, runnable example of fixing that headlessly, and is written to be copied:
+Most downloadable car models are split by _material_ (all paint in one mesh), not by _panel_. Start by looking at what you have:
+
+```bash
+# meshes, bounds, materials
+blender -b --factory-startup -P scripts/blender/inspect_source.py -- path/to/scene.gltf
+# connected islands of the big meshes: can they be split into panels?
+blender -b --factory-startup -P scripts/blender/inspect_source.py -- path/to/scene.gltf --islands Object_101,Object_63
+```
+
+`scripts/blender/build_m4.py` is the build script written from that output for the M4 (classify islands by position and material); it is the better template for a Sketchfab download. `scripts/blender/build_standin.py` is a worked, runnable example of fixing that headlessly, and is written to be copied:
 
 ```bash
 blender -b path/to/source.blend --factory-startup \
