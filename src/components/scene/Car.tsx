@@ -68,7 +68,7 @@ export function Car() {
   useEffect(() => {
     runtime.car = bound;
     const { reducedMotion, setReady } = useGarage.getState();
-    setReady({ standIn: !!binding.standIn, modelName: binding.name });
+    setReady({ standIn: !!binding.standIn, modelName: binding.name, credit: binding.credit ?? null });
     stage.shadowVersion++;
     const g = slide.current!;
     if (reducedMotion) {

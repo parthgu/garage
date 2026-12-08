@@ -5,9 +5,11 @@
   "forward": "-x",
   "defaultRole": "paint",
   "credit": {
-    "title": "BMW27 benchmark scene",
+    "title": "BMW27 demo car",
     "author": "Mike Pan",
     "license": "CC0 1.0",
-    "url": "https://www.blender.org/download/demo-files/"
+    "url": "https://www.blender.org/download/demo-files/",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "split into parts, de-textured, compressed"
   }
 }

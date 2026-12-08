@@ -236,7 +236,7 @@ const fragmentShader = /* glsl */ `
     float edge = 1.0 - smoothstep(0.6, 1.0, across);
     float core = 1.0 - smoothstep(0.15, 0.6, across);
 
-    // a pale core inside an ink edge reads on paper, on the red and over the black car alike
+    // a white core inside an ink edge reads on the pale floor and over the black car alike
     vec3 col = mix(uInk, mix(uCore, uAccent, head * vHeat * 0.9), core * (0.25 + 0.75 * comet));
     float alpha = edge * (0.05 + 0.95 * comet);
 
@@ -277,7 +277,7 @@ export function Airflow() {
           uOpacity: { value: 0 },
           uInk: { value: new Color(COLORS.ink) },
           uCore: { value: new Color("#ffffff") },
-          uAccent: { value: new Color(COLORS.accent) },
+          uAccent: { value: new Color("#ffffff") },
         },
         transparent: true,
         depthWrite: false,

@@ -5,10 +5,11 @@ import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import { MathUtils, type PerspectiveCamera, Vector3 } from "three";
 import { car } from "@/cars";
+import { HERO_ELEVATION, heroFraming } from "../heroLayout";
 import { useGarage } from "@/state/store";
 import { partCenter } from "./bindModel";
 import { runtime } from "./runtime";
-import { stage } from "./stage";
+import { frameListeners, stage } from "./stage";
 
 /**
  * The one and only camera controller.
@@ -51,33 +52,47 @@ const [LENGTH, WIDTH] = car.dimensions;
 export function heroPose(w: number, h: number): Pose {
   const aspect = w / h;
   const fov = 20;
-  const fill = aspect < 0.8 ? 0.94 : aspect < 1.3 ? 0.78 : 0.56; // share of the viewport width the car takes
-  const ground = aspect < 0.8 ? 0.4 : 0.21; // share of the viewport height below the ground line
+  const { fill, ground } = heroFraming(aspect);
   const visibleWidth = LENGTH / fill;
-  const visibleHeight = visibleWidth / aspect;
   return {
     az: 0,
-    pol: Math.PI / 2,
+    // a few degrees above the horizon, looking at the ground under the car...
+    pol: Math.PI / 2 - HERO_ELEVATION,
     r: visibleWidth / (2 * Math.tan((fov * DEG) / 2) * aspect),
     tx: 0,
-    ty: (0.5 - ground) * visibleHeight,
+    ty: 0,
     tz: 0,
     fov,
     sx: 0,
-    sy: 0,
+    // ...and the picture is shifted (not the camera) to put the ground line where the layout wants it
+    sy: -(0.5 - ground),
   };
 }
 
-function explorePose(w: number, h: number): Pose {
+function explorePose(w: number, h: number, sheet = false): Pose {
   const aspect = w / h;
   const fov = 30;
   const tan = Math.tan((fov * DEG) / 2);
   const portrait = aspect < 0.8;
+  const narrow = isNarrow(w);
+  // leave room for the spec sheet when it is open
+  const freeW = sheet && !narrow ? w - PANEL_WIDTH : w;
+  const freeH = sheet && narrow ? h * 0.54 : h;
   // top-down; on portrait screens turn the car nose-up so it fills the height
   const r = portrait
-    ? Math.max(LENGTH / 0.6 / (2 * tan), WIDTH / 0.5 / (2 * tan * aspect))
-    : Math.max(LENGTH / 0.5 / (2 * tan * aspect), WIDTH / 0.3 / (2 * tan));
-  return { az: portrait ? -Math.PI / 2 : 0, pol: POL_MIN, r, tx: 0, ty: 0.5, tz: 0, fov, sx: 0, sy: portrait ? 0.04 : 0.02 };
+    ? Math.max(LENGTH / 0.6 / (2 * tan * (freeH / h)), WIDTH / 0.5 / (2 * tan * aspect))
+    : Math.max(LENGTH / 0.5 / (2 * tan * aspect * (freeW / w)), WIDTH / 0.3 / (2 * tan));
+  return {
+    az: portrait ? -Math.PI / 2 : 0,
+    pol: POL_MIN,
+    r,
+    tx: 0,
+    ty: 0.5,
+    tz: 0,
+    fov,
+    sx: sheet && !narrow ? PANEL_WIDTH / 2 / w : 0,
+    sy: sheet && narrow ? 0.23 : portrait ? 0.04 : 0.02,
+  };
 }
 
 const tmp = new Vector3();
@@ -104,7 +119,7 @@ function inspectPose(partId: string, w: number, h: number): Pose | null {
     tz: c.z,
     fov,
     sx: narrow ? 0 : PANEL_WIDTH / 2 / w,
-    sy: narrow ? -0.24 : 0,
+    sy: narrow ? 0.23 : 0,
   };
 }
 
@@ -125,6 +140,11 @@ function exitDistance(target: Vector3, dir: Vector3) {
 
 const target = new Vector3();
 const dir = new Vector3();
+const right = new Vector3();
+
+/** hero parallax: how far the car shifts at full pointer deflection (metres), and the pivot depth behind it */
+const PARALLAX_CAR = 0.26;
+const PARALLAX_PIVOT = 10.5;
 
 export function Rig() {
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
@@ -136,6 +156,7 @@ export function Rig() {
   const focus = useGarage((s) => s.focus);
   const ready = useGarage((s) => s.ready);
   const reducedMotion = useGarage((s) => s.reducedMotion);
+  const specs = useGarage((s) => s.specs);
 
   const pose = useRef<Pose>(heroPose(size.width, size.height));
   const goal = useRef<Pose>(heroPose(size.width, size.height));
@@ -146,7 +167,11 @@ export function Rig() {
   useEffect(() => {
     const { width: w, height: h } = size;
     const dest =
-      mode === "hero" ? heroPose(w, h) : mode === "inspect" && focus ? (inspectPose(focus, w, h) ?? explorePose(w, h)) : explorePose(w, h);
+      mode === "hero"
+        ? heroPose(w, h)
+        : mode === "inspect" && focus
+          ? (inspectPose(focus, w, h) ?? explorePose(w, h))
+          : explorePose(w, h, specs);
 
     // take the short way round
     const p = pose.current;
@@ -183,21 +208,21 @@ export function Rig() {
     });
     // size is read at transition time on purpose; resizes are handled below
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, focus, ready, reducedMotion, invalidate]);
+  }, [mode, focus, specs, ready, reducedMotion, invalidate]);
 
   // ---- on-demand rendering: any UI state change (slider, toggles, hover) asks for a frame ----
   useEffect(() => useGarage.subscribe(() => invalidate()), [invalidate]);
 
   // ---- resize: re-fit the current mode's framing ----------------------------------
   useEffect(() => {
-    const { mode, focus } = useGarage.getState();
+    const { mode, focus, specs } = useGarage.getState();
     const { width: w, height: h } = size;
     if (stage.transitioning) return;
     if (mode === "hero") {
       Object.assign(pose.current, heroPose(w, h));
       Object.assign(goal.current, pose.current);
     } else {
-      const base = mode === "inspect" && focus ? inspectPose(focus, w, h) : explorePose(w, h);
+      const base = mode === "inspect" && focus ? inspectPose(focus, w, h) : explorePose(w, h, specs);
       if (base) {
         goal.current.sx = base.sx;
         goal.current.sy = base.sy;
@@ -340,8 +365,8 @@ export function Rig() {
       if (Math.abs(stage.parallax.x - px) + Math.abs(stage.parallax.y - py) > 0.0015 || Math.abs(stage.scroll) > 0.0015) moving = true;
     }
 
-    const az = p.az + stage.parallax.x * 0.085 * hero;
-    let pol = p.pol - stage.parallax.y * 0.022 * hero;
+    const az = p.az;
+    let pol = p.pol;
     let r = p.r * (1 + stage.scroll * 0.035 * hero);
 
     target.set(p.tx, p.ty, p.tz);
@@ -358,6 +383,20 @@ export function Rig() {
 
     camera.position.copy(target).addScaledVector(dir, r);
     camera.up.set(0, 1, 0);
+    if (hero > 0.001) {
+      // Layered parallax. The camera slides sideways and turns back a little, as if
+      // pivoting about a point well behind the scene: the car (front layer) shifts the
+      // most on screen and turns a couple of degrees. The DOM layers behind it - giant
+      // word, then the faded edge text - follow the same pointer by smaller amounts.
+      const tx = stage.parallax.x * PARALLAX_CAR * hero;
+      const ty = stage.parallax.y * PARALLAX_CAR * 0.3 * hero;
+      const lead = 1 + r / PARALLAX_PIVOT;
+      right.set(Math.cos(az), 0, -Math.sin(az));
+      camera.position.addScaledVector(right, tx * lead);
+      camera.position.y = Math.max(0.2, camera.position.y + ty * lead);
+      target.addScaledVector(right, tx);
+      target.y += ty;
+    }
     camera.lookAt(target);
     if (camera.fov !== p.fov) camera.fov = p.fov;
     camera.near = Math.max(0.05, r * 0.02);
@@ -370,6 +409,9 @@ export function Rig() {
 
     // airflow is the one thing that animates on its own: keep rendering only while it is on
     if (moving || stage.transitioning || (state.airflow && !state.reducedMotion)) invalidate();
+
+    // DOM layers that move with the scene
+    for (const listener of frameListeners) listener();
   }, -1);
 
   return null;

@@ -10,15 +10,25 @@ This brief is the source of truth. If something here turns out to be impossible 
 
 ### Act 1 — Hero (side profile)
 - The car, side-on, in a single full-viewport WebGL canvas.
-- Behind it: **huge, heavy, aggressive type** with the make/model (e.g. `M4` massive, `COMPETITION xDRIVE` and `G82` as secondary lines). Think tight-tracked, heavy grotesk, partially cropped by the viewport edges.
-- Behind the type: an **original** bold graphic — big slanted speed-stripe/ribbon shapes (inspired by, but NOT, the F1 logo). Solid red-ish accent on an off-white/light-grey textured background is the starting palette; the car is the dark element.
-- **Parallax**: background stripes, type, and car move at different rates on pointer move (and subtly on scroll). Depth is the point.
-- **Logos.** The car's own brand marks are allowed: the badges on the car itself stay (see section 2), and the car brand's own logo (e.g. the BMW roundel, M logo) may be used in the UI if it helps the design. **Still out:** the F1 logo, Red Bull, and any other third-party logo. The stripe graphic stays an original design. Text names of the car are fine.
+- **Monochrome.** Off-white / very light-grey background, near-black type, light-grey secondary tones. No accent colour and no coloured stripes: the satin-black car is the only heavy dark mass. (If any stripe/ribbon shape is used, it is a subtle light-grey tone, never a colour.)
+- **Giant model word behind the car** (e.g. `M4`), set in the display face; the car overlaps its lower part. It is a light-grey tone, not black, so it never competes with the car.
+- **Faded giant vertical text** along the left edge in light grey (e.g. `COMPETITION`), cropped by the viewport.
+- **Right edge: small rotated labels**, and they are functional — `Explore`, `Exploded view`, `Airflow`, `Specs`.
+- **Under the car:** a soft floor reflection / contact shadow and a **thin elliptical ground ring**.
+- **Bottom row:** car name + short description, and three stat cards (e.g. 0–60, top speed, hp) as subtle light-grey / translucent cards — verified numbers only (`docs/SOURCES.md`). A small pill/tag (e.g. `2025 · G82`). No colour-swatch dots (the car is always black).
+- **Minimal header:** a small `garage` wordmark and very few nav items.
+- **Parallax** on pointer move (and subtly on scroll), back → front: vertical faded text (slowest), giant model word, car + ring, UI. Depth is the point.
+- **Logos.** The car's own brand marks are allowed: the badges on the car itself stay (see section 2), and the car brand's own logo (e.g. the BMW roundel, M logo) may be used in the UI if it helps the design. **Still out:** the F1 logo, Red Bull, and any other third-party logo. Text names of the car are fine.
+
+#### Typography
+- **Display:** [Saira](https://fonts.google.com/specimen/Saira) (variable, with its width axis, via `next/font`) — tall, narrow, monoline, squared-off letterforms with rounded-rectangle curves; slightly technical / motorsport. Used for the giant model word (a heavier weight of the same family), the faded edge text, the side labels and headings. Chosen over Rajdhani (runner-up) and Oxanium.
+- **Body:** a neutral small sans (Inter) for running text and stat descriptions.
+- Optional: a small checkered-square motif in the `garage` wordmark, black/grey only.
 
 ### Act 2 — The swoop (click the car)
 - Clicking the car animates the camera in ~0.8–1.0s (eased, snappy) from side profile to a **top-down** view.
 - It must be **one continuous scene** — the hero car IS the 3D model, so the transition is a camera move, not an image swap.
-- The huge type collapses into a small corner label. The stripe graphic carries over and becomes the "ground" the car sits on (e.g. render it as a ground-plane decal/texture so it persists in 3D).
+- The huge type collapses into a small corner label. The **ground ring carries over**: the thin ellipse under the car in the hero becomes the orbit / ground ring of the top-down view, so the swoop feels continuous.
 - `Esc` / a back control returns to the hero with the reverse animation.
 
 ### Act 3 — Explore & inspect
@@ -43,7 +53,7 @@ Pulsing hotspots, sound, comparisons/year scrubber, reassembly game, interior, m
 
 - **The car is entirely black, matte/satin** (think "frozen black" satin): body paint roughness ~0.45–0.6, very low/no clearcoat, so it reads as satin rather than gloss or flat primer. Trim, wheels, grille: black too (blacked-out look). **Do not de-badge the car:** keep the real badges (BMW roundel, M / Competition badges) with their original materials and colors — they are the only non-black accents on the body. Keep glass (dark tinted), lights (subtle emissive), tires (rubber), and brake discs (metal) as distinct materials so the car still reads.
 - **It must look like the real car** — realistic model, not low-poly. The black-on-light-background contrast and studio lighting do the work: use a soft studio HDRI/environment, a strong rim/edge light so the black silhouette and body lines are readable, and a baked/contact shadow.
-- Typography and stripes carry the energy; UI chrome stays minimal.
+- Typography carries the energy; UI chrome stays minimal and monochrome.
 
 ---
 

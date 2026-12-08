@@ -17,7 +17,7 @@ import { COLORS, LAYER_CAR, LAYER_OUTLINE } from "./stage";
  * edge into a line. Works for any mesh, hard edges or not.
  */
 
-const OUTLINE_PX = 2.25;
+const OUTLINE_PX = 2;
 
 const depthOnly = new MeshBasicMaterial({ colorWrite: false, side: DoubleSide });
 const white = new MeshBasicMaterial({ color: 0xffffff, side: DoubleSide, blending: NoBlending, toneMapped: false });
@@ -28,20 +28,32 @@ const fragmentShader = /* glsl */ `
   uniform sampler2D tMask;
   uniform vec2 uTexel;
   uniform float uWidth;
-  uniform vec3 uColor;
+  uniform vec3 uInk;
   const float TAU = 6.2831853;
-  void main() {
-    float centre = texture2D(tMask, vUv).r;
-    float ring = 0.0;
+
+  // share of a ring of the given radius (px) that lies on the hovered part
+  float coverage(float radius) {
+    float sum = 0.0;
     for (int i = 0; i < 16; i++) {
       float a = (float(i) + 0.5) / 16.0 * TAU;
-      vec2 d = vec2(cos(a), sin(a)) * uTexel * uWidth;
-      ring += texture2D(tMask, vUv + d).r + texture2D(tMask, vUv + d * 0.5).r;
+      sum += texture2D(tMask, vUv + vec2(cos(a), sin(a)) * uTexel * radius).r;
     }
-    ring /= 32.0;
-    float line = smoothstep(0.02, 0.42, ring) * (1.0 - centre);
-    float tint = centre * 0.07;
-    gl_FragColor = vec4(uColor, max(line, tint));
+    return sum / 16.0;
+  }
+
+  void main() {
+    float centre = texture2D(tMask, vUv).r;
+    float outside = 1.0 - centre;
+    // Monochrome, so the line is drawn twice: a white stroke hugging the part (reads
+    // against the black car) with an ink hairline around it (reads against the paper).
+    float white = smoothstep(0.03, 0.4, coverage(uWidth)) * outside;
+    float ink = smoothstep(0.03, 0.4, coverage(uWidth * 1.75)) * outside;
+    vec3 col = mix(uInk, vec3(1.0), white);
+    float alpha = max(white, ink * 0.7);
+    // and the part itself lifts very slightly
+    alpha = max(alpha, centre * 0.07);
+    col = mix(col, vec3(1.0), centre);
+    gl_FragColor = vec4(col, alpha);
   }
 `;
 
@@ -60,7 +72,7 @@ export function Outline() {
           tMask: { value: mask.texture },
           uTexel: { value: new Vector2() },
           uWidth: { value: 1 },
-          uColor: { value: new Color(COLORS.accent).convertLinearToSRGB() },
+          uInk: { value: new Color(COLORS.ink).convertLinearToSRGB() },
         },
         transparent: true,
         depthTest: false,

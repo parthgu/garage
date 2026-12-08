@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Archivo_Black, IBM_Plex_Mono } from "next/font/google";
+import { Inter, Saira } from "next/font/google";
 import { car } from "@/cars";
 import "./globals.css";
 
-const archivoBlack = Archivo_Black({ weight: "400", subsets: ["latin"], variable: "--font-archivo-black" });
-const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", axes: ["wdth"] });
-const plexMono = IBM_Plex_Mono({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-plex-mono" });
+// Display: Saira (variable, with its width axis) - the giant word, edge text, labels, headings.
+const saira = Saira({ subsets: ["latin"], axes: ["wdth"], variable: "--font-saira", display: "swap" });
+// Body: a neutral sans for running text and stat descriptions.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
   title: `Garage - ${car.modelYear} ${car.fullName}`,
@@ -13,14 +14,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#dddbd6",
+  themeColor: "#ededeb",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivoBlack.variable} ${archivo.variable} ${plexMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${saira.variable} ${inter.variable} h-full antialiased`}>
       <body className="h-full">{children}</body>
     </html>
   );

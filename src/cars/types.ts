@@ -78,6 +78,8 @@ export interface CarManifest {
   /** secondary hero lines */
   subtitle: string;
   chassis: string;
+  /** faded word running up the edge of the hero */
+  edgeWord: string;
   /** full descriptive name for small print / metadata */
   fullName: string;
   modelYear: string;
@@ -91,6 +93,17 @@ export interface CarManifest {
   overview: PartInfo;
   info: Record<string, PartInfo>;
   parts: PartDef[];
+}
+
+/** Attribution shown in the UI. `changes` says how the model was modified (CC-BY asks for this). */
+export interface ModelCredit {
+  title: string;
+  author: string;
+  license: string;
+  url: string;
+  authorUrl?: string;
+  licenseUrl?: string;
+  changes?: string;
 }
 
 /**
@@ -118,5 +131,5 @@ export interface ModelBinding {
   defaultRole?: MaterialRole;
   /** node-name patterns to hide entirely (badges, plates, ground planes, ...) */
   hide?: string[];
-  credit?: { title: string; author: string; license: string; url: string };
+  credit?: ModelCredit;
 }

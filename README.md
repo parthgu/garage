@@ -32,13 +32,13 @@ Append `?debug` to the URL for a small performance read-out (frame time, draw ca
 - **React Three Fiber + drei** for the single WebGL canvas, rendered **on demand** (no frames while nothing moves). **GSAP** drives the camera transitions.
 - `src/cars/` — the **part manifest**: logical parts, explode vectors, inspect framing, copy and specs for a car. No mesh names in here.
 - `public/models/<name>/binding.json` — maps one model file onto the manifest. Swapping models is `NEXT_PUBLIC_MODEL_DIR=/models/<name>`.
-- `src/components/scene/` — the 3D scene: camera rig, studio cyclorama + stripe graphic (one shader), car loading/binding, baked contact shadow, hover outline.
-- `src/components/ui/` — the DOM chrome: hero overlay, corner label, controls, inspect panel.
+- `src/components/scene/` — the 3D scene on a transparent canvas: camera rig, car loading/binding, ground ring + floor reflection, baked contact shadow, hover outline, airflow.
+- `src/components/ui/` — the DOM layers: the backdrop behind the canvas (giant model word, faded edge text) and the chrome in front of it (hero overlay, corner label, controls, inspect / spec panel).
 - `scripts/` — model tooling (Blender split script, glTF-Transform optimiser, inspector).
 
 ## Credits
 
 - **Stand-in car model:** from the "BMW27" Blender demo scene by Mike Pan, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via [blender.org demo files](https://www.blender.org/download/demo-files/). Split, renamed and stripped of badges for this project (see `docs/MODEL.md`).
-- **Typeface:** [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) by Omnibus-Type, SIL Open Font License 1.1 (`public/fonts/ArchivoBlack-OFL.txt`); Archivo and IBM Plex Mono via `next/font`.
+- **Typefaces:** [Saira](https://fonts.google.com/specimen/Saira) (Omnibus-Type) and [Inter](https://rsms.me/inter/) (Rasmus Andersson), both SIL Open Font License 1.1, self-hosted by `next/font`.
 
 > Not affiliated with or endorsed by BMW or any other manufacturer. Car names are used descriptively.

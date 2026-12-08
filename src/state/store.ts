@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { infoForPart } from "@/cars";
+import type { ModelCredit } from "@/cars/types";
 
 /**
  * hero    - side profile, giant type, parallax
@@ -17,6 +18,8 @@ interface GarageState {
   /** exploded-view amount, 0..1 */
   explode: number;
   airflow: boolean;
+  /** whole-car spec sheet open (explore mode) */
+  specs: boolean;
   /** model + binding loaded and first frame drawn */
   ready: boolean;
   /** 0..1 model download progress */
@@ -24,16 +27,18 @@ interface GarageState {
   /** true when the loaded model is a temporary stand-in */
   standIn: boolean;
   modelName: string;
+  credit: ModelCredit | null;
   reducedMotion: boolean;
 
   enterExplore: () => void;
+  setSpecs: (open: boolean) => void;
   inspect: (partId: string) => void;
   /** one step back: inspect -> explore -> hero */
   back: () => void;
   setHover: (partId: string | null) => void;
   setExplode: (v: number) => void;
   toggleAirflow: () => void;
-  setReady: (meta: { standIn: boolean; modelName: string }) => void;
+  setReady: (meta: { standIn: boolean; modelName: string; credit: ModelCredit | null }) => void;
   setProgress: (p: number) => void;
   setReducedMotion: (v: boolean) => void;
 }
@@ -44,10 +49,12 @@ export const useGarage = create<GarageState>((set, get) => ({
   hover: null,
   explode: 0,
   airflow: false,
+  specs: false,
   ready: false,
   progress: 0,
   standIn: false,
   modelName: "",
+  credit: null,
   reducedMotion: false,
 
   enterExplore: () => {
@@ -55,19 +62,23 @@ export const useGarage = create<GarageState>((set, get) => ({
   },
   inspect: (partId) => {
     if (get().mode === "hero" || !infoForPart(partId)) return;
-    set({ mode: "inspect", focus: partId, hover: null });
+    set({ mode: "inspect", focus: partId, hover: null, specs: false });
   },
   back: () => {
     const { mode } = get();
     if (mode === "inspect") set({ mode: "explore", focus: null, hover: null });
+    else if (mode === "explore" && get().specs) set({ specs: false });
     else if (mode === "explore") set({ mode: "hero", hover: null, explode: 0, airflow: false });
+  },
+  setSpecs: (specs) => {
+    if (get().mode === "explore") set({ specs });
   },
   setHover: (partId) => {
     if (get().hover !== partId) set({ hover: partId });
   },
   setExplode: (v) => set({ explode: Math.min(1, Math.max(0, v)) }),
   toggleAirflow: () => set((s) => ({ airflow: !s.airflow })),
-  setReady: ({ standIn, modelName }) => set({ ready: true, progress: 1, standIn, modelName }),
+  setReady: ({ standIn, modelName, credit }) => set({ ready: true, progress: 1, standIn, modelName, credit }),
   setProgress: (progress) => set({ progress }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
 }));

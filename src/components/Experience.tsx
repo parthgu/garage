@@ -3,11 +3,18 @@
 import dynamic from "next/dynamic";
 import { useEffect } from "react";
 import { useGarage } from "@/state/store";
+import { Backdrop } from "./ui/Backdrop";
 import { Chrome } from "./ui/Chrome";
 
 // three.js needs a browser: the canvas is client-only and code-split from the shell
 const Scene = dynamic(() => import("./scene/Scene"), { ssr: false });
 
+/**
+ * Three stacked layers, back to front:
+ *   1. Backdrop - paper, faded edge text, the giant model word (DOM)
+ *   2. Scene    - the transparent WebGL canvas: car, ground ring, shadow, reflection
+ *   3. Chrome   - the UI (DOM)
+ */
 export function Experience() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -25,8 +32,9 @@ export function Experience() {
   }, []);
 
   return (
-    <main className="fixed inset-0 overflow-hidden bg-paper select-none">
-      <div className="absolute inset-0">
+    <main className="paper fixed inset-0 overflow-hidden select-none">
+      <Backdrop />
+      <div className="absolute inset-0 z-10">
         <Scene />
       </div>
       <Chrome />

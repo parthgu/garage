@@ -1,8 +1,7 @@
-import { Vector3 } from "three";
-
 /**
  * Per-frame scene state that must NOT go through React (it changes every
- * frame). Written by the camera rig / input handlers, read inside `useFrame`.
+ * frame). Written by the camera rig / input handlers, read inside `useFrame`
+ * and by the DOM layers that move with the scene.
  */
 export const stage = {
   /** 0 = hero pose, 1 = explore pose. Driven by the rig's transition tween. */
@@ -23,25 +22,20 @@ export const stage = {
   shadowVersion: 0,
 };
 
-/** Studio layout, metres. Car sits at the origin facing +X; the camera starts on +Z. */
-export const STUDIO = {
-  /** back wall of the cyclorama */
-  wallZ: -8,
-  /** radius of the floor-to-wall cove */
-  coveRadius: 2.6,
-  /** plane the giant type stands on */
-  typeZ: -3.4,
-} as const;
+/**
+ * Called by the rig at the end of every rendered frame. DOM layers that follow
+ * the scene (the giant word, the faded edge text) subscribe here, so they move
+ * in the same frame as the canvas and - like it - do nothing while idle.
+ */
+export const frameListeners = new Set<() => void>();
 
+/** Monochrome. The satin-black car is the only heavy dark mass. */
 export const COLORS = {
-  paper: "#dddbd6",
-  accent: "#e3311d",
+  paper: "#ededeb",
   ink: "#0b0b0c",
-  type: "#f7f6f2",
+  white: "#ffffff",
 } as const;
 
-/** three.js layers used by the outline mask pass */
+/** three.js layers used by the mask passes (outline, reflection, shadow bake) */
 export const LAYER_CAR = 1;
 export const LAYER_OUTLINE = 2;
-
-export const CAR_CENTER = new Vector3(0, 0.62, 0);
