@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { carBySlug, cars } from "@/cars";
 import { carMetadata } from "@/cars/metadata";
+import { preloadModel } from "@/cars/preloadModel";
 import { Garage } from "@/components/Garage";
 
 /** Only the cars in the registry exist; anything else is a 404. */
@@ -19,7 +20,10 @@ export async function generateMetadata({ params }: PageProps<"/[car]">): Promise
 
 export default async function Page({ params }: PageProps<"/[car]">) {
   const { car: slug } = await params;
-  if (!carBySlug(slug)) notFound();
+  const car = carBySlug(slug);
+  if (!car) notFound();
+  // the car this address opens: start on its model at once
+  preloadModel(car);
   // the same page as the lineup, opened on this car
   return <Garage initial={slug} />;
 }

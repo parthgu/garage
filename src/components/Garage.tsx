@@ -408,7 +408,10 @@ export function Garage({ initial }: { initial?: string }) {
                       {state !== "ready" && (
                         <p
                           role="status"
-                          className="label absolute text-ink-soft"
+                          // A model normally arrives within a second or so, and the car sliding in says so
+                          // itself: "Loading model" only shows up if it is taking long. The other two
+                          // messages answer something the visitor did, or will never go away, so they show at once.
+                          className={`label absolute text-ink-soft ${state === "idle" && pending !== i ? "late" : ""}`}
                           style={{ top: layout.groundY - 34, [carLeft ? "left" : "right"]: layout.margin }}
                         >
                           {state === "missing"

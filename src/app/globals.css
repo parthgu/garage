@@ -63,6 +63,17 @@ body {
   text-transform: uppercase;
 }
 
+/* Shown only if it is still there after a while (a loading message for something that is usually quick). */
+.late {
+  opacity: 0;
+  animation: late 400ms ease-out 1800ms forwards;
+}
+@keyframes late {
+  to {
+    opacity: 1;
+  }
+}
+
 /* range input: a hairline track with a solid block thumb */
 .slider {
   -webkit-appearance: none;
