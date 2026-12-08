@@ -1,4 +1,16 @@
-import { Box3, DoubleSide, Group, type Material, Matrix3, Matrix4, type Mesh, type Object3D, Sphere, Vector3 } from "three";
+import {
+  Box3,
+  DoubleSide,
+  Group,
+  type Material,
+  Matrix3,
+  Matrix4,
+  type Mesh,
+  MeshBasicMaterial,
+  type Object3D,
+  Sphere,
+  Vector3,
+} from "three";
 import type { CarManifest, MaterialRole, ModelBinding, PartDef } from "@/cars/types";
 import { addFadeCopies } from "./ghost";
 import { baseOpacity, makeMaterial, ROLES } from "./materials";
@@ -44,6 +56,14 @@ const YAW: Record<NonNullable<ModelBinding["forward"]>, number> = {
 export function patternToRegex(pattern: string) {
   return new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}$`, "i");
 }
+
+/**
+ * A model material named `pick` marks a surface that is never drawn and only catches the
+ * pointer for its part: e.g. a face across a grille's openings, so pointing into its gaps
+ * picks the grille instead of what is behind it. One shared instance; it never ghosts.
+ */
+const PICK_MATERIAL = "pick";
+const pickOnly = new MeshBasicMaterial({ visible: false });
 
 /** GLTFLoader sanitises node names; the original is kept in userData.name. */
 const nameOf = (o: Object3D) => (typeof o.userData?.name === "string" ? o.userData.name : o.name) as string;
@@ -129,6 +149,13 @@ export function bindModel(scene: Object3D, binding: ModelBinding, car: CarManife
     const cache = new Map<string, Material>();
     const box = new Box3();
     for (const mesh of part.meshes) {
+      mesh.userData.partId = part.def.id;
+      if (!Array.isArray(mesh.material) && mesh.material.name === PICK_MATERIAL) {
+        // raycasting ignores visibility, so this still takes the pointer; it adds nothing to the
+        // part's bounds or triangle count
+        mesh.material = pickOnly;
+        continue;
+      }
       const convert = (m: Material) => {
         const role = roleFor(m.name, binding, rules);
         const key = role === "keep" ? `keep:${m.uuid}` : role;
@@ -141,7 +168,6 @@ export function bindModel(scene: Object3D, binding: ModelBinding, car: CarManife
         return cache.get(key)!;
       };
       mesh.material = Array.isArray(mesh.material) ? mesh.material.map(convert) : convert(mesh.material);
-      mesh.userData.partId = part.def.id;
       mesh.layers.enable(LAYER_CAR);
       // transparent bits of the car draw after the type + shadow behind it
       mesh.renderOrder = 5;

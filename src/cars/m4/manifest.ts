@@ -33,7 +33,7 @@ const parts: PartDef[] = [
   { id: "body", explode: [0, 0, 0] },
 
   // --- front -----------------------------------------------------------------
-  { id: "grille", info: "grille", explode: [1.7, 0.02, 0], window: [0, 0.7], viewDir: [1, 0.22, 0.45], viewDistance: 1.15 },
+  { id: "grille", info: "grille", explode: [1.7, 0.02, 0], window: [0, 0.7], viewDir: [1, 0.22, 0.45], viewDistance: 1.8 },
   { id: "bumper_front", explode: [1.05, 0, 0], window: [0.1, 0.85] },
   ...pair("headlight", {
     info: "headlights",

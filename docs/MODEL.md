@@ -25,7 +25,7 @@ Contents:
 | Credits         | ["BMW M4 Modified Widebody @knitro_builds"](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8), uploaded 13 Dec 2025 by the Sketchfab account keyframesvisual, who signs as knitro_builds; CC-BY-4.0 |
 | Licence         | [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) (from `license.txt`; also on the listing and in the Sketchfab API). Chosen by the owner for a non-commercial site.                                                                    |
 | Source file     | glTF download: 177 nodes, 61 meshes, 29 materials, 17 textures, 533,906 triangles, 21 MB                                                                                                                                                                   |
-| In the repo     | `public/models/m4/car.glb` (**3.15 MB**, 334,114 triangles, 71 mesh nodes, 6 textures) + `binding.json`                                                                                                                                                    |
+| In the repo     | `public/models/m4/car.glb` (**3.15 MB**, 333,220 triangles, 72 mesh nodes, 6 textures) + `binding.json`                                                                                                                                                    |
 | Not in the repo | the raw download, which lives in the git-ignored `public/models/local/bmw-m4-modified-widebody/`                                                                                                                                                           |
 
 ### Licence
@@ -76,6 +76,7 @@ This is for the owner's information.
 1. **`scripts/blender/build_m4.py`** (headless Blender). The download is organised by _material_ (one mesh for all the paint, one for all the glass, one for each axle's rims), inside several nested Sketchfab wrapper nodes. The script:
    - imports the glTF and **normalises the scale**: every mesh is scaled about the origin so the car is 14.7 units long. That is the frame the classifier's thresholds were written in (for the first M4, which is the same mesh at 1/1.61 the size). It then bakes every mesh to world space, which **flattens** the `Sketchfab_model / root / GLTF_SceneRootNode` wrappers;
    - finds each mesh's **connected islands** and classifies every island into a manifest part by where it is and what it is made of. Edges are matched by position, so the mesh and its authored normals are left untouched. It splits left/right and front/rear as it goes. Two islands hold more than one part and are divided face by face: the front clip (bumper + both fenders) and each side frame (door frame + mirror; a face goes to the mirror only if all its corners are inside the mirror's box, so the cut leaves no slivers);
+   - keeps the **grille** to the two kidneys: their surrounds and double slats. The black plastic around them goes to `bumper_front`: the outer intakes (surrounds and fins) and two low-poly boxes behind the kidneys that close off the engine bay. Because the kidneys are open between their slats, the script also adds `grille__pick`, a flat face across each kidney's opening just behind the slats, with the material `pick`. The app never draws it; it only catches the pointer, so hovering a gap between slats picks the grille rather than the box behind it;
    - replaces materials with **roles** (`paint`, `glass`, `rim`, …) that the app shades itself. That is what makes the car black metallic: the download's gold paint, the red calipers and the wheel nuts all become black. The roof panel is authored as dark glass and is mapped to `carbon`. On the taillights, the big outer red lens is smoked `light_glass` and the light guides behind it are `light_emissive_rear`, so the lamp reads as a lit graphic rather than one flat glowing slab;
    - **keeps** the original textured materials where the artwork matters. These are exported as `keep_*` materials, which the binding maps to `keep`:
      - the badges: roundels, M4 Competition, the M badges (logos are allowed);
@@ -93,11 +94,11 @@ This is for the owner's information.
 
 |                                    | Source                       | Shipped |
 | ---------------------------------- | ---------------------------- | ------- |
-| Triangles                          | 533,906                      | 334,114 |
+| Triangles                          | 533,906                      | 333,220 |
 | Brakes (4)                         | 181k                         | 96k     |
 | Wheels (4)                         | 121k                         | 62k     |
 | Interior, engine, cabin carbon     | 111k                         | 67k     |
-| Body, lights, glass, aero, exhaust | 121k                         | 110k    |
+| Body, lights, glass, aero, exhaust | 121k                         | 109k    |
 | File size                          | 21 MB (glTF + bin + 17 PNGs) | 3.15 MB |
 
 The binding sets **`doubleSided: true`**. Every material in the source is authored double-sided, and some aero pieces are single surfaces, which would otherwise be see-through from behind.
@@ -460,7 +461,9 @@ Part ids come from the manifest (`src/cars/m4/manifest.ts`):
 
 `paint`, `carbon`, `trim`, `chrome` (rendered as dark "shadow-line"), `rim`, `tire`, `disc`, `caliper`, `glass`, `light_glass`, `light_housing`, `light_reflector`, `light_emissive_front`, `light_emissive_rear`, `interior`, and `keep`.
 
-A material whose name _is_ a role name gets that role automatically (again how the shipped models work). Everything except `keep` is replaced by the app's own material for that role, which is how any model ends up as the same blacked-out black-metallic car.
+A material whose name _is_ a role name gets that role automatically (again how the shipped models work).
+
+`pick` is not a role. A mesh whose material is named `pick` is never drawn: it only catches the pointer for its part, and it adds nothing to the part's framing or triangle count (`bindModel.ts`). The M4 uses one across the openings of its kidney grille. Everything except `keep` is replaced by the app's own material for that role, which is how any model ends up as the same blacked-out black-metallic car.
 
 ---
 
@@ -530,7 +533,7 @@ pnpm model:optimize <in.glb> <out.glb> [--ratio 0.7] [--part-ratio "brake_*=0.2"
 
 The app decodes Meshopt locally. Draco is deliberately not enabled in the loader (its decoder would be fetched from a third-party CDN), so run downloaded models through this script rather than using them raw.
 
-Budget: aim for under ~15 MB and roughly 500k triangles. The M4 is **3.15 MB, 334,114 triangles, 71 mesh nodes**; the stand-in is 2.96 MB, 499,568 triangles, 65 mesh nodes.
+Budget: aim for under ~15 MB and roughly 500k triangles. The M4 is **3.15 MB, 333,220 triangles, 72 mesh nodes**; the stand-in is 2.96 MB, 499,568 triangles, 65 mesh nodes.
 
 ---
 
