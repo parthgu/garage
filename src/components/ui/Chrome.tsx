@@ -1,5 +1,6 @@
 "use client";
 
+import { useCar } from "@/cars/context";
 import { useGarage } from "@/state/store";
 import { Controls } from "./Controls";
 import { CornerLabel } from "./CornerLabel";
@@ -11,6 +12,7 @@ import { Wordmark } from "./Wordmark";
 
 /** All DOM UI. Sits above the canvas; only the actual controls take pointer events. */
 export function Chrome() {
+  const car = useCar();
   const mode = useGarage((s) => s.mode);
   const specs = useGarage((s) => s.specs);
   const back = useGarage((s) => s.back);
@@ -22,7 +24,10 @@ export function Chrome() {
       <p
         className={`absolute top-5 left-1/2 -translate-x-1/2 text-ink transition-opacity duration-300 sm:top-6 ${panelOpen ? "max-lg:opacity-0" : ""}`}
       >
-        <Wordmark />
+        {/* back to the lineup, at this car's row (a fresh page, like every car) */}
+        <a href={`/#${car.slug}`} aria-label="Garage: all cars" className="pointer-events-auto block">
+          <Wordmark />
+        </a>
       </p>
 
       <HeroOverlay />

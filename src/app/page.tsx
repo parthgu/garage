@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-import { defaultCar } from "@/cars";
-import { carMetadata } from "@/cars/metadata";
-import { Experience } from "@/components/Experience";
+import { Lineup } from "@/components/lineup/Lineup";
 
-export const metadata: Metadata = carMetadata(defaultCar);
-
-/** The home page is the first car in the registry. */
+/** The home page is the lineup: every car in the registry, each a link to its own page. */
 export default function Page() {
-  return <Experience slug={defaultCar.slug} />;
+  return <Lineup />;
 }

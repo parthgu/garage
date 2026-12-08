@@ -8,6 +8,7 @@
   --color-ink-soft: #6c6c69;
   --color-tone: #dededb; /* faded edge text */
   --color-tone-strong: #c6c6c2; /* the giant word behind the car */
+  --color-tone-deep: #b2b2ae; /* ...of the row under the pointer, in the lineup */
   --font-display: var(--font-saira), "Arial Narrow", "Helvetica Neue", sans-serif;
   --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
   --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
@@ -102,6 +103,13 @@ body {
   background: var(--color-ink);
   border: 0;
   border-radius: 2px;
+}
+
+/* Going from the lineup to a car and back is a page load: let the two pages cross-fade. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

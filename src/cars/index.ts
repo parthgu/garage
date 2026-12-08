@@ -4,8 +4,8 @@ import { porsche911Gt3Rs } from "./porsche-911-gt3-rs/manifest";
 import type { CarManifest } from "./types";
 
 /**
- * Every car on the site, in display order. The first one is the home page (`/`);
- * each car also has its own page at `/<slug>`.
+ * Every car on the site, in display order: the rows of the lineup on the home page (`/`),
+ * top to bottom. Each car has its own page at `/<slug>`.
  *
  * Adding a car = adding its manifest here (see "Adding a car" in the README).
  */

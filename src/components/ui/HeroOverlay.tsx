@@ -2,11 +2,10 @@
 
 import { cars } from "@/cars";
 import { useCar } from "@/cars/context";
+import { REPO, SOURCES } from "@/site";
 import { useGarage } from "@/state/store";
 import { heroLayout } from "../heroLayout";
 import { useViewport } from "./useViewport";
-
-const REPO = "https://github.com/parthgu/garage";
 
 type Feature = "explore" | "explode" | "airflow" | "specs";
 const FEATURES: { id: Feature; label: string }[] = [
@@ -58,6 +57,10 @@ export function HeroOverlay() {
       {/* ---- header: very few nav items ---- */}
       {/* which car, and the way to the others. Plain links: a car switch is a fresh page. */}
       <nav className="label absolute top-7 left-6 flex items-center gap-3 text-ink-soft sm:top-8 sm:left-7" aria-label="Cars">
+        {/* back to the lineup, at this car's row. A plain link: like a car switch, it is a fresh page. */}
+        <a className="pointer-events-auto -m-2 mr-1 p-2 transition-colors hover:text-ink" href={`/#${car.slug}`} tabIndex={tab}>
+          All cars
+        </a>
         {cars.length > 1 && (
           <a
             className="pointer-events-auto -m-2 p-2 transition-colors hover:text-ink"
@@ -83,11 +86,7 @@ export function HeroOverlay() {
         )}
       </nav>
       <nav className="absolute top-7 right-6 flex gap-5 max-sm:hidden sm:top-8 sm:right-7" aria-label="Project">
-        <a
-          className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink"
-          href={`${REPO}/blob/main/docs/SOURCES.md`}
-          tabIndex={tab}
-        >
+        <a className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink" href={SOURCES} tabIndex={tab}>
           Sources
         </a>
         <a className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink" href={REPO} tabIndex={tab}>
