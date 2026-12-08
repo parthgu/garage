@@ -3,6 +3,7 @@
 import { useGarage } from "@/state/store";
 import { Controls } from "./Controls";
 import { CornerLabel } from "./CornerLabel";
+import { DebugHud } from "./DebugHud";
 import { HeroOverlay } from "./HeroOverlay";
 import { InspectPanel } from "./InspectPanel";
 import { Loader } from "./Loader";
@@ -45,6 +46,7 @@ export function Chrome() {
       </button>
 
       <Loader />
+      <DebugHud />
     </div>
   );
 }

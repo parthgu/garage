@@ -3,6 +3,7 @@
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
 import { useGarage } from "@/state/store";
+import { AdaptiveResolution } from "./AdaptiveResolution";
 import { Airflow } from "./Airflow";
 import { Car } from "./Car";
 import { DebugBridge } from "./DebugBridge";
@@ -33,6 +34,7 @@ export default function Scene() {
       }}
     >
       <Rig />
+      <AdaptiveResolution />
       <StudioLights />
       <Floor />
       <Suspense fallback={null}>

@@ -54,7 +54,7 @@ export function HeroOverlay() {
       <p className="label absolute top-7 left-6 text-ink-soft sm:top-8 sm:left-7">
         <span className="text-ink">01</span> / 01
       </p>
-      <nav className="absolute top-7 right-6 flex gap-5 sm:top-8 sm:right-7" aria-label="Project">
+      <nav className="absolute top-7 right-6 flex gap-5 max-sm:hidden sm:top-8 sm:right-7" aria-label="Project">
         <a
           className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink"
           href={`${REPO}/blob/main/docs/SOURCES.md`}
