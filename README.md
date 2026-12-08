@@ -4,6 +4,41 @@ A for-fun interactive site for exploring sports cars: see the car, click it, swo
 
 First car: **BMW M4 Competition xDrive (G82)**, in satin black.
 
-See [`docs/BRIEF.md`](docs/BRIEF.md) for the full design and build brief.
+> **The 3D model is currently a stand-in** (a CC0 BMW 1 Series M Coupe, not an M4). See [`docs/MODEL.md`](docs/MODEL.md) for the model research, the recommended real model, and how to swap it in.
+
+- [`docs/BRIEF.md`](docs/BRIEF.md) — the design and build brief (source of truth)
+- [`docs/MODEL.md`](docs/MODEL.md) — the 3D model: candidates and licensing, how models bind to the app, splitting and optimising
+- `docs/SOURCES.md` — where every spec number comes from (added with the spec callouts)
+
+## Run it
+
+```bash
+pnpm install
+pnpm dev          # http://localhost:3000
+```
+
+| Script                                                    |                                                          |
+| --------------------------------------------------------- | -------------------------------------------------------- |
+| `pnpm dev` / `pnpm build` / `pnpm start`                  | Next.js                                                  |
+| `pnpm lint` / `pnpm typecheck` / `pnpm format`            | ESLint, `tsc --noEmit`, Prettier                         |
+| `pnpm model:inspect <model.glb> [--binding binding.json]` | List a GLB's nodes/materials; check a binding against it |
+| `pnpm model:optimize <in.glb> <out.glb>`                  | Simplify + Meshopt-compress a GLB (repeatable)           |
+
+Append `?debug` to the URL for a small performance read-out (frame time, draw calls, triangles, DPR).
+
+## How it's put together
+
+- **Next.js** (App Router, TypeScript) + **Tailwind** for the DOM UI. Fully static — no backend.
+- **React Three Fiber + drei** for the single WebGL canvas, rendered **on demand** (no frames while nothing moves). **GSAP** drives the camera transitions.
+- `src/cars/` — the **part manifest**: logical parts, explode vectors, inspect framing, copy and specs for a car. No mesh names in here.
+- `public/models/<name>/binding.json` — maps one model file onto the manifest. Swapping models is `NEXT_PUBLIC_MODEL_DIR=/models/<name>`.
+- `src/components/scene/` — the 3D scene: camera rig, studio cyclorama + stripe graphic (one shader), car loading/binding, baked contact shadow, hover outline.
+- `src/components/ui/` — the DOM chrome: hero overlay, corner label, controls, inspect panel.
+- `scripts/` — model tooling (Blender split script, glTF-Transform optimiser, inspector).
+
+## Credits
+
+- **Stand-in car model:** from the "BMW27" Blender demo scene by Mike Pan, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via [blender.org demo files](https://www.blender.org/download/demo-files/). Split, renamed and stripped of badges for this project (see `docs/MODEL.md`).
+- **Typeface:** [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) by Omnibus-Type, SIL Open Font License 1.1 (`public/fonts/ArchivoBlack-OFL.txt`); Archivo and IBM Plex Mono via `next/font`.
 
 > Not affiliated with or endorsed by BMW or any other manufacturer. Car names are used descriptively.

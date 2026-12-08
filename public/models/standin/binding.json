@@ -1,0 +1,13 @@
+{
+  "name": "Stand-in: Blender \"BMW27\" demo car (BMW 1 Series M Coupe) - NOT an M4",
+  "file": "car.glb",
+  "standIn": true,
+  "forward": "-x",
+  "defaultRole": "paint",
+  "credit": {
+    "title": "BMW27 benchmark scene",
+    "author": "Mike Pan",
+    "license": "CC0 1.0",
+    "url": "https://www.blender.org/download/demo-files/"
+  }
+}
