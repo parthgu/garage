@@ -3,7 +3,7 @@
 import { Text } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useRef, useState } from "react";
-import { type Group, MathUtils, Matrix4, type Mesh, type PerspectiveCamera, Quaternion, Vector3 } from "three";
+import { Color, type Group, MathUtils, Matrix4, type Mesh, type PerspectiveCamera, Quaternion, Vector3 } from "three";
 import { car } from "@/cars";
 import { heroPose } from "./Rig";
 import { COLORS, STUDIO, stage } from "./stage";
@@ -24,6 +24,7 @@ export const LABEL = { left: 28, top: 28, cap: 22 } as const;
 type TroikaText = Mesh & {
   textRenderInfo?: { visibleBounds: [number, number, number, number] };
   fillOpacity: number;
+  color: Color;
 };
 
 const shear = new Matrix4().set(1, TYPE_SKEW, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
@@ -34,6 +35,9 @@ const pos = new Vector3();
 const scl = new Vector3();
 const quat = new Quaternion();
 const identity = new Quaternion();
+const typeColour = new Color(COLORS.type);
+const inkColour = new Color(COLORS.ink);
+const colour = new Color();
 
 export function HeroType() {
   const group = useRef<Group>(null);
@@ -77,8 +81,16 @@ export function HeroType() {
     const d = cam.position.length();
     const pxToWorld = (2 * tanV * d) / size.height;
     const labelScale = (LABEL.cap * pxToWorld) / cap;
+    // the rig may shift the projection (view offset) to keep the car clear of UI; undo it here
+    const shiftX = cam.view?.enabled ? cam.view.offsetX : 0;
+    const shiftY = cam.view?.enabled ? cam.view.offsetY : 0;
     labelPos
-      .set(-tanV * d * aspect + LABEL.left * pxToWorld - left * labelScale, tanV * d - (LABEL.top + LABEL.cap) * pxToWorld, -d)
+      .set(
+        // (the word keeps its left side bearing, like the DOM label it lands on)
+        -tanV * d * aspect + (LABEL.left + shiftX) * pxToWorld,
+        tanV * d - (LABEL.top + LABEL.cap + shiftY) * pxToWorld,
+        -d,
+      )
       .applyMatrix4(cam.matrixWorld);
 
     // ---- blend ---------------------------------------------------------------------
@@ -89,6 +101,9 @@ export function HeroType() {
     m.compose(pos, quat, scl.setScalar(s)).multiply(shear);
     g.matrix.copy(m);
     g.matrixWorldNeedsUpdate = true;
+
+    // white in the hero (the car is the dark element), ink as a label on the paper
+    if (main.current) main.current.color = colour.lerpColors(typeColour, inkColour, MathUtils.smoothstep(stage.swoop, 0.35, 0.9));
 
     // secondary lines leave early; they don't fit in a corner label
     const fade = MathUtils.clamp(1 - stage.swoop * 3.2, 0, 1);

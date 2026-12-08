@@ -90,7 +90,11 @@ export function Controls() {
         </button>
       </div>
 
-      <p className="label mt-3 text-center text-ink-soft max-sm:hidden">Drag to orbit · Scroll to zoom · Click a highlighted part</p>
+      <p className="mt-2 text-center max-sm:hidden">
+        <span className="label inline-block bg-paper-hi/80 px-2 py-1.5 text-ink/70">
+          Drag to orbit · Scroll to zoom · Click a highlighted part
+        </span>
+      </p>
     </div>
   );
 }
