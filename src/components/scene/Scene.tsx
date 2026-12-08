@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { cars } from "@/cars";
 import { useGarage } from "@/state/store";
 import { AdaptiveResolution } from "./AdaptiveResolution";
@@ -28,10 +28,18 @@ export default function Scene() {
   const status = useGarage((s) => s.status);
   const reach = useGarage((s) => s.reach);
   const active = useGarage((s) => s.active);
+  const pending = useGarage((s) => s.pending);
   const inViewer = useGarage((s) => s.mode !== "lineup");
-  // Models load one at a time, in order, staying a row ahead of what has been on screen.
-  const firstPending = cars.findIndex((car) => !status[car.slug] || status[car.slug] === "idle");
-  const limit = Math.max(reach + 1, firstPending < 0 ? cars.length : firstPending);
+  // Models load one at a time, so the one on screen gets the whole connection instead of
+  // sharing it with the rows below (a tall phone screen already reaches the next row): the
+  // car waiting to open first, then the rows in order, staying a row ahead of what has been
+  // on screen. A car, once started, stays mounted.
+  const [started, setStarted] = useState<number[]>([]);
+  const settled = (i: number) => status[cars[i].slug] === "ready" || status[cars[i].slug] === "missing";
+  if (started.every(settled)) {
+    const next = [pending, ...cars.keys()].find((i) => i !== null && i <= reach + 1 && !started.includes(i));
+    if (next != null) setStarted([...started, next]);
+  }
 
   return (
     <Canvas
@@ -51,7 +59,7 @@ export default function Scene() {
       <StudioLights />
       {cars.map(
         (car, i) =>
-          i <= limit && (
+          started.includes(i) && (
             <ModelBoundary key={car.slug} slug={car.slug}>
               <Suspense fallback={null}>
                 <Car car={car} index={i} />

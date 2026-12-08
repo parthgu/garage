@@ -1,6 +1,6 @@
 # The 3D model
 
-**Status:** the site ships a **real M4**: `public/models/m4/car.glb`, built from ["BMW M4 Modified Widebody" by VTX](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-61b1259b14ae4840ba1b0e9d819e60c1) (**CC-BY-NC-SA-4.0**), which credits ["BMW M4 Modified Widebody @knitro_builds"](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8) (CC-BY-4.0). A scripted pipeline repaints it black metallic, splits it into the manifest's parts, and simplifies and compresses it to **3.15 MB**. Because of ShareAlike, **the GLB in this repo is itself CC-BY-NC-SA-4.0** (see [Licence](#licence)). The CC0 stand-in car is kept as a fallback (`NEXT_PUBLIC_MODEL_DIR=/models/standin`).
+**Status:** the site ships a **real M4**: `public/models/m4/car.glb`, built from ["BMW M4 Modified Widebody" by VTX](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-61b1259b14ae4840ba1b0e9d819e60c1) (**CC-BY-NC-SA-4.0**), which credits ["BMW M4 Modified Widebody @knitro_builds"](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8) (CC-BY-4.0). A scripted pipeline repaints it black metallic, splits it into the manifest's parts, and simplifies and compresses it to **2.29 MB**. Because of ShareAlike, **the GLB in this repo is itself CC-BY-NC-SA-4.0** (see [Licence](#licence)). The CC0 stand-in car is kept as a fallback (`NEXT_PUBLIC_MODEL_DIR=/models/standin`).
 
 Contents:
 
@@ -25,7 +25,7 @@ Contents:
 | Credits         | ["BMW M4 Modified Widebody @knitro_builds"](https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8), uploaded 13 Dec 2025 by the Sketchfab account keyframesvisual, who signs as knitro_builds; CC-BY-4.0 |
 | Licence         | [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) (from `license.txt`; also on the listing and in the Sketchfab API). Chosen by the owner for a non-commercial site.                                                                    |
 | Source file     | glTF download: 177 nodes, 61 meshes, 29 materials, 17 textures, 533,906 triangles, 21 MB                                                                                                                                                                   |
-| In the repo     | `public/models/m4/car.glb` (**3.15 MB**, 333,220 triangles, 72 mesh nodes, 6 textures) + `binding.json`                                                                                                                                                    |
+| In the repo     | `public/models/m4/car.glb` (**2.29 MB**, 333,220 triangles, 72 mesh nodes, 6 textures) + `binding.json`                                                                                                                                                    |
 | Not in the repo | the raw download, which lives in the git-ignored `public/models/local/bmw-m4-modified-widebody/`                                                                                                                                                           |
 
 ### Licence
@@ -99,13 +99,13 @@ This is for the owner's information.
 | Wheels (4)                         | 121k                         | 62k     |
 | Interior, engine, cabin carbon     | 111k                         | 67k     |
 | Body, lights, glass, aero, exhaust | 121k                         | 109k    |
-| File size                          | 21 MB (glTF + bin + 17 PNGs) | 3.15 MB |
+| File size                          | 21 MB (glTF + bin + 17 PNGs) | 2.29 MB |
 
 The binding sets **`doubleSided: true`**. Every material in the source is authored double-sided, and some aero pieces are single surfaces, which would otherwise be see-through from behind.
 
 The **interior** is kept (simplified) because it is visible through the glass and when the doors and roof come off in the exploded view; it is not interactive. The **engine** is a real mesh under the hood: it is kept as the node `body__keep_engine`, hidden by the hood until the exploded view lifts it away, and is there for a later engine-inspect feature.
 
-**Git LFS is not needed**: the only binary is 3.15 MB, far below GitHub's limits (50 MB warning, 100 MB hard limit).
+**Git LFS is not needed**: the only binary is 2.29 MB, far below GitHub's limits (50 MB warning, 100 MB hard limit).
 
 ### Rebuilding it
 
@@ -133,7 +133,7 @@ Built and checked with Blender 4.5 LTS. Because the scale is normalised, the sam
 | Author          | Black Snow ([sketchfab.com/BlackSnow02](https://sketchfab.com/BlackSnow02))                                               |
 | Licence         | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) per the download's `license.txt` — see the provenance note below |
 | Source file     | glTF download: 291 meshes, 88 materials, 13 texture images, 368,800 triangles, 19 MB                                      |
-| In the repo     | `public/models/porsche-911-gt3-rs/car.glb` (**2.81 MB**, 291,307 triangles, 85 mesh nodes, 1 texture) + `binding.json`    |
+| In the repo     | `public/models/porsche-911-gt3-rs/car.glb` (**1.98 MB**, 291,307 triangles, 85 mesh nodes, 1 texture) + `binding.json`    |
 | Not in the repo | the raw download — it lives in the git-ignored `public/models/local/porsche-911-gt3-rs/`                                  |
 
 Required credit (also in the README, `docs/SOURCES.md` and the site UI):
@@ -194,7 +194,7 @@ Known rough edges: the engine-lid centre plaque is mapped onto the source's dash
 | Author          | vecarz ([sketchfab.com/heynic](https://sketchfab.com/heynic)); the description thanks "Gin Kern Creative Cloud" for sharing it (see provenance below)                       |
 | Licence         | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/)                                                                                                                    |
 | Source file     | glTF download: 179 nodes, 57 meshes, 34 materials, 41 textures, 496,612 triangles, 53 MB                                                                                    |
-| Built           | `public/models/mercedes-amg-gt3-evo/car.glb` (**2.87 MB**, 282,117 triangles, 86 mesh nodes) + `binding.json`                                                               |
+| Built           | `public/models/mercedes-amg-gt3-evo/car.glb` (**2.12 MB**, 282,117 triangles, 86 mesh nodes) + `binding.json`                                                               |
 | Not in the repo | the raw download — it lives in the git-ignored `public/models/local/mercedes-amg-gt3-evo/src/`                                                                              |
 
 Required credit (also in the README, `docs/SOURCES.md` and the site UI), copied from the download's `license.txt`:
@@ -243,7 +243,7 @@ Known rough edges: the rear quarters, sills and side exhausts stay with the body
 | Author      | Alex.Ka. ([sketchfab.com/Alex.Ka.](https://sketchfab.com/Alex.Ka.))                                                                                                 |
 | Licence     | [CC-BY-NC-4.0](http://creativecommons.org/licenses/by-nc/4.0/): **non-commercial**. See the licence and provenance notes below                                      |
 | Source file | glTF download: 56 meshes, 56 materials, 25 textures, 78,982 triangles, 14 MB                                                                                        |
-| In the repo | `public/models/bmw-m3-gtr-e46/car.glb` (**1.24 MB**, 106,868 triangles, 91 mesh nodes, 14 textures) + `binding.json`                                                |
+| In the repo | `public/models/bmw-m3-gtr-e46/car.glb` (**0.97 MB**, 106,868 triangles, 91 mesh nodes, 14 textures) + `binding.json`                                                |
 | Not in repo | the raw download, which lives in the git-ignored `public/models/local/bmw-m3-gtr-e46/source/`                                                                       |
 
 Required credit (also in the README, `docs/SOURCES.md` and the site UI, from the download's `license.txt`):
@@ -278,7 +278,7 @@ The real BMW M3 GTR road version (2001) is the street-legal twin of BMW's ALMS r
 | ---------- | ------------------------- | --------------------------------------------- |
 | Triangles  | 78,982                    | 106,868 (back faces added; cabin, calipers ½) |
 | Draw calls | —                         | ~220 with shadows (`?debug`)                  |
-| File size  | 14 MB (glTF + bin + PNGs) | 1.24 MB                                       |
+| File size  | 14 MB (glTF + bin + PNGs) | 0.97 MB                                       |
 
 Parts: the same ids as the M4 where the car has the part (`hood`, `grille`, `bumper_front/rear`, `fender_fl/fr`, `door_l/r`, `mirror_l/r`, `gill_l/r`, `wheel_*`, `brake_*`, `headlight_l/r`, `taillight_l/r`, `roof`, `decklid`, `exhaust`, `glass_*`), plus **`wing`**; there is no `diffuser` (the rear bumper runs down to the tailpipes, and its small vents stay with it). The inner halves of the taillights are on the decklid, as on the real E46 coupe.
 
@@ -533,7 +533,7 @@ pnpm model:optimize <in.glb> <out.glb> [--ratio 0.7] [--part-ratio "brake_*=0.2"
 
 The app decodes Meshopt locally. Draco is deliberately not enabled in the loader (its decoder would be fetched from a third-party CDN), so run downloaded models through this script rather than using them raw.
 
-Budget: aim for under ~15 MB and roughly 500k triangles. The M4 is **3.15 MB, 333,220 triangles, 72 mesh nodes**; the stand-in is 2.96 MB, 499,568 triangles, 65 mesh nodes.
+Budget: aim for under ~15 MB and roughly 500k triangles. The M4 is **2.29 MB, 333,220 triangles, 72 mesh nodes**; the stand-in is 2.07 MB, 499,568 triangles, 65 mesh nodes.
 
 ---
 
