@@ -8,6 +8,16 @@ This brief is the source of truth. If something here turns out to be impossible 
 
 ## 1. The experience
 
+### Act 0 — Lineup (home page)
+- The home page shows **every car**, one per row, and you scroll through them to choose one. Clicking a row opens that car's page (Act 1 onwards).
+- The cars **alternate sides**: the first stands on the left with its nose pointing right, the next on the right with its nose pointing left, and so on. Each is cropped by its edge of the screen, so only the **front half of the car, in side profile**, is on screen.
+- **Giant model word behind the car**, as in the hero, but off to the other side of the row: its near end is tucked behind the nose, the rest stands clear so it can be read.
+- Next to it, small: the row number, year and chassis, the car's name, its three headline numbers and the way in.
+- Same look as the rest of the site (section 2): monochrome paper, black metallic cars, contact shadow and soft floor reflection. Every car is drawn at the same scale.
+- It is still **one canvas**, rendered on demand: it draws only while the page scrolls or the pointer moves.
+- Parallax as in the hero: the words follow the pointer less than the cars, and lag a little behind the scroll; each car rolls forward slightly as its row passes.
+- A car whose model is not in the build keeps its row (word, name, numbers, link) and says so.
+
 ### Act 1 — Hero (side profile)
 - The car, side-on, in a single full-viewport WebGL canvas.
 - **Monochrome.** Off-white / very light-grey background, near-black type, light-grey secondary tones. No accent colour and no coloured stripes: the black car is the only heavy dark mass. (If any stripe/ribbon shape is used, it is a subtle light-grey tone, never a colour.)

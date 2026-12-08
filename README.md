@@ -1,10 +1,14 @@
 # garage
 
-A for-fun interactive site for exploring sports cars: see the car, click it, swoop to a top-down view, orbit around it, and inspect how it fits together — exploded view, airflow, and spec callouts.
+A for-fun interactive site for exploring sports cars: pick a car from the lineup, click it, swoop to a top-down view, orbit around it, and inspect how it fits together — exploded view, airflow, and spec callouts.
 
-First car: **BMW M4 Competition xDrive (G82)**. Every car is shown in black metallic.
+The cars: **BMW M4 Competition xDrive (G82)**, **Porsche 911 GT3 RS (992)** and **Mercedes-AMG GT4**. Every car is shown in black metallic.
 
-![The hero: a black metallic M4 in side profile in front of a giant grey "M4"](docs/screenshots/hero.jpg)
+![The lineup: the front half of a black metallic M4, cropped by the left edge of the screen, in front of a giant grey "M4"](docs/screenshots/lineup.jpg)
+
+The home page is the lineup: one row per car, alternating sides, each showing the front of the car in profile with its model word standing behind the nose. Scroll through and open the one you want.
+
+![A car page: the M4 in side profile in front of a giant grey "M4"](docs/screenshots/hero.jpg)
 
 | Exploded view                                   | Inspect a part                                          | Airflow                                       |
 | ----------------------------------------------- | ------------------------------------------------------- | --------------------------------------------- |
@@ -35,17 +39,18 @@ Append `?debug` to the URL for a small performance read-out (frame time, draw ca
 - **Next.js** (App Router, TypeScript) + **Tailwind** for the DOM UI. Fully static — no backend.
 - **React Three Fiber + drei** for the single WebGL canvas, rendered **on demand** (no frames while nothing moves). **GSAP** drives the camera transitions.
 - `src/cars/` — the **part manifest**: logical parts, explode vectors, inspect framing, copy and specs for a car. No mesh names in here.
-- `src/cars/index.ts` — the **registry** of cars. The first is the home page; every car has a page at `/<slug>`, and its model lives in `public/models/<slug>/`.
+- `src/cars/index.ts` — the **registry** of cars. The home page lists them in this order; every car has a page at `/<slug>`, and its model lives in `public/models/<slug>/`.
 - `public/models/<slug>/binding.json` — maps one model file onto the car's manifest. `NEXT_PUBLIC_MODEL_DIR=/models/standin` swaps the first car's model for the stand-in.
 - `src/components/scene/` — the 3D scene on a transparent canvas: camera rig, car loading/binding, ground ring + floor reflection, baked contact shadow, hover outline, airflow.
 - `src/components/ui/` — the DOM layers: the backdrop behind the canvas (giant model word, faded edge text) and the chrome in front of it (hero overlay, corner label, controls, inspect / spec panel).
+- `src/components/lineup/` — the **home page**. The page scrolls natively, but everything you see sits in a stage pinned to the viewport: the giant words, one canvas holding every car, and the rows of links. All three are moved by the scroll position in the same frame, so the type and the cars never drift apart. Each car is drawn with the camera's picture shifted to wherever its row currently is; models load one at a time, a row ahead of the scroll.
 - `scripts/` — model tooling (Blender split scripts, glTF-Transform optimiser, inspector).
 
 ## Adding a car
 
 1. **Manifest:** `src/cars/<slug>/manifest.ts` + `info.ts`, shaped like `src/cars/m4/` — `slug`, `make`, the names for the hero, dimensions, the parts (explode vectors, inspect framing), panel copy and specs. Every number needs a source in `docs/SOURCES.md`.
 2. **Model:** a build script that turns the download into `public/models/<slug>/car.glb` with nodes named `<part>__<material>`, plus `binding.json` next to it (see [`docs/MODEL.md`](docs/MODEL.md); `scripts/blender/build_m4.py` and `scripts/build-m4.sh` are the template). If a model's licence does not allow committing it, keep the GLB in the git-ignored `public/models/local/<slug>/` and point the binding's `file` at it (`"/models/local/<slug>/car.glb"`): the page then shows "model unavailable" on machines that have not built it, instead of breaking.
-3. **Register it:** add the manifest to `cars` in `src/cars/index.ts`. That creates the `/<slug>` page and adds it to the car switcher.
+3. **Register it:** add the manifest to `cars` in `src/cars/index.ts`. That creates the `/<slug>` page, adds a row to the lineup on the home page (the side alternates by itself) and adds it to the car switcher.
 
 Code that runs only in the browser (the 3D scene, the store) reads the car with `getCar()`; components that are prerendered use `useCar()`.
 
