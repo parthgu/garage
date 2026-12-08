@@ -1,0 +1,18 @@
+{
+  "name": "Porsche 911 GT3 RS (992) - \"Porsche GT3 RS\" by Black Snow, CC-BY-4.0, modified",
+  "file": "car.glb",
+  "forward": "+z",
+  "defaultRole": "trim",
+  "materials": {
+    "keep_*": "keep"
+  },
+  "credit": {
+    "title": "Porsche GT3 RS",
+    "author": "Black Snow",
+    "license": "CC-BY-4.0",
+    "url": "https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d",
+    "authorUrl": "https://sketchfab.com/BlackSnow02",
+    "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+    "changes": "modified: repainted, split into parts, simplified and compressed"
+  }
+}
