@@ -8,6 +8,7 @@ import { Airflow } from "./Airflow";
 import { Car } from "./Car";
 import { DebugBridge } from "./DebugBridge";
 import { Floor } from "./Floor";
+import { ModelBoundary } from "./ModelBoundary";
 import { Outline } from "./Outline";
 import { Rig } from "./Rig";
 import { StudioLights } from "./StudioLights";
@@ -37,9 +38,11 @@ export default function Scene() {
       <AdaptiveResolution />
       <StudioLights />
       <Floor />
-      <Suspense fallback={null}>
-        <Car />
-      </Suspense>
+      <ModelBoundary>
+        <Suspense fallback={null}>
+          <Car />
+        </Suspense>
+      </ModelBoundary>
       <Airflow />
       <Outline />
       {DEBUG && <DebugBridge />}

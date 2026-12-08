@@ -2,6 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useEffect } from "react";
+import { carBySlug, defaultCar, setCurrentCar } from "@/cars";
+import { CarProvider } from "@/cars/context";
 import { useGarage } from "@/state/store";
 import { Backdrop } from "./ui/Backdrop";
 import { Chrome } from "./ui/Chrome";
@@ -15,7 +17,12 @@ const Scene = dynamic(() => import("./scene/Scene"), { ssr: false });
  *   2. Scene    - the transparent WebGL canvas: car, ground ring, shadow, reflection
  *   3. Chrome   - the UI (DOM)
  */
-export function Experience() {
+export function Experience({ slug }: { slug?: string }) {
+  const car = carBySlug(slug) ?? defaultCar;
+  // One car per page load: make it the current car before the scene, the store or any
+  // handler asks for it. (Idempotent, so doing it while rendering is safe.)
+  setCurrentCar(car);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") useGarage.getState().back();
@@ -32,12 +39,14 @@ export function Experience() {
   }, []);
 
   return (
-    <main className="paper fixed inset-0 overflow-hidden select-none">
-      <Backdrop />
-      <div className="absolute inset-0 z-10">
-        <Scene />
-      </div>
-      <Chrome />
-    </main>
+    <CarProvider value={car}>
+      <main className="paper fixed inset-0 overflow-hidden select-none">
+        <Backdrop />
+        <div className="absolute inset-0 z-10">
+          <Scene />
+        </div>
+        <Chrome />
+      </main>
+    </CarProvider>
   );
 }

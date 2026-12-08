@@ -132,7 +132,7 @@ Before buying anything: marketplace "royalty-free" licences usually forbid makin
 
 ## How models plug into the app
 
-A model is a **folder under `public/`** containing a GLB and a `binding.json`. The app loads whichever folder `NEXT_PUBLIC_MODEL_DIR` names:
+A model is a **folder under `public/`** containing a `binding.json` and (usually) the GLB it names. Each car loads `public/models/<its slug>/`; `NEXT_PUBLIC_MODEL_DIR` overrides the folder for the first car only (that is how the stand-in fallback is selected):
 
 ```
 public/models/
@@ -166,7 +166,7 @@ At load time (`src/components/scene/bindModel.ts`) the model is rotated so its n
 ```jsonc
 {
   "name": "BMW M4 G82 by Rosemarin (CC-BY 4.0)", // shown nowhere important; for humans
-  "file": "car.glb",
+  "file": "car.glb", // relative to this file, or an absolute site path such as "/models/local/<slug>/car.glb"
   "standIn": false, // true shows a "Stand-in model" badge in the UI
   "forward": "-z", // which glTF axis is the nose: "+x" | "-x" | "+z" | "-z"  (glTF is +Y up)
   "length": 4.8, // optional: metres to scale to. Default: the manifest's length.
@@ -243,7 +243,7 @@ pnpm model:inspect path/to/model.glb --binding path/to/binding.json
 pnpm model:optimize path/to/model.glb public/models/local/m4/car.glb
 
 # 4. run it
-echo 'NEXT_PUBLIC_MODEL_DIR=/models/local/m4' > .env.local && pnpm dev
+echo 'NEXT_PUBLIC_MODEL_DIR=/models/local/my-model' > .env.local && pnpm dev   # swaps the first car's model
 ```
 
 Working out `forward`: in the inspector's scene bounds the longest horizontal axis is the car's length; look at which end the `hood`/`grille`/headlight nodes sit at.

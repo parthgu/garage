@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { car, infoForPart } from "@/cars";
-import type { PartInfo } from "@/cars/types";
+import { infoForPart } from "@/cars";
+import { useCar } from "@/cars/context";
+import type { CarManifest, PartInfo } from "@/cars/types";
 import { useGarage } from "@/state/store";
 
-const INFO_ORDER = Object.keys(car.info);
-const FIRST_PART = car.parts.find((p) => p.info === INFO_ORDER[0])!.id;
+/** The inspectable groups this car actually has parts for, in manifest order. */
+const infoOrder = (car: CarManifest) => Object.keys(car.info).filter((id) => car.parts.some((p) => p.info === id));
 
 /** Next / previous inspectable group, staying on the same side of the car where there is one. */
-function neighbour(partId: string, step: 1 | -1) {
-  const current = infoForPart(partId)!;
-  const next = INFO_ORDER[(INFO_ORDER.indexOf(current.id) + step + INFO_ORDER.length) % INFO_ORDER.length];
+function neighbour(car: CarManifest, partId: string, step: 1 | -1) {
+  const order = infoOrder(car);
+  const current = infoForPart(partId, car)!;
+  const next = order[(order.indexOf(current.id) + step + order.length) % order.length];
   // "fr" / "rl" / "r" ... -> which side of the car we are looking at
   const side = partId.match(/_(?:[fr]?)([lr])$/)?.[1];
   const candidates = car.parts.filter((p) => p.info === next);
@@ -26,6 +28,9 @@ function neighbour(partId: string, step: 1 | -1) {
  * explainer) under the specs.
  */
 export function InspectPanel() {
+  const car = useCar();
+  const INFO_ORDER = infoOrder(car);
+  const firstPart = car.parts.find((p) => p.info === INFO_ORDER[0])?.id;
   const focus = useGarage((s) => s.focus);
   const mode = useGarage((s) => s.mode);
   const specs = useGarage((s) => s.specs);
@@ -36,7 +41,7 @@ export function InspectPanel() {
 
   // keep showing the last content while the panel slides out (state derived during render)
   const [shown, setShown] = useState<{ key: string; partId: string | null; info: PartInfo } | null>(null);
-  const focusInfo = infoForPart(focus);
+  const focusInfo = infoForPart(focus, car);
   if (sheet && shown?.key !== "overview") setShown({ key: "overview", partId: null, info: car.overview });
   else if (!sheet && mode === "inspect" && focus && focusInfo && shown?.key !== focus)
     setShown({ key: focus, partId: focus, info: focusInfo });
@@ -143,14 +148,14 @@ export function InspectPanel() {
               <>
                 <button
                   type="button"
-                  onClick={() => inspect(neighbour(partId, -1))}
+                  onClick={() => inspect(neighbour(car, partId, -1))}
                   className="label flex-1 cursor-pointer px-6 py-4 text-left text-ink transition-colors hover:bg-ink hover:text-paper-hi min-[760px]:px-9"
                 >
                   ← Prev
                 </button>
                 <button
                   type="button"
-                  onClick={() => inspect(neighbour(partId, 1))}
+                  onClick={() => inspect(neighbour(car, partId, 1))}
                   className="label flex-1 cursor-pointer border-l border-ink/10 px-6 py-4 text-right text-ink transition-colors hover:bg-ink hover:text-paper-hi min-[760px]:px-9"
                 >
                   Next →
@@ -159,7 +164,7 @@ export function InspectPanel() {
             ) : (
               <button
                 type="button"
-                onClick={() => inspect(FIRST_PART)}
+                onClick={() => firstPart && inspect(firstPart)}
                 className="label flex-1 cursor-pointer px-6 py-4 text-right text-ink transition-colors hover:bg-ink hover:text-paper-hi min-[760px]:px-9"
               >
                 Part by part →

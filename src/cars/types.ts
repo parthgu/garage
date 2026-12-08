@@ -73,6 +73,10 @@ export interface PartDef {
 
 export interface CarManifest {
   id: string;
+  /** URL segment (`/<slug>`) and the name of the car's model folder (`public/models/<slug>/`) */
+  slug: string;
+  /** manufacturer, as shown in front of the name (e.g. "BMW") */
+  make: string;
   /** massive hero word */
   title: string;
   /** secondary hero lines */
@@ -113,7 +117,8 @@ export interface ModelCredit {
 export interface ModelBinding {
   /** human-readable description of the model */
   name: string;
-  /** GLB file name, relative to the binding file */
+  /** GLB file: a name relative to the binding file, or an absolute site path starting with "/"
+   *  (e.g. "/models/local/<slug>/car.glb" for a model that cannot be committed) */
   file: string;
   /** true for temporary models: shows a small "stand-in" badge in the UI */
   standIn?: boolean;

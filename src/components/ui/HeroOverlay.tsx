@@ -1,6 +1,7 @@
 "use client";
 
-import { car } from "@/cars";
+import { cars } from "@/cars";
+import { useCar } from "@/cars/context";
 import { useGarage } from "@/state/store";
 import { heroLayout } from "../heroLayout";
 import { useViewport } from "./useViewport";
@@ -35,12 +36,16 @@ function launch(feature: Feature) {
 
 /** The hero's UI layer: nav, pill, functional edge labels, name + description, stat cards. */
 export function HeroOverlay() {
+  const car = useCar();
+  const index = cars.indexOf(car);
+  const previous = cars[(index - 1 + cars.length) % cars.length];
+  const next = cars[(index + 1) % cars.length];
   const mode = useGarage((s) => s.mode);
   const ready = useGarage((s) => s.ready);
   const standIn = useGarage((s) => s.standIn);
   const credit = useGarage((s) => s.credit);
   const { w, h } = useViewport();
-  const layout = heroLayout(w, h);
+  const layout = heroLayout(car, w, h);
   const shown = mode === "hero";
   const tab = shown ? 0 : -1;
 
@@ -51,9 +56,32 @@ export function HeroOverlay() {
       className={`absolute inset-0 transition-opacity duration-300 ${shown ? "opacity-100 delay-500" : "opacity-0"}`}
     >
       {/* ---- header: very few nav items ---- */}
-      <p className="label absolute top-7 left-6 text-ink-soft sm:top-8 sm:left-7">
-        <span className="text-ink">01</span> / 01
-      </p>
+      {/* which car, and the way to the others. Plain links: a car switch is a fresh page. */}
+      <nav className="label absolute top-7 left-6 flex items-center gap-3 text-ink-soft sm:top-8 sm:left-7" aria-label="Cars">
+        {cars.length > 1 && (
+          <a
+            className="pointer-events-auto -m-2 p-2 transition-colors hover:text-ink"
+            href={`/${previous.slug}`}
+            aria-label={`Previous car: ${previous.make} ${previous.title}`}
+            tabIndex={tab}
+          >
+            ←
+          </a>
+        )}
+        <span>
+          <span className="text-ink">{String(index + 1).padStart(2, "0")}</span> / {String(cars.length).padStart(2, "0")}
+        </span>
+        {cars.length > 1 && (
+          <a
+            className="pointer-events-auto -m-2 p-2 transition-colors hover:text-ink"
+            href={`/${next.slug}`}
+            aria-label={`Next car: ${next.make} ${next.title}`}
+            tabIndex={tab}
+          >
+            →
+          </a>
+        )}
+      </nav>
       <nav className="absolute top-7 right-6 flex gap-5 max-sm:hidden sm:top-8 sm:right-7" aria-label="Project">
         <a
           className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink"
@@ -118,7 +146,7 @@ export function HeroOverlay() {
             className="display text-[1.75rem] font-medium tracking-[0.01em] text-ink sm:text-[2.125rem]"
             style={{ textTransform: "none" }}
           >
-            <span className="text-ink-soft">BMW</span> {car.title} {car.subtitle}
+            <span className="text-ink-soft">{car.make}</span> {car.title} {car.subtitle}
           </h1>
           <p className="mt-2.5 text-[0.8125rem] leading-[1.5] text-ink-soft">{car.description}</p>
 

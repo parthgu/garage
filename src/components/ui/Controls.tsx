@@ -1,14 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { car } from "@/cars";
+import { useMemo, useState } from "react";
+import { useCar } from "@/cars/context";
 import { useGarage } from "@/state/store";
-
-/** One representative part per inspectable group, for the keyboard / touch-friendly parts list. */
-const PART_INDEX = Object.values(car.info).map((info) => ({
-  info,
-  partId: car.parts.find((p) => p.info === info.id)!.id,
-}));
 
 const pill = "label shrink-0 cursor-pointer px-4 transition-colors";
 
@@ -23,6 +17,16 @@ export function Controls() {
   const setSpecs = useGarage((s) => s.setSpecs);
   const inspect = useGarage((s) => s.inspect);
   const [partsOpen, setPartsOpen] = useState(false);
+  const car = useCar();
+  // one representative part per inspectable group, for the keyboard / touch-friendly parts list
+  const partIndex = useMemo(
+    () =>
+      Object.values(car.info).flatMap((info) => {
+        const part = car.parts.find((p) => p.info === info.id);
+        return part ? [{ info, partId: part.id }] : [];
+      }),
+    [car],
+  );
 
   const shown = mode === "explore";
   const pct = Math.round(explode * 100);
@@ -37,7 +41,7 @@ export function Controls() {
     >
       {partsOpen && shown && (
         <ul className="pointer-events-auto mb-2 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink/10 bg-ink/10 sm:grid-cols-3">
-          {PART_INDEX.map(({ info, partId }) => (
+          {partIndex.map(({ info, partId }) => (
             <li key={info.id}>
               <button
                 type="button"

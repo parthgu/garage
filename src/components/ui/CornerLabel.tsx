@@ -1,6 +1,6 @@
 "use client";
 
-import { car } from "@/cars";
+import { useCar } from "@/cars/context";
 import { useGarage } from "@/state/store";
 import { CORNER_WORD_ID, WORD_STYLE } from "./Backdrop";
 
@@ -10,6 +10,7 @@ import { CORNER_WORD_ID, WORD_STYLE } from "./Backdrop";
  * and takes over when it arrives.
  */
 export function CornerLabel() {
+  const car = useCar();
   const mode = useGarage((s) => s.mode);
   const standIn = useGarage((s) => s.standIn);
   const shown = mode !== "hero";

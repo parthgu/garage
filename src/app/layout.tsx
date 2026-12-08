@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Saira } from "next/font/google";
-import { car } from "@/cars";
 import "./globals.css";
 
 // Display: Saira (variable, with its width axis) - the giant word, edge text, labels, headings.
@@ -9,8 +8,9 @@ const saira = Saira({ subsets: ["latin"], axes: ["wdth"], variable: "--font-sair
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: `Garage - ${car.modelYear} ${car.fullName}`,
-  description: `Look at the ${car.fullName} (${car.chassis}), then take it apart: orbit it, explode it, watch the air move over it and inspect how each part works.`,
+  title: "Garage",
+  description:
+    "Look at a sports car, then take it apart: orbit it, explode it, watch the air move over it and inspect how each part works.",
 };
 
 export const viewport: Viewport = {

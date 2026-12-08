@@ -5,9 +5,8 @@ import { type ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import gsap from "gsap";
 import { use, useEffect, useMemo, useRef } from "react";
 import { type Group, MathUtils, type Object3D } from "three";
-import { car, infoForPart } from "@/cars";
+import { getCar, infoForPart, modelDirFor } from "@/cars";
 import type { ModelBinding } from "@/cars/types";
-import { BINDING_URL, MODEL_DIR } from "@/config/model";
 import { useGarage } from "@/state/store";
 import { type BoundCar, bindModel, partTravel } from "./bindModel";
 import { ContactShadow } from "./ContactShadow";
@@ -17,13 +16,19 @@ import { LAYER_OUTLINE, stage } from "./stage";
 
 const GHOST_OPACITY = 0.05;
 
-let bindingPromise: Promise<ModelBinding> | null = null;
-function loadBinding() {
-  bindingPromise ??= fetch(BINDING_URL).then((r) => {
-    if (!r.ok) throw new Error(`Could not load ${BINDING_URL} (${r.status}). Check NEXT_PUBLIC_MODEL_DIR - see docs/MODEL.md.`);
-    return r.json() as Promise<ModelBinding>;
-  });
-  return bindingPromise;
+const bindings = new Map<string, Promise<ModelBinding>>();
+function loadBinding(dir: string) {
+  if (!bindings.has(dir)) {
+    const url = `${dir}/binding.json`;
+    bindings.set(
+      dir,
+      fetch(url).then((r) => {
+        if (!r.ok) throw new Error(`Could not load ${url} (${r.status}). See docs/MODEL.md.`);
+        return r.json() as Promise<ModelBinding>;
+      }),
+    );
+  }
+  return bindings.get(dir)!;
 }
 
 const boundCache = new WeakMap<Object3D, BoundCar>();
@@ -34,16 +39,18 @@ function related(partId: string | null): Set<string> {
   if (!partId) return out;
   out.add(partId);
   const info = infoForPart(partId);
-  if (info?.highlightTogether) for (const p of car.parts) if (p.info === info.id) out.add(p.id);
+  if (info?.highlightTogether) for (const p of getCar().parts) if (p.info === info.id) out.add(p.id);
   return out;
 }
 
 const partOf = (o: Object3D) => o.userData.partId as string | undefined;
 
 export function Car() {
-  const binding = use(loadBinding());
+  const car = getCar();
+  const dir = modelDirFor(car);
+  const binding = use(loadBinding(dir));
   // Meshopt is decoded locally; Draco is off so nothing is fetched from a third-party CDN.
-  const gltf = useGLTF(`${MODEL_DIR}/${binding.file}`, false, true);
+  const gltf = useGLTF(binding.file.startsWith("/") ? binding.file : `${dir}/${binding.file}`, false, true);
   const invalidate = useThree((s) => s.invalidate);
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
@@ -59,7 +66,7 @@ export function Car() {
       }
     }
     return b;
-  }, [gltf, binding]);
+  }, [gltf, binding, car]);
 
   const slide = useRef<Group>(null);
   const applied = useRef(-1);

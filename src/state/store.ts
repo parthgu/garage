@@ -28,6 +28,8 @@ interface GarageState {
   standIn: boolean;
   modelName: string;
   credit: ModelCredit | null;
+  /** set when the car's model could not be loaded (e.g. a local-only GLB that is not present) */
+  modelError: string | null;
   reducedMotion: boolean;
 
   enterExplore: () => void;
@@ -55,6 +57,7 @@ export const useGarage = create<GarageState>((set, get) => ({
   standIn: false,
   modelName: "",
   credit: null,
+  modelError: null,
   reducedMotion: false,
 
   enterExplore: () => {

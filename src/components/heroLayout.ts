@@ -1,4 +1,4 @@
-import { car } from "@/cars";
+import type { CarManifest } from "@/cars/types";
 
 /**
  * Where the car sits in the hero, shared by the camera rig (which frames the
@@ -6,8 +6,6 @@ import { car } from "@/cars";
  * around it. Everything is derived from the viewport, so the 3D and DOM
  * layers stay registered at any size.
  */
-
-const [LENGTH, , HEIGHT] = car.dimensions;
 
 /** hero camera: looking very slightly down, so the ground ring reads as a thin ellipse */
 export const HERO_ELEVATION = 0.1; // radians above the horizon
@@ -22,7 +20,8 @@ export function heroFraming(aspect: number) {
   return { fill: 0.56, ground: 0.27, portrait: false };
 }
 
-export function heroLayout(w: number, h: number, carHeight = HEIGHT) {
+export function heroLayout(car: CarManifest, w: number, h: number, carHeight = car.dimensions[2]) {
+  const LENGTH = car.dimensions[0];
   const { fill, ground, portrait } = heroFraming(w / h);
   const carWidth = fill * w;
   const pxPerMetre = carWidth / LENGTH;

@@ -35,10 +35,19 @@ Append `?debug` to the URL for a small performance read-out (frame time, draw ca
 - **Next.js** (App Router, TypeScript) + **Tailwind** for the DOM UI. Fully static — no backend.
 - **React Three Fiber + drei** for the single WebGL canvas, rendered **on demand** (no frames while nothing moves). **GSAP** drives the camera transitions.
 - `src/cars/` — the **part manifest**: logical parts, explode vectors, inspect framing, copy and specs for a car. No mesh names in here.
-- `public/models/<name>/binding.json` — maps one model file onto the manifest. Swapping models is `NEXT_PUBLIC_MODEL_DIR=/models/<name>`.
+- `src/cars/index.ts` — the **registry** of cars. The first is the home page; every car has a page at `/<slug>`, and its model lives in `public/models/<slug>/`.
+- `public/models/<slug>/binding.json` — maps one model file onto the car's manifest. `NEXT_PUBLIC_MODEL_DIR=/models/standin` swaps the first car's model for the stand-in.
 - `src/components/scene/` — the 3D scene on a transparent canvas: camera rig, car loading/binding, ground ring + floor reflection, baked contact shadow, hover outline, airflow.
 - `src/components/ui/` — the DOM layers: the backdrop behind the canvas (giant model word, faded edge text) and the chrome in front of it (hero overlay, corner label, controls, inspect / spec panel).
 - `scripts/` — model tooling (Blender split scripts, glTF-Transform optimiser, inspector).
+
+## Adding a car
+
+1. **Manifest:** `src/cars/<slug>/manifest.ts` + `info.ts`, shaped like `src/cars/m4/` — `slug`, `make`, the names for the hero, dimensions, the parts (explode vectors, inspect framing), panel copy and specs. Every number needs a source in `docs/SOURCES.md`.
+2. **Model:** a build script that turns the download into `public/models/<slug>/car.glb` with nodes named `<part>__<material>`, plus `binding.json` next to it (see [`docs/MODEL.md`](docs/MODEL.md); `scripts/blender/build_m4.py` and `scripts/build-m4.sh` are the template). If a model's licence does not allow committing it, keep the GLB in the git-ignored `public/models/local/<slug>/` and point the binding's `file` at it (`"/models/local/<slug>/car.glb"`): the page then shows "model unavailable" on machines that have not built it, instead of breaking.
+3. **Register it:** add the manifest to `cars` in `src/cars/index.ts`. That creates the `/<slug>` page and adds it to the car switcher.
+
+Code that runs only in the browser (the 3D scene, the store) reads the car with `getCar()`; components that are prerendered use `useCar()`.
 
 ## Credits
 

@@ -74,6 +74,8 @@ const parts: PartDef[] = [
 
 export const m4: CarManifest = {
   id: "bmw-m4-competition-xdrive-g82",
+  slug: "m4",
+  make: "BMW",
   title: "M4",
   subtitle: "Competition xDrive",
   chassis: "G82",

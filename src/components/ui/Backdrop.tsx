@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { car } from "@/cars";
+import { useCar } from "@/cars/context";
 import { heroLayout } from "../heroLayout";
 import { runtime } from "../scene/runtime";
 import { frameListeners, stage } from "../scene/stage";
@@ -32,6 +32,7 @@ const smooth = (a: number, b: number, x: number) => {
  * using only compositor-friendly properties (transform, opacity).
  */
 export function Backdrop() {
+  const car = useCar();
   const word = useRef<HTMLDivElement>(null);
   const wordInk = useRef<HTMLSpanElement>(null);
   const edge = useRef<HTMLDivElement>(null);
@@ -46,7 +47,7 @@ export function Backdrop() {
       const w = window.innerWidth;
       const h = window.innerHeight;
       const carHeight = runtime.car?.bounds.max.y;
-      const layout = heroLayout(w, h, carHeight);
+      const layout = heroLayout(car, w, h, carHeight);
 
       // font metrics: cap height, and where the baseline sits in a line-height:1 box
       const family = getComputedStyle(el).fontFamily;
@@ -114,7 +115,7 @@ export function Backdrop() {
       frameListeners.delete(apply);
       unsubscribe();
     };
-  }, []);
+  }, [car]);
 
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>

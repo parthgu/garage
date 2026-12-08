@@ -4,7 +4,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import { MathUtils, type PerspectiveCamera, Vector3 } from "three";
-import { car } from "@/cars";
+import { getCar } from "@/cars";
 import { HERO_ELEVATION, heroFraming } from "../heroLayout";
 import { useGarage } from "@/state/store";
 import { partCenter } from "./bindModel";
@@ -47,12 +47,11 @@ const SWOOP_EASE = "power3.inOut";
 export const PANEL_WIDTH = 400;
 export const isNarrow = (w: number) => w < 760;
 
-const [LENGTH, WIDTH] = car.dimensions;
-
 export function heroPose(w: number, h: number): Pose {
   const aspect = w / h;
   const fov = 20;
   const { fill, ground } = heroFraming(aspect);
+  const [LENGTH] = getCar().dimensions;
   const visibleWidth = LENGTH / fill;
   return {
     az: 0,
@@ -75,6 +74,7 @@ function explorePose(w: number, h: number, sheet = false): Pose {
   const tan = Math.tan((fov * DEG) / 2);
   const portrait = aspect < 0.8;
   const narrow = isNarrow(w);
+  const [LENGTH, WIDTH] = getCar().dimensions;
   // leave room for the spec sheet when it is open
   const freeW = sheet && !narrow ? w - PANEL_WIDTH : w;
   const freeH = sheet && narrow ? h * 0.54 : h;
