@@ -3,8 +3,8 @@ import type { MaterialRole } from "@/cars/types";
 
 /**
  * The look of the car lives here, not in the model. Everything is black
- * (blacked-out, de-badged), but each role keeps its own surface response so the
- * car still reads: satin paint, rubber, tinted glass, bare-metal discs, and a
+ * (blacked-out; real badges are kept), but each role keeps its own surface response so the
+ * car still reads: metallic paint, rubber, tinted glass, bare-metal discs, and a
  * little light from the lamps.
  */
 
@@ -13,10 +13,67 @@ type Recipe = () => Material;
 const std = (p: ConstructorParameters<typeof MeshStandardMaterial>[0]) => () => new MeshStandardMaterial(p);
 const phys = (p: ConstructorParameters<typeof MeshPhysicalMaterial>[0]) => () => new MeshPhysicalMaterial(p);
 
+/** Size of one metallic flake cell, metres. */
+const FLAKE_SIZE = 0.0022;
+
+/**
+ * Metallic paint with flakes. Every cell of a fine 3D grid tilts the base coat's normal a
+ * little, so close up the paint sparkles the way metallic paint does. The clearcoat keeps
+ * the smooth geometric normal, so reflections stay crisp. The tilt fades out as the cells
+ * shrink below a pixel (from a distance the flakes average into the base coat's roughness),
+ * which is also what keeps it from shimmering.
+ */
+function metallicPaint() {
+  const m = new MeshPhysicalMaterial({
+    // a metal reflects with its base colour: dark, but not so dark that the flake layer goes dead
+    color: "#282a2e",
+    metalness: 1,
+    roughness: 0.44,
+    clearcoat: 1,
+    clearcoatRoughness: 0.045,
+  });
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uFlakeScale = { value: 1 / FLAKE_SIZE };
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vFlakePos;")
+      // Mesh-local position, in metres: it travels with the part (so flakes don't swim when the car
+      // explodes), and the scale is read off the model matrix because compressed meshes store
+      // positions in arbitrary quantised units.
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvFlakePos = position * length(modelMatrix[0].xyz);");
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `#include <common>
+        varying vec3 vFlakePos;
+        uniform float uFlakeScale;
+        vec3 flakeHash(vec3 p) {
+          p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+          p += dot(p, p.yxz + 33.33);
+          return fract((p.xxy + p.yxx) * p.zyx);
+        }`,
+      )
+      .replace(
+        "#include <normal_fragment_maps>",
+        /* glsl */ `#include <normal_fragment_maps>
+        {
+          vec3 fp = vFlakePos * uFlakeScale;
+          vec3 fw = fwidth(fp);
+          float footprint = max(fw.x, max(fw.y, fw.z));        // cells per pixel
+          float visible = 1.0 - smoothstep(0.45, 1.6, footprint);
+          vec3 tilt = flakeHash(floor(fp)) * 2.0 - 1.0;
+          normal = normalize(normal + tilt * 0.22 * visible);
+        }`,
+      );
+  };
+  m.customProgramCacheKey = () => "metallic-paint";
+  return m;
+}
+
 const RECIPES: Record<Exclude<MaterialRole, "keep">, Recipe> = {
-  // "Frozen black": satin, next to no clearcoat. Non-metallic, so it stays black
-  // face-on and only picks up the studio's soft panels towards grazing angles.
-  paint: phys({ color: "#0a0a0b", roughness: 0.5, metalness: 0, ior: 1.6, clearcoat: 0.05, clearcoatRoughness: 0.55 }),
+  // Black metallic. Two layers, like the real thing: a dark metallic base coat (the flake
+  // layer - a broad, soft sheen that lifts the panels out of pure black) under a glossy
+  // clearcoat (the sharp reflections of the studio's light strips). See `metallicPaint`.
+  paint: metallicPaint,
   // gloss carbon weave reads as near-black with a tighter highlight than the paint
   carbon: phys({ color: "#08080a", roughness: 0.32, metalness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.25 }),
   trim: std({ color: "#070708", roughness: 0.72, metalness: 0.1 }),

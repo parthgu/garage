@@ -1,6 +1,6 @@
 # The 3D model
 
-**Status:** the site ships the **real M4** — `public/models/m4/car.glb`, built from ["BMW M4" by Huzaifa Zaeem](https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a) (CC-BY-4.0) by a scripted pipeline: repainted satin black, split into the manifest's parts, simplified and compressed to **3.2 MB**. The CC0 stand-in car is kept as a fallback (`NEXT_PUBLIC_MODEL_DIR=/models/standin`).
+**Status:** the site ships the **real M4** — `public/models/m4/car.glb`, built from ["BMW M4" by Huzaifa Zaeem](https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a) (CC-BY-4.0) by a scripted pipeline: repainted black metallic, split into the manifest's parts, simplified and compressed to **3.2 MB**. The CC0 stand-in car is kept as a fallback (`NEXT_PUBLIC_MODEL_DIR=/models/standin`).
 
 Contents:
 
@@ -46,7 +46,7 @@ The owner has reviewed this and decided to use the model on the strength of its 
 1. **`scripts/blender/build_m4.py`** (headless Blender). The download is organised by _material_ — one mesh for all the paint, one for all the glass, one for all four rims — inside several nested Sketchfab wrapper nodes. The script:
    - imports the glTF and bakes every mesh to world space, which **flattens** the `Sketchfab_model / root / GLTF_SceneRootNode` wrappers;
    - finds each mesh's **connected islands** (matching edges by position, so the mesh and its authored normals are left untouched) and classifies every island into a manifest part by where it is and what it is made of — splitting left/right and front/rear as it goes. Two islands hold more than one part and are divided face by face: the front clip (bumper + both fenders) and each side frame (door frame + mirror);
-   - replaces materials with **roles** (`paint`, `glass`, `rim`, …) that the app shades itself. That is what makes the car satin black: the "Nero" paint, the **cyan stripes** (they are just more paint, coloured through a palette texture) and the **cyan wheel nuts** all become black. The roof panel is authored as dark glass and is mapped to `carbon`;
+   - replaces materials with **roles** (`paint`, `glass`, `rim`, …) that the app shades itself. That is what makes the car black metallic: the "Nero" paint, the **cyan stripes** (they are just more paint, coloured through a palette texture) and the **cyan wheel nuts** all become black. The roof panel is authored as dark glass and is mapped to `carbon`;
    - **keeps** the original textured materials where the artwork matters: the **badges** (roundels, M4 Competition, M badges — logos are allowed), the plates, the lamp internals and the engine. These are exported as `keep_*` materials and the binding maps `keep_*` to the `keep` role;
    - joins everything into one node per part and material, named `<part>__<material>` — the [naming convention](#naming-convention), so `binding.json` needs no part map at all.
 2. **`scripts/optimize-model.mjs`** with per-part budgets. More than half of the source's triangles are brake and wheel hardware (32k per caliper, 30k per rim) plus a full interior, so those are simplified hard and the body is left alone. Textures go to 512px WebP; geometry is Meshopt-compressed.
@@ -153,11 +153,11 @@ NEXT_PUBLIC_MODEL_DIR=/models/standin
 
 Three layers, each ignorant of the next:
 
-| Layer            | Where                                 | Knows about                                                                                                                                            |
-| ---------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Car manifest** | `src/cars/m4/manifest.ts` + `info.ts` | The _car_: logical parts, explode vectors, inspect camera framing, copy, specs. No mesh names.                                                         |
-| **Binding**      | `<model dir>/binding.json`            | One _model file_: which nodes make up which logical part, which materials play which role, which way it faces.                                         |
-| **Look**         | `src/components/scene/materials.ts`   | How each material _role_ is shaded (satin black paint, tinted glass, …). Models never bring their own look unless a material is given the `keep` role. |
+| Layer            | Where                                 | Knows about                                                                                                                                               |
+| ---------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Car manifest** | `src/cars/m4/manifest.ts` + `info.ts` | The _car_: logical parts, explode vectors, inspect camera framing, copy, specs. No mesh names.                                                            |
+| **Binding**      | `<model dir>/binding.json`            | One _model file_: which nodes make up which logical part, which materials play which role, which way it faces.                                            |
+| **Look**         | `src/components/scene/materials.ts`   | How each material _role_ is shaded (black metallic paint, tinted glass, …). Models never bring their own look unless a material is given the `keep` role. |
 
 At load time (`src/components/scene/bindModel.ts`) the model is rotated so its nose points along +X, scaled so its length matches the manifest, dropped onto the floor and centred. So explode vectors and camera framing are always written in the same **car space**: metres, **+X nose, +Y up, +Z the car's right-hand side**, origin on the ground under the middle of the car.
 
@@ -225,7 +225,7 @@ Part ids come from the manifest (`src/cars/m4/manifest.ts`):
 
 `paint`, `carbon`, `trim`, `chrome` (rendered as dark "shadow-line"), `rim`, `tire`, `disc`, `caliper`, `glass`, `light_glass`, `light_housing`, `light_reflector`, `light_emissive_front`, `light_emissive_rear`, `interior`, and `keep`.
 
-A material whose name _is_ a role name gets that role automatically (again how the shipped models work). Everything except `keep` is replaced by the app's own material for that role, which is how any model ends up as the same blacked-out, de-badged satin car.
+A material whose name _is_ a role name gets that role automatically (again how the shipped models work). Everything except `keep` is replaced by the app's own material for that role, which is how any model ends up as the same blacked-out black-metallic car.
 
 ---
 

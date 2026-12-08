@@ -4,7 +4,7 @@ import { Environment, Lightformer } from "@react-three/drei";
 
 /**
  * A procedural photo studio, rendered once into an environment map (no HDRI
- * download, no realtime lights). A black satin car only reads through what it
+ * download, no realtime lights). A black car only reads through what it
  * reflects, so the "lights" are big soft panels placed for its body lines:
  *  - a long overhead softbox for the roof / shoulder line,
  *  - bright strips behind the car for the rim light on the silhouette,
@@ -15,7 +15,7 @@ export function StudioLights() {
     <Environment resolution={256} frames={1}>
       <color attach="background" args={["#0d0d0d"]} />
       {/* overhead softbox, running the length of the car */}
-      <Lightformer form="rect" intensity={3.2} color="#ffffff" position={[0, 6, 0.5]} rotation-x={Math.PI / 2} scale={[12, 2, 1]} />
+      <Lightformer form="rect" intensity={2.6} color="#ffffff" position={[0, 6, 0.5]} rotation-x={Math.PI / 2} scale={[13, 4.5, 1]} />
       {/* rim strips: above/behind (towards the back wall), catching the roofline and shoulders */}
       <Lightformer form="rect" intensity={40} color="#ffffff" position={[0, 4.6, -6]} rotation-x={0.62} scale={[16, 0.4, 1]} />
       <Lightformer form="rect" intensity={7} color="#fff4ea" position={[0, 1.4, -9]} scale={[18, 0.8, 1]} />

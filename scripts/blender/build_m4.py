@@ -24,7 +24,7 @@ app needs it organised by *part*. So this script:
   3. classifies each island into a manifest part by where it is and what it is
      made of (see `classify`), splitting left/right and front/rear,
   4. gives every piece a *role* material (`paint`, `glass`, `tire`, ...). The
-     app shades roles itself, which is what repaints the car satin black -
+     app shades roles itself, which is what repaints the car black metallic -
      including the cyan stripes and wheel nuts, which are just more `paint` /
      `rim`. Badges, plates, lamp internals and the engine keep their original
      textured materials (`keep_*`),

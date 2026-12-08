@@ -87,7 +87,7 @@ Also note: BMW's metric and US figures come from different measurement standards
 
 This work is based on "BMW M4" (https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a) by Huzaifa Zaeem (https://sketchfab.com/huzaifainnovator) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
 
-**Modified:** repainted (all paint, stripes and wheel hardware to satin black; original badges, plates, lamp and engine textures kept), split into separately named parts, simplified and compressed. The pipeline is `scripts/build-m4.sh`; see [`MODEL.md`](MODEL.md).
+**Modified:** repainted (all paint and stripes to black metallic, wheel hardware to black; original badges, plates, lamp and engine textures kept), split into separately named parts, simplified and compressed. The pipeline is `scripts/build-m4.sh`; see [`MODEL.md`](MODEL.md).
 
 ### Other assets
 

@@ -2,9 +2,9 @@
 
 A for-fun interactive site for exploring sports cars: see the car, click it, swoop to a top-down view, orbit around it, and inspect how it fits together — exploded view, airflow, and spec callouts.
 
-First car: **BMW M4 Competition xDrive (G82)**, in satin black.
+First car: **BMW M4 Competition xDrive (G82)**. Every car is shown in black metallic.
 
-![The hero: a satin-black M4 in side profile in front of a giant grey "M4"](docs/screenshots/hero.jpg)
+![The hero: a black metallic M4 in side profile in front of a giant grey "M4"](docs/screenshots/hero.jpg)
 
 | Exploded view                                   | Inspect a part                                          | Airflow                                       |
 | ----------------------------------------------- | ------------------------------------------------------- | --------------------------------------------- |

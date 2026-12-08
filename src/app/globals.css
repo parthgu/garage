@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Monochrome: off-white paper, near-black type, light-grey tones. The satin-black car is the only heavy dark mass. */
+/* Monochrome: off-white paper, near-black type, light-grey tones. The black car is the only heavy dark mass. */
 @theme inline {
   --color-paper: #ededeb;
   --color-paper-hi: #f7f7f5;

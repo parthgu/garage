@@ -29,7 +29,7 @@ export const stage = {
  */
 export const frameListeners = new Set<() => void>();
 
-/** Monochrome. The satin-black car is the only heavy dark mass. */
+/** Monochrome. The black car is the only heavy dark mass. */
 export const COLORS = {
   paper: "#ededeb",
   ink: "#0b0b0c",

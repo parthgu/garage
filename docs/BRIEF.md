@@ -10,7 +10,7 @@ This brief is the source of truth. If something here turns out to be impossible 
 
 ### Act 1 — Hero (side profile)
 - The car, side-on, in a single full-viewport WebGL canvas.
-- **Monochrome.** Off-white / very light-grey background, near-black type, light-grey secondary tones. No accent colour and no coloured stripes: the satin-black car is the only heavy dark mass. (If any stripe/ribbon shape is used, it is a subtle light-grey tone, never a colour.)
+- **Monochrome.** Off-white / very light-grey background, near-black type, light-grey secondary tones. No accent colour and no coloured stripes: the black car is the only heavy dark mass. (If any stripe/ribbon shape is used, it is a subtle light-grey tone, never a colour.)
 - **Giant model word behind the car** (e.g. `M4`), set in the display face; the car overlaps its lower part. It is a light-grey tone, not black, so it never competes with the car.
 - **Faded giant vertical text** along the left edge in light grey (e.g. `COMPETITION`), cropped by the viewport.
 - **Right edge: small rotated labels**, and they are functional — `Explore`, `Exploded view`, `Airflow`, `Specs`.
@@ -51,7 +51,7 @@ Pulsing hotspots, sound, comparisons/year scrubber, reassembly game, interior, m
 
 ## 2. Look
 
-- **The car is entirely black, matte/satin** (think "frozen black" satin): body paint roughness ~0.45–0.6, very low/no clearcoat, so it reads as satin rather than gloss or flat primer. Trim, wheels, grille: black too (blacked-out look). **Do not de-badge the car:** keep the real badges (BMW roundel, M / Competition badges) with their original materials and colors — they are the only non-black accents on the body. Keep glass (dark tinted), lights (subtle emissive), tires (rubber), and brake discs (metal) as distinct materials so the car still reads.
+- **Every car is black metallic** (think "Black Sapphire Metallic"), not matte or satin: a dark metallic flake base coat under a glossy clearcoat, so the panels have a soft metallic sheen, crisp reflections of the studio lights, and visible flake up close. This applies to all cars on the site. Trim, wheels, grille: black too (blacked-out look). **Do not de-badge the car:** keep the real badges (BMW roundel, M / Competition badges) with their original materials and colors — they are the only non-black accents on the body. Keep glass (dark tinted), lights (subtle emissive), tires (rubber), and brake discs (metal) as distinct materials so the car still reads.
 - **It must look like the real car** — realistic model, not low-poly. The black-on-light-background contrast and studio lighting do the work: use a soft studio HDRI/environment, a strong rim/edge light so the black silhouette and body lines are readable, and a baked/contact shadow.
 - Typography carries the energy; UI chrome stays minimal and monochrome.
 
@@ -92,7 +92,7 @@ The repo is **public**, so the model's license must allow redistribution.
 ## 5. Milestones (commit at each; small, logical commits)
 
 1. **Scaffold** — Next.js + R3F, lint/format, README, part manifest skeleton, model research → `docs/MODEL.md`.
-2. **Hero** — studio scene, satin-black car (stand-in or real), giant type, ground ring, parallax.
+2. **Hero** — studio scene, black car (stand-in or real), giant type, ground ring, parallax.
 3. **Swoop** — side → top-down camera transition and back; type collapse; ground ring becomes the orbit ring.
 4. **Explore & inspect** — orbit, hover outline, click-to-focus, ghosting, side panel.
 5. **Exploded-view slider.**
