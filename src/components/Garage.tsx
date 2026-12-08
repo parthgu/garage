@@ -278,7 +278,9 @@ export function Garage({ initial }: { initial?: string }) {
             / {two(cars.length)}
           </p>
           {/* the wordmark is the way home from the viewer (on a phone it makes room there for the Cars and Back buttons) */}
-          <p className={`absolute top-5 left-1/2 -translate-x-1/2 text-ink sm:top-6 ${inLineup ? "" : "max-sm:hidden"}`}>
+          <p
+            className={`absolute top-[1.5625rem] left-1/2 -translate-x-1/2 text-ink sm:top-[1.8125rem] ${inLineup ? "" : "max-sm:hidden"}`}
+          >
             <button
               type="button"
               onClick={() => useGarage.getState().close()}

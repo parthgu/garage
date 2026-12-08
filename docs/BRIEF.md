@@ -24,7 +24,7 @@ This brief is the source of truth. If something here turns out to be impossible 
 #### Typography
 - **Display:** [Saira](https://fonts.google.com/specimen/Saira) (variable, with its width axis, via `next/font`) — tall, narrow, monoline, squared-off letterforms with rounded-rectangle curves; slightly technical / motorsport. Used for the giant model word (a heavier weight of the same family), the faded edge text, the side labels and headings. Chosen over Rajdhani (runner-up) and Oxanium.
 - **Body:** a neutral small sans (Inter) for running text and stat descriptions.
-- Optional: a small checkered-square motif in the `garage` wordmark, black/grey only.
+- **Logo:** the owner's G mark (wide, hard-slanted, one rounded shoulder, diagonally cut bar ends, an arrow-like spur), and "GARAGE" in lettering drawn from the same parts. The G alone is the browser-tab icon. See `src/components/ui/Wordmark.tsx`.
 
 ### Act 2 — The swoop (pick a car)
 - Clicking a row takes you **straight into the 3D viewer**: no intermediate screen, no second click. The camera animates in about a second (eased, snappy) from that row's side profile to the viewer's opening view.

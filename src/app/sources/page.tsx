@@ -87,7 +87,11 @@ export default function Sources() {
           ← All cars
         </a>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a className="absolute top-5 left-1/2 -translate-x-1/2 text-ink sm:top-6" href="/" aria-label="Garage: all cars">
+        <a
+          className="absolute top-[1.5625rem] left-1/2 -translate-x-1/2 text-ink sm:top-[1.8125rem]"
+          href="/"
+          aria-label="Garage: all cars"
+        >
           <Wordmark />
         </a>
       </header>
