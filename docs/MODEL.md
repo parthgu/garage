@@ -5,6 +5,7 @@
 Contents:
 
 1. [The M4 model](#the-m4-model): source, licence, what the pipeline does, how to rebuild it
+   - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -104,6 +105,67 @@ Built and checked with Blender 4.5 LTS. Known rough edges, all in `classify()` /
 - The rear quarter panels and the bolt-on rear arches are part of the body.
 - The inner sections of the taillights sit in the decklid but move with the taillights.
 - The rear plate moves with the decklid.
+
+---
+
+## The Porsche 911 GT3 RS model
+
+|                 |                                                                                                                           |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Model           | ["Porsche GT3 RS"](https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d) (992)                 |
+| Author          | Black Snow ([sketchfab.com/BlackSnow02](https://sketchfab.com/BlackSnow02))                                               |
+| Licence         | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) per the download's `license.txt` — see the provenance note below |
+| Source file     | glTF download: 291 meshes, 88 materials, 13 texture images, 368,800 triangles, 19 MB                                      |
+| In the repo     | `public/models/porsche-911-gt3-rs/car.glb` (**2.81 MB**, 291,307 triangles, 85 mesh nodes, 1 texture) + `binding.json`    |
+| Not in the repo | the raw download — it lives in the git-ignored `public/models/local/porsche-911-gt3-rs/`                                  |
+
+Required credit (also in the README, `docs/SOURCES.md` and the site UI):
+
+> This work is based on "Porsche GT3 RS" (https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d) by Black Snow (https://sketchfab.com/BlackSnow02) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: repainted, split into parts, simplified and compressed.
+
+### What this particular car is
+
+A **992-generation 911 GT3 RS** (2023 on), identified from the geometry rather than the title: the swan-neck rear wing whose top edge sits above the roofline (a first for the 992 RS), the two large radiator-outlet "nostrils" in the front lid over a single angled central radiator (`radiator` node, in the nose where other 911s have luggage space), louvres in the tops of the front fenders, fins on the roof, the full-width rear light strip with PORSCHE lettering, and a steering wheel texture with a DRS button and a 9,000 rpm redline. It is the standard body, painted, with a carbon front lid and roof; the wheels are a Y-spoke centre-lock design and the brakes are generic (see below).
+
+Things the model gets wrong or simplifies: the tyres are the same size front and rear (the real car is staggered, 20/21 in); the brakes are not the GT3 RS's; the engine is a rough stand-in mesh (block, intake, exhaust); the cabin is complete but low-detail.
+
+### A note on provenance
+
+The download's internal names point to a game / driving-sim origin, more clearly than the M4's did:
+
+- **`CSR2_Badge`** appears in node names (`TwiXeR_992_gt3rs_carbon_Wing_TwiXeR_992_CSR2_Badge_0`, also on the wing legs, engine lid and rear bumper). CSR Racing 2 is the game several rejected M4 candidates were ripped from (see [Candidates](#candidates)).
+- Every node and material is prefixed **`TwiXeR_992_`** — a name that is not the uploader's — and the part list follows a vehicle-mod convention (`coilover_RL`, `halfshaft_F` / `halfshaft_e_F`, `dash_9000`, `needle_tacho_9000`, `steeringbox`, `fueltank`, separate `_chrome` / `_antichrome` variants of the same trim). The source also holds duplicate _variant_ meshes in the same place, which is how mod configurators work, not how a hand-built showcase model is laid out.
+- The brakes are named **`amdb11_*`** (Aston Martin DB11): borrowed from another asset.
+- The Sketchfab page gives no making-of evidence, and earlier research in this repo found no evidence that this uploader authors their car models (the description only links to an asset site).
+
+So it is likely the uploader could not actually grant CC-BY on this geometry. The site uses it on the strength of its published licence, as with the M4; that is the owner's call. Backing out is one change: delete `public/models/porsche-911-gt3-rs/car.glb` (the page then says "model unavailable"), or remove the car from `cars` in `src/cars/index.ts`.
+
+### What the pipeline does
+
+`scripts/build-porsche-911-gt3-rs.sh` runs two steps:
+
+1. **`scripts/blender/build_porsche-911-gt3-rs.py`** (headless Blender). Unlike the M4 download, this one is already organised by **part**: every mesh hangs under a group node named after what it is (`gt3rs_door_L`, `gt3rs_carbon_hood`, `gt3rs_carbon_Wing`, `headlight_R_led`, …) and carries one material. So the script mostly renames. It
+   - bakes every mesh to world space (flattening the `Sketchfab_model / GT3 RS.fbx / RootNode` wrappers);
+   - **drops the duplicate variants** (chrome vs. "antichrome" door trims and tailpipes, the dash with and without the stopwatch, two tacho needles, two sets of half-shafts, an alternative silencer, a second copy of the PORSCHE lettering) and the inner layer of every window — 24k triangles that would otherwise z-fight or double the glass;
+   - maps each mesh to a manifest part from its group name — wheels, tyres and brakes by position, because their group names (`Object_4.002`, `amdb11_brakedisc_FR.003`) do not say which corner — and to a **role** material from its source material. That is what gives the car its black finish, including the grey paint, the carbon weave, the red calipers and the red seat trim;
+   - **keeps** the two pieces of real badge artwork: the Porsche crest printed on the front lid (`hood__keep_badge`, textured) and the PORSCHE lettering in the light strip (`taillight__keep_lettering`);
+   - splits two meshes face by face: the rear bumper's black plastic into `bumper_rear` / `diffuser` (below 0.3 m, inside the wheel arches), and the duplicate lettering band out of a rear-bumper mesh;
+   - joins everything into one node per part and material, named `<part>__<material>`, so `binding.json` needs no part map.
+2. **`scripts/optimize-model.mjs`** with per-part budgets: tyre tread, calipers, the cabin, the chassis underneath and the headlight internals are simplified; painted panels, glass and aero are left alone. The one texture (the crest) goes to 512 px WebP; geometry is Meshopt-compressed.
+
+Parts that differ from the M4: no `grille` or `gill_*` (the car has neither); one `taillight` (a full-width strip, not two lamps); new `wing` (swan-neck wing + supports), `engine` (the flat-six and gearbox behind the rear axle, under `decklid`), `radiator` (the central radiator under the front lid, which rises out of the nose in the exploded view) and `skirt_l` / `skirt_r`. `hood` is the front lid and `decklid` the louvred engine lid; the headlights explode with the front fenders because on this car they sit in them.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to public/models/local/porsche-911-gt3-rs/  (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-porsche-911-gt3-rs.sh
+#    -> public/models/porsche-911-gt3-rs/car.glb, then prints the binding check
+```
+
+Known rough edges: the engine-lid centre plaque is mapped onto the source's dashboard-icon texture, so it is shaded as a dark lamp housing rather than kept; the PORSCHE lettering's original material is near-black, so on the black car it reads only as a highlight; the bumper / diffuser split is a straight height cut.
 
 ---
 
