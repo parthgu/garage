@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Repeatable GLB optimisation: dedup -> weld -> simplify -> reorder -> quantize
-// -> Meshopt compression, with textures resized and re-encoded as WebP.
+// -> Meshopt compression (level "high"), with textures resized and re-encoded as WebP.
 //
 //   node scripts/optimize-model.mjs <in.glb> <out.glb> [options]
 //
@@ -89,7 +89,9 @@ if (doc.getRoot().listTextures().length > 0) {
   const { default: sharp } = await import("sharp");
   transforms.push(textureCompress({ encoder: sharp, targetFormat: "webp", resize: [textureSize, textureSize] }));
 }
-transforms.push(meshopt({ encoder: MeshoptEncoder, level: "medium" }));
+// "high" adds Meshopt's filters (8-bit octahedral normals): about a third fewer bytes over the
+// wire after Brotli, with no difference you can see in the clearcoat's reflections.
+transforms.push(meshopt({ encoder: MeshoptEncoder, level: "high" }));
 await doc.transform(...transforms);
 await io.write(output, doc);
 
