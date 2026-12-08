@@ -309,10 +309,7 @@ export function Garage({ initial }: { initial?: string }) {
           </p>
           <nav className={`absolute top-7 right-6 flex items-center gap-5 sm:top-8 sm:right-7 ${fade}`} aria-label="Site" inert={!inLineup}>
             <CarMenu variant="text" />
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a plain page; coming back is a fresh start */}
-            <a className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink max-sm:hidden" href="/sources">
-              Sources
-            </a>
+            {/* (Sources is linked from the foot of the lineup) */}
             <a className="label pointer-events-auto text-ink-soft transition-colors hover:text-ink max-sm:hidden" href={REPO}>
               GitHub
             </a>
