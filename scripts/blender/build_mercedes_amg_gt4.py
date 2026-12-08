@@ -32,8 +32,8 @@ it organised by *part*. Differences from the M4:
     seat belts are dropped.
   * Manufacturer badges are kept with their original look (`keep_*`): the
     chrome star on the hatch and the chrome AMG letters in the grille, the
-    star in the grille and the "Mercedes-Benz" wreath badge on the nose, the AMG
-    plates at the rear corners and the AMG sun strip. Where a badge uses a
+    star in the grille, the "Mercedes-Benz" wreath badge on the nose and the AMG
+    sun strip. Where a badge uses a
     shared texture atlas (the 4K livery, the decal sheet) the badge's region is
     **cropped** into its own small texture, so none of the sponsor artwork
     ships in the GLB.
@@ -197,8 +197,8 @@ def classify_panel(c, mn, mx):
 
 # Regions of the decal sheet (EXT_Details, 1024 px, y down) -> what they are.
 DETAIL_REGIONS = [
-    ((0, 0, 300, 130), "badge_amg"),  # AMG plates (rear corners)
-    ((720, 0, 1024, 130), "badge_amg"),
+    ((0, 0, 300, 130), "lamp"),  # AMG plates on the sheet, but mapped onto a surface inside each taillight
+    ((720, 0, 1024, 130), "lamp"),
     ((630, 630, 1024, 1024), "badge_wreath"),  # "Mercedes-Benz" laurel badge (nose)
     ((0, 460, 170, 690), "drop"),  # yellow window marker
     ((20, 800, 320, 900), "drop"),  # fuel-filler sticker (third-party text)
@@ -296,8 +296,8 @@ def classify(kind, parents, c, mn, mx, uv_c):
             return None, None
         if what == "badge_wreath":
             return "bumper_front", "keep_badge_wreath"
-        if what == "badge_amg":
-            return "bumper_rear", "keep_badge_amg_plate"
+        if what == "lamp":
+            return f"taillight_{s}", "light_housing"
         return part_at(c, mn, mx), "trim"  # bolts, hood pins, vent meshes
 
     if kind == "exhaust":
