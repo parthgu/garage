@@ -112,6 +112,7 @@ if (bindingPath) {
   // a material gets its role from the binding, or from being named after a role
   const materials = root.listMaterials().map((m) => m.getName());
   const rules = Object.keys(binding.materials ?? {}).map(toRegex);
-  const unmapped = materials.filter((name) => !rules.some((re) => re.test(name)) && !ROLES.includes(name));
+  // "pick" is not a role: the app never draws it (see PICK_MATERIAL in bindModel.ts)
+  const unmapped = materials.filter((name) => !rules.some((re) => re.test(name)) && !ROLES.includes(name) && name !== "pick");
   console.log(`materials without a role (fall back to "${binding.defaultRole ?? "paint"}"): ${unmapped.join(", ") || "none"}`);
 }

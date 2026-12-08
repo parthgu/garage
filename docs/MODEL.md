@@ -460,7 +460,9 @@ Part ids come from the manifest (`src/cars/m4/manifest.ts`):
 
 `paint`, `carbon`, `trim`, `chrome` (rendered as dark "shadow-line"), `rim`, `tire`, `disc`, `caliper`, `glass`, `light_glass`, `light_housing`, `light_reflector`, `light_emissive_front`, `light_emissive_rear`, `interior`, and `keep`.
 
-A material whose name _is_ a role name gets that role automatically (again how the shipped models work). Everything except `keep` is replaced by the app's own material for that role, which is how any model ends up as the same blacked-out black-metallic car.
+A material whose name _is_ a role name gets that role automatically (again how the shipped models work).
+
+`pick` is not a role. A mesh whose material is named `pick` is never drawn: it only catches the pointer for its part, and it adds nothing to the part's framing or triangle count (`bindModel.ts`). The M4 uses one across the openings of its kidney grille. Everything except `keep` is replaced by the app's own material for that role, which is how any model ends up as the same blacked-out black-metallic car.
 
 ---
 
