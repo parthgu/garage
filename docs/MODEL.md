@@ -7,6 +7,7 @@ Contents:
 1. [The M4 model](#the-m4-model): source, licence, what the pipeline does, how to rebuild it
    - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
    - [The Mercedes-AMG GT3 Evo model](#the-mercedes-amg-gt3-evo-model): source, licence, provenance, pipeline
+   - [The M3 GTR model](#the-m3-gtr-model): a non-commercial game-derived model that is **not committed**, and how to rebuild it locally
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -233,6 +234,75 @@ Known rough edges: the rear quarters, sills and side exhausts stay with the body
 
 ---
 
+## The M3 GTR model
+
+|             |                                                                                                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model       | ["BMW M3 GTR E46 Street ACschnitzer BlackEdition"](https://sketchfab.com/3d-models/bmw-m3-gtr-e46-street-acschnitzer-blackedition-7f060f9d44b74c34a5184399a6cfc6d7) |
+| Author      | Alex.Ka. ([sketchfab.com/Alex.Ka.](https://sketchfab.com/Alex.Ka.))                                                                                                 |
+| Licence     | [CC-BY-NC-4.0](http://creativecommons.org/licenses/by-nc/4.0/) — **non-commercial**, and see the provenance note below                                              |
+| Source file | glTF download: 56 meshes, 56 materials, 25 textures, 78,982 triangles, 14 MB                                                                                        |
+| Built file  | `public/models/local/bmw-m3-gtr-e46/car.glb` (**1.30 MB**, 106,868 triangles, 91 mesh nodes, 14 textures) — **git-ignored, not in the repo**                        |
+| In the repo | `public/models/bmw-m3-gtr-e46/binding.json` (its `file` is the absolute path `/models/local/bmw-m3-gtr-e46/car.glb`), the build scripts, and the car's manifest     |
+
+Required credit (also in the README, `docs/SOURCES.md` and the site UI, from the download's `license.txt`):
+
+> This work is based on "BMW M3 GTR E46 Street ACschnitzer BlackEdition" (https://sketchfab.com/3d-models/bmw-m3-gtr-e46-street-acschnitzer-blackedition-7f060f9d44b74c34a5184399a6cfc6d7) by Alex.Ka. (https://sketchfab.com/Alex.Ka.) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/). Modified: repainted, split into parts and compressed.
+
+(The author's Sketchfab display name is a stylised spelling of "ALEX. KA." with a car emoji; the credit uses the account name.)
+
+### Why the GLB is not committed
+
+Two reasons, either of which is enough:
+
+1. **NonCommercial.** CC BY-NC allows use only for non-commercial purposes. That fits a for-fun site, but committing the file to a public repo hands it to anyone, for any purpose.
+2. **Provenance.** The Sketchfab description says the model comes from the video game _Need for Speed: Most Wanted_ (2005), modified by the uploader. Geometry taken from a game belongs to the game's publisher, so the uploader may not be able to grant any licence on it — the same reason most of the M4 [candidates](#candidates) were rejected.
+
+So the GLB is built locally into the git-ignored `public/models/local/bmw-m3-gtr-e46/`, and only the scripts, manifest, binding and docs are committed. On a machine (or a deployment) that has not built it, `/bmw-m3-gtr-e46` still renders and says "model unavailable". The repo owner decides whether to commit or deploy the file; until they do, it stays local.
+
+### What this particular car is
+
+The real BMW M3 GTR road version (2001) is the street-legal twin of BMW's ALMS race car. This model is a _game_ car styled after it — a black street car with a wide-body kit (bolt-on arch flares), a rear wing, AC Schnitzer and BMW badges, a Nürburgring "M Performance" sticker on the decklid, "BMW M3 GTR" number plates and Akrapovič-branded quad tailpipes. Those are kept as they are on the model (badges keep their artwork per the brief); the site's copy describes the real road car from BMW's own 2001 press material (`docs/SOURCES.md`), and says nothing about the aftermarket parts.
+
+### What the pipeline does
+
+`scripts/build-bmw-m3-gtr-e46.sh` runs two steps:
+
+1. **`scripts/blender/build_bmw-m3-gtr-e46.py`** (headless Blender). Like the M4 download, this one is organised by _material_ (one mesh per material). Unlike the M4, the painted shell is a **single connected mesh** — hood, doors, fenders, bumpers and decklid are not separate islands. But the model draws its panel gaps with thin alpha-textured strips (material `stitch`), so the real shut-line positions are known, and the shell already has edges along them. The script:
+   - imports the glTF, bakes every mesh to world space, and drops the studio props (`floor`, `back`, `carshadow`) and a **magazine-cover decal on the dashboard** (`playboy`). That decal shares a texture atlas with the AC Schnitzer badge, so the script also **blanks every texel of that atlas outside the badge's own UV bounds** before the image ships;
+   - classifies every face of the shell, and of the seam strips, against the shut lines read off those strips (`shell_part`, constants `HOOD_EDGE`, `DOOR_REAR`, `DECK_EDGE`, …): hood (including the nose between the headlights, which carries the kidneys on an E46), front bumper, front fenders, doors, decklid, rear bumper; the rest stays `body`;
+   - classifies everything else by connected island and material (`classify`): wheels (tyre, rim, nuts, centre cap) vs. brakes (disc, caliper) by distance from the hub; the roof insert and the rear wing (both one source material); glass; lamps; mirrors; exhaust; badges and plates by where they sit;
+   - assigns **role materials** (`paint`, `trim`, `glass`, `rim`, …) that the app shades itself — that is what makes the car black metallic. The badges, plates, lamps, the seam strips and the textured grille meshes keep their original textured materials as `keep_*`;
+   - adds **back faces** to every `paint`, `trim`, `carbon` and `interior` piece. The source materials are double-sided and the model relies on it (the arch flares, sills and liners are single sheets); the app's role materials are single-sided. `Mesh.flip_normals()` keeps the authored custom normals correct on the copy;
+   - joins everything into one node per part and material, named `<part>__<material>` — the naming convention, so `binding.json` has no part map.
+2. **`scripts/optimize-model.mjs`**. The source is small (79k triangles), so nothing is simplified except the cabin (scenery only, 50%) and the calipers hidden behind the wheels (50%). Textures go to 512px WebP; geometry is Meshopt-compressed.
+
+|            | Source                    | Built                                         |
+| ---------- | ------------------------- | --------------------------------------------- |
+| Triangles  | 78,982                    | 106,868 (back faces added; cabin, calipers ½) |
+| Draw calls | —                         | ~220 in the hero with shadows (`?debug`)      |
+| File size  | 14 MB (glTF + bin + PNGs) | 1.30 MB                                       |
+
+Parts: the same ids as the M4 where the car has the part (`hood`, `grille`, `bumper_front/rear`, `fender_fl/fr`, `door_l/r`, `mirror_l/r`, `gill_l/r`, `wheel_*`, `brake_*`, `headlight_l/r`, `taillight_l/r`, `roof`, `decklid`, `exhaust`, `glass_*`), plus **`wing`**; there is no `diffuser` (the rear bumper runs down to the tailpipes, and its small vents stay with it). The inner halves of the taillights are on the decklid, as on the real E46 coupe.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/bmw-m3-gtr-e46/source/
+#    (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bmw-m3-gtr-e46.sh
+#    -> public/models/local/bmw-m3-gtr-e46/car.glb, then prints the binding check
+# 3. pnpm dev and open /bmw-m3-gtr-e46
+```
+
+Built and checked with Blender 4.5.17 LTS against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b9c5b6ac9a46ae24` / `6093b60a782f6cff`. A different revision of the upload may need the constants adjusted; unknown material names are printed as `UNKNOWN MATERIALS`.
+
+Known rough edges, all in `shell_part()` / `classify()` if they want refining: shell triangles that straddle the hood's rear edge at the cowl (which has no seam strip) leave that edge slightly stepped when the hood is lifted; the door inner frames and the rear quarter panels stay with the body; the arch-flare bolts stay with the fender/body rather than a separate flare part.
+
+---
+
 ## Candidates
 
 _This is the research done before the owner picked the first M4 model ("BMW M4" by Huzaifa Zaeem; the model above is the same mesh under another upload). It is kept because it explains what else is out there._
@@ -297,8 +367,10 @@ public/models/
   standin/            the CC0 stand-in car, kept as a fallback
     car.glb
     binding.json
+  bmw-m3-gtr-e46/     the M3 GTR: binding.json only - its GLB is built locally (see above)
   local/              git-ignored: raw downloads and anything you can't redistribute
     bmw-m4-modified-widebody/  the Sketchfab download the M4 is built from
+    bmw-m3-gtr-e46/   the M3 GTR download (source/) and its built car.glb
 ```
 
 ```bash
