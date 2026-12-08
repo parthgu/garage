@@ -202,7 +202,7 @@ Required credit (also in the README, `docs/SOURCES.md` and the site UI), copied 
 
 ### Why the GLB is not committed
 
-This is the only model in the repo that is not CC-BY/CC0. NonCommercial means the site must stay non-commercial while it shows this car; ShareAlike means our optimised GLB is a derivative that may only be shared under CC-BY-NC-SA-4.0 too. So, unlike the M4, the GLB is **built locally** into the git-ignored `public/models/local/mercedes-amg-gt4/` and only the scripts, binding, manifest and docs are committed. On a machine (or a deploy) that has not built it, the `/mercedes-amg-gt4` page stays up and says "model unavailable". If the owner later decides to commit it, it must be labelled CC-BY-NC-SA-4.0 with the credit above, and the site must remain non-commercial.
+Like the M4's source, this model is not CC-BY/CC0. NonCommercial means the site must stay non-commercial while it shows this car; ShareAlike means our optimised GLB is a derivative that may only be shared under CC-BY-NC-SA-4.0 too. So, unlike the M4 (whose NC-SA GLB the owner chose to commit; see [its licence](#licence)), the GLB is **built locally** into the git-ignored `public/models/local/mercedes-amg-gt4/` and only the scripts, binding, manifest and docs are committed. On a machine (or a deploy) that has not built it, the `/mercedes-amg-gt4` page stays up and says "model unavailable". If the owner later decides to commit it, it must be labelled CC-BY-NC-SA-4.0 with the credit above, and the site must remain non-commercial.
 
 ### A note on provenance
 
