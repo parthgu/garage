@@ -368,7 +368,8 @@ export function Rig() {
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
 
-    if (moving || stage.transitioning || state.airflow) invalidate();
+    // airflow is the one thing that animates on its own: keep rendering only while it is on
+    if (moving || stage.transitioning || (state.airflow && !state.reducedMotion)) invalidate();
   }, -1);
 
   return null;
