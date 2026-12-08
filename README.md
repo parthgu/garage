@@ -8,7 +8,7 @@ First car: **BMW M4 Competition xDrive (G82)**, in satin black.
 
 - [`docs/BRIEF.md`](docs/BRIEF.md) — the design and build brief (source of truth)
 - [`docs/MODEL.md`](docs/MODEL.md) — the 3D model: candidates and licensing, how models bind to the app, splitting and optimising
-- `docs/SOURCES.md` — where every spec number comes from (added with the spec callouts)
+- [`docs/SOURCES.md`](docs/SOURCES.md) — where every spec number comes from, with the exact wording quoted
 
 ## Run it
 

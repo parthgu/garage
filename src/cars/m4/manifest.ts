@@ -1,5 +1,5 @@
 import type { CarManifest, PartDef, Vec3 } from "../types";
-import { headline, info } from "./info";
+import { headline, info, overview } from "./info";
 
 /** Mirror a right-hand-side part definition to the left (flip Z). */
 const flipZ = ([x, y, z]: Vec3): Vec3 => [x, y, -z];
@@ -75,7 +75,10 @@ export const m4: CarManifest = {
   modelYear: "2025",
   // length x width x height, metres (see docs/SOURCES.md)
   dimensions: [4.8, 1.89, 1.39],
+  description:
+    "Twin-turbo straight-six, all-wheel drive, carbon roof. Click the car to take it apart: orbit it, explode it, watch the air move over it.",
   headline,
+  overview,
   info,
   parts,
 };

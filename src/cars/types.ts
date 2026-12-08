@@ -83,8 +83,12 @@ export interface CarManifest {
   modelYear: string;
   /** overall size in metres: [length, width, height] - used to normalise models and frame cameras */
   dimensions: Vec3;
-  /** headline numbers for the hero strip */
+  /** one or two sentences for the hero */
+  description: string;
+  /** headline numbers for the hero stat cards */
   headline: Spec[];
+  /** whole-car spec sheet */
+  overview: PartInfo;
   info: Record<string, PartInfo>;
   parts: PartDef[];
 }
