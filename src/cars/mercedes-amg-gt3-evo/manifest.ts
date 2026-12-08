@@ -26,7 +26,8 @@ function corners(base: string, def: Omit<PartDef, "id">): PartDef[] {
 /**
  * Explode choreography, same order as the M4: wheels and aero first, then the
  * skin, then glass, roof and the wing lift off last. The doors carry their
- * glass (a race car's door is one unit with its window).
+ * glass (a race car's door is one unit with its window). The exhausts exit
+ * through the side sills and stay with the body.
  */
 const parts: PartDef[] = [
   // --- static core: shell, cage, interior, underbody ----------------------------
@@ -69,18 +70,17 @@ const parts: PartDef[] = [
     viewDistance: 0.95,
   }),
   { id: "diffuser", info: "rear", explode: [-1.4, -0.04, 0], window: [0, 0.7], viewDir: [-1, 0.15, 0.4], viewDistance: 1.15 },
-  { id: "exhaust", info: "rear", explode: [-1.9, 0, 0], window: [0, 0.7], viewDir: [-1, 0.15, 0.4], viewDistance: 2.3 },
 ];
 
-export const mercedesAmgGt4: CarManifest = {
-  id: "mercedes-amg-gt4",
-  slug: "mercedes-amg-gt4",
+export const mercedesAmgGt3Evo: CarManifest = {
+  id: "mercedes-amg-gt3-evo",
+  slug: "mercedes-amg-gt3-evo",
   make: "Mercedes-AMG",
-  title: "GT4",
-  subtitle: "Race car",
+  title: "GT3",
+  subtitle: "Evo",
   chassis: "Customer Racing",
   edgeWord: "Customer Racing",
-  fullName: "Mercedes-AMG GT4",
+  fullName: "Mercedes-AMG GT3 Evo",
   modelYear: "2020",
   dimensions,
   description: "A GT4-class customer race car built on the AMG GT R. Click the car to take it apart.",
