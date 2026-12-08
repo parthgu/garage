@@ -277,7 +277,13 @@ def classify(kind, c, mn, mx, faces):
                 return f"headlight_{s}", "light_housing"
             if mx.z < 0.98 and mn.z < 0.5:
                 return "bumper_front", "trim"  # splitter
-            return "grille", "trim"  # kidneys and intakes
+            if wide:
+                # two low-poly boxes behind the kidneys that close off the engine bay (they stand in
+                # for the radiators): they back the bumper's opening, so they explode with the bumper
+                return "bumper_front", "trim"
+            if abs(c.x) < 1.2:
+                return "grille", "trim"  # the kidneys: surrounds and double slats
+            return "bumper_front", "trim"  # the outer intakes: surrounds and fins
         if c.y > 4.9:
             if mn.z > 2.8:
                 return "decklid", "carbon"  # rear wing
@@ -413,6 +419,35 @@ for src in sources:
         bpy.context.scene.collection.objects.link(obj)
         pieces[f"{part}__{matname}"].append(obj)
         report[f"{part}__{matname}"] += sum(len(p.vertices) - 2 for p in piece.polygons)
+
+# ------------------------------------------------------------- pick surfaces
+
+
+def pick_cap(name, objs):
+    """A flat, never-drawn face across each kidney's opening, just behind its slats, so
+    pointing into the grille's gaps picks the grille rather than whatever is behind it.
+    One convex face per side of the centreline, in the plane facing forward (x, z)."""
+    from mathutils.geometry import convex_hull_2d
+
+    verts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
+    back = max(v.y for v in verts)  # the rear face of the surrounds
+    piece = bpy.data.meshes.new(name)
+    coords, faces = [], []
+    for half in ([v for v in verts if v.x < 0], [v for v in verts if v.x > 0]):
+        if len(half) < 3:
+            continue
+        hull = convex_hull_2d([(v.x, v.z) for v in half])
+        faces.append([len(coords) + i for i in range(len(hull))])
+        coords += [(half[i].x, back, half[i].z) for i in hull]
+    piece.from_pydata(coords, [], faces)
+    piece.materials.append(role_material("pick"))  # the app draws nothing for this material
+    obj = bpy.data.objects.new(name, piece)
+    bpy.context.scene.collection.objects.link(obj)
+    pieces[name].append(obj)
+    report[name] = sum(len(p.vertices) - 2 for p in piece.polygons)
+
+
+pick_cap("grille__pick", pieces["grille__trim"])
 
 # ---------------------------------------------------------------------- export
 
