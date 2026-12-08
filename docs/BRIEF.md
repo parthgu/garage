@@ -13,7 +13,7 @@ This brief is the source of truth. If something here turns out to be impossible 
 - Behind it: **huge, heavy, aggressive type** with the make/model (e.g. `M4` massive, `COMPETITION xDRIVE` and `G82` as secondary lines). Think tight-tracked, heavy grotesk, partially cropped by the viewport edges.
 - Behind the type: an **original** bold graphic — big slanted speed-stripe/ribbon shapes (inspired by, but NOT, the F1 logo). Solid red-ish accent on an off-white/light-grey textured background is the starting palette; the car is the dark element.
 - **Parallax**: background stripes, type, and car move at different rates on pointer move (and subtly on scroll). Depth is the point.
-- **No third-party logos as UI graphics.** No F1 logo, no Red Bull, no BMW roundel or M-stripes in the UI chrome. Text names of the car are fine.
+- **Logos.** The car's own brand marks are allowed: the badges on the car itself stay (see section 2), and the car brand's own logo (e.g. the BMW roundel, M logo) may be used in the UI if it helps the design. **Still out:** the F1 logo, Red Bull, and any other third-party logo. The stripe graphic stays an original design. Text names of the car are fine.
 
 ### Act 2 — The swoop (click the car)
 - Clicking the car animates the camera in ~0.8–1.0s (eased, snappy) from side profile to a **top-down** view.
@@ -41,7 +41,7 @@ Pulsing hotspots, sound, comparisons/year scrubber, reassembly game, interior, m
 
 ## 2. Look
 
-- **The car is entirely black, matte/satin** (think "frozen black" satin): body paint roughness ~0.45–0.6, very low/no clearcoat, so it reads as satin rather than gloss or flat primer. Trim, wheels, grille, badges: black too (blacked-out / de-badged look — this also keeps brand logos out of the visuals). Keep glass (dark tinted), lights (subtle emissive), tires (rubber), and brake discs (metal) as distinct materials so the car still reads.
+- **The car is entirely black, matte/satin** (think "frozen black" satin): body paint roughness ~0.45–0.6, very low/no clearcoat, so it reads as satin rather than gloss or flat primer. Trim, wheels, grille: black too (blacked-out look). **Do not de-badge the car:** keep the real badges (BMW roundel, M / Competition badges) with their original materials and colors — they are the only non-black accents on the body. Keep glass (dark tinted), lights (subtle emissive), tires (rubber), and brake discs (metal) as distinct materials so the car still reads.
 - **It must look like the real car** — realistic model, not low-poly. The black-on-light-background contrast and studio lighting do the work: use a soft studio HDRI/environment, a strong rim/edge light so the black silhouette and body lines are readable, and a baked/contact shadow.
 - Typography and stripes carry the energy; UI chrome stays minimal.
 
