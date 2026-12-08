@@ -108,6 +108,8 @@ export interface ModelCredit {
   authorUrl?: string;
   licenseUrl?: string;
   changes?: string;
+  /** the model this one is itself built on, for remixes: CC-BY needs both credited */
+  basedOn?: { title: string; author: string; license: string; url: string; authorUrl?: string };
 }
 
 /**
@@ -136,5 +138,8 @@ export interface ModelBinding {
   defaultRole?: MaterialRole;
   /** node-name patterns to hide entirely (badges, plates, ground planes, ...) */
   hide?: string[];
+  /** render role materials double-sided. For models authored double-sided whose panels are
+   *  single surfaces (wide-body kits, arch liners): otherwise you see through their backs. */
+  doubleSided?: boolean;
   credit?: ModelCredit;
 }
