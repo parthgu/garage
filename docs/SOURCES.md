@@ -246,11 +246,13 @@ Looked for in the sources above and not found, so the site does not state them: 
 
 ### 3D model
 
-This work is based on "BMW M4 Widebody Modified" (https://sketchfab.com/3d-models/bmw-m4-widebody-modified-c6870c570283466ba7948bfbb814ba2f) by VTDAT23 (https://sketchfab.com/VTDAT23) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+This work is based on "BMW M4 Modified Widebody" (https://sketchfab.com/3d-models/bmw-m4-modified-widebody-61b1259b14ae4840ba1b0e9d819e60c1) by VTX (https://sketchfab.com/VTX_car) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-That model is itself based on "BMW M4 Modified Widebody @knitro_builds" (https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8) by keyframesvisual (knitro_builds) (https://sketchfab.com/keyframesvisual), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+VTX credits "BMW M4 Modified Widebody @knitro_builds" (https://sketchfab.com/3d-models/bmw-m4-modified-widebody-knitro-builds-6e325ec23a0f41c08366472b34b8f8c8) by keyframesvisual (knitro_builds) (https://sketchfab.com/keyframesvisual), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
 
-**Modified:** repainted (all paint, the wide-body kit and the wheel and brake hardware to black metallic / black; original badges, the plate, the textured headlight internals and the engine kept), split into separately named parts, simplified and compressed. The pipeline is `scripts/build-m4.sh`; see [`MODEL.md`](MODEL.md).
+**Modified:** repainted (all paint and stripes to black metallic, wheel and brake hardware to black; original badges, the front plate, the lamp internals and the engine textures kept), split into separately named parts, simplified and compressed. The pipeline is `scripts/build-m4.sh`; see [`MODEL.md`](MODEL.md).
+
+**Licence of the modified model:** `public/models/m4/car.glb` is an adaptation of a CC-BY-NC-SA-4.0 work, so it is licensed under [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) as well: non-commercial use only, and adaptations of it must carry the same licence. This applies to the model file only, not to the site's code.
 
 **Mercedes-AMG GT4.** This work is based on "Mercedes AMG GT4 | www.vecarz.com" (https://sketchfab.com/3d-models/mercedes-amg-gt4-wwwvecarzcom-27ca7f92ae284ec58962e1b5e34deb65) by vecarz (https://sketchfab.com/heynic) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/).
 
