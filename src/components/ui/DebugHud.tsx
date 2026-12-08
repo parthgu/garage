@@ -1,10 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+const noSubscription = () => () => {};
 
 /** `?debug`: a small read-out of what the renderer is doing. Not mounted otherwise. */
 export function DebugHud() {
-  const [on] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("debug"));
+  // read on the client only (the page is prerendered without a query string)
+  const on = useSyncExternalStore(
+    noSubscription,
+    () => new URLSearchParams(window.location.search).has("debug"),
+    () => false,
+  );
   const [text, setText] = useState("");
 
   useEffect(() => {

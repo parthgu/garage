@@ -22,7 +22,7 @@ Contents:
 | Author          | Huzaifa Zaeem ([sketchfab.com/huzaifainnovator](https://sketchfab.com/huzaifainnovator), display name "SABLE") |
 | Licence         | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) — chosen and cleared to commit by the repo owner      |
 | Source file     | glTF download: 216 nodes, 55 meshes, 30 materials, 18 textures, 533,897 triangles, 22 MB                       |
-| In the repo     | `public/models/m4/car.glb` (**3.17 MB**, 334,979 triangles, 72 mesh nodes, 7 textures) + `binding.json`        |
+| In the repo     | `public/models/m4/car.glb` (**3.18 MB**, 334,979 triangles, 73 mesh nodes, 7 textures) + `binding.json`        |
 | Not in the repo | the raw download — it lives in the git-ignored `public/models/local/bmw-m4/`                                   |
 
 Required credit (also in the README, `docs/SOURCES.md` and the site UI):
@@ -286,7 +286,7 @@ pnpm model:optimize <in.glb> <out.glb> [--ratio 0.7] [--part-ratio "brake_*=0.2"
 
 The app decodes Meshopt locally. Draco is deliberately not enabled in the loader (its decoder would be fetched from a third-party CDN), so run downloaded models through this script rather than using them raw.
 
-Budget: aim for under ~15 MB and roughly 500k triangles. The M4 is **3.17 MB, 334,979 triangles, 72 mesh nodes**; the stand-in is 2.96 MB, 499,568 triangles, 65 mesh nodes.
+Budget: aim for under ~15 MB and roughly 500k triangles. The M4 is **3.18 MB, 334,979 triangles, 73 mesh nodes**; the stand-in is 2.96 MB, 499,568 triangles, 65 mesh nodes.
 
 ---
 

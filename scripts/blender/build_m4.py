@@ -153,7 +153,12 @@ def classify(kind, c, mn, mx, faces):
 
     # ---- lamps -----------------------------------------------------------------
     if kind == "light":
-        return (f"headlight_{s}" if c.y < 0 else f"taillight_{s}"), None
+        # the same material also lights the cabin (ambient strips): only the ends of the car are lamps
+        if c.y < -5:
+            return f"headlight_{s}", None
+        if c.y > 5:
+            return f"taillight_{s}", None
+        return "body", None
     if kind == "emit":
         return f"headlight_{s}", "light_emissive_front"
     if kind == "redglass":

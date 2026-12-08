@@ -4,6 +4,12 @@ A for-fun interactive site for exploring sports cars: see the car, click it, swo
 
 First car: **BMW M4 Competition xDrive (G82)**, in satin black.
 
+![The hero: a satin-black M4 in side profile in front of a giant grey "M4"](docs/screenshots/hero.jpg)
+
+| Exploded view                                   | Inspect a part                                          | Airflow                                       |
+| ----------------------------------------------- | ------------------------------------------------------- | --------------------------------------------- |
+| ![Exploded view](docs/screenshots/exploded.jpg) | ![Inspecting a headlight](docs/screenshots/inspect.jpg) | ![Airflow mode](docs/screenshots/airflow.jpg) |
+
 - [`docs/BRIEF.md`](docs/BRIEF.md) — the design and build brief (source of truth)
 - [`docs/MODEL.md`](docs/MODEL.md) — the 3D model: source and licence, the build pipeline, how models bind to the app
 - [`docs/SOURCES.md`](docs/SOURCES.md) — where every spec number comes from, with the exact wording quoted
