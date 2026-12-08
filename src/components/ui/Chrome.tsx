@@ -16,7 +16,8 @@ export function Chrome() {
     <div className="pointer-events-none absolute inset-0 z-10">
       <HeroOverlay />
       <CornerLabel />
-
+      <Controls />
+      <InspectPanel />
       <button
         type="button"
         onClick={back}
@@ -31,9 +32,6 @@ export function Chrome() {
           Esc
         </kbd>
       </button>
-
-      <Controls />
-      <InspectPanel />
       <Loader />
     </div>
   );

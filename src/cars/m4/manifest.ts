@@ -33,27 +33,27 @@ const parts: PartDef[] = [
   { id: "body", explode: [0, 0, 0] },
 
   // --- front -----------------------------------------------------------------
-  { id: "grille", info: "grille", explode: [1.7, 0.02, 0], window: [0, 0.7], viewDir: [1, 0.22, 0.45], viewDistance: 2.6 },
+  { id: "grille", info: "grille", explode: [1.7, 0.02, 0], window: [0, 0.7], viewDir: [1, 0.22, 0.45], viewDistance: 1.15 },
   { id: "bumper_front", explode: [1.05, 0, 0], window: [0.1, 0.85] },
-  ...pair("headlight", { info: "headlights", explode: [1.35, 0.1, 0.38], window: [0.05, 0.8], viewDir: [1, 0.25, 0.7], viewDistance: 3.4 }),
-  { id: "hood", info: "hood", explode: [0.5, 0.62, 0], window: [0.2, 1], viewDir: [0.75, 0.8, 0.5], viewDistance: 2.3 },
+  ...pair("headlight", { info: "headlights", explode: [1.35, 0.1, 0.38], window: [0.05, 0.8], viewDir: [1, 0.25, 0.7], viewDistance: 1.6 }),
+  { id: "hood", info: "hood", explode: [0.5, 0.62, 0], window: [0.2, 1], viewDir: [0.75, 0.8, 0.5], viewDistance: 1.2 },
   ...pair("fender_f", { explode: [0.3, 0.04, 0.72], window: [0.15, 0.9] }, ""),
 
   // --- sides -----------------------------------------------------------------
-  ...corners("wheel", { info: "wheels", explode: [0, 0, 1.25], window: [0, 0.6], viewDir: [0.45, 0.18, 1], viewDistance: 2.9 }),
-  ...corners("brake", { info: "brakes", explode: [0, 0, 0.62], window: [0, 0.6], viewDir: [0.55, 0.2, 1], viewDistance: 3.6 }),
+  ...corners("wheel", { info: "wheels", explode: [0, 0, 1.25], window: [0, 0.6], viewDir: [0.45, 0.18, 1], viewDistance: 1.25 }),
+  ...corners("brake", { info: "brakes", explode: [0, 0, 0.62], window: [0, 0.6], viewDir: [0.55, 0.2, 1], viewDistance: 1.6 }),
   ...pair("door", { explode: [0, 0, 0.95], window: [0.15, 0.9] }),
-  ...pair("mirror", { info: "mirrors", explode: [0.12, 0.16, 1.45], window: [0.05, 0.8], viewDir: [0.9, 0.3, 1], viewDistance: 3.6 }),
-  ...pair("gill", { info: "gills", explode: [0.2, 0, 1.2], window: [0.05, 0.8], viewDir: [0.5, 0.2, 1], viewDistance: 4.2 }),
+  ...pair("mirror", { info: "mirrors", explode: [0.12, 0.16, 1.45], window: [0.05, 0.8], viewDir: [0.9, 0.3, 1], viewDistance: 1.9 }),
+  ...pair("gill", { info: "gills", explode: [0.2, 0, 1.2], window: [0.05, 0.8], viewDir: [0.5, 0.2, 1], viewDistance: 2.4 }),
 
   // --- top -------------------------------------------------------------------
-  { id: "roof", info: "roof", explode: [0, 1.05, 0], window: [0.3, 1], viewDir: [0.5, 1, 0.55], viewDistance: 2.2 },
+  { id: "roof", info: "roof", explode: [0, 1.05, 0], window: [0.3, 1], viewDir: [0.5, 1, 0.55], viewDistance: 1.2 },
   { id: "glass_windshield", explode: [0.3, 0.62, 0], window: [0.3, 1] },
   { id: "glass_rear", explode: [-0.3, 0.62, 0], window: [0.3, 1] },
   ...pair("glass_side", { explode: [0, 0.5, 0.42], window: [0.3, 1] }),
 
   // --- rear ------------------------------------------------------------------
-  { id: "decklid", info: "decklid", explode: [-0.45, 0.62, 0], window: [0.2, 1], viewDir: [-0.9, 0.7, 0.55], viewDistance: 2.5 },
+  { id: "decklid", info: "decklid", explode: [-0.45, 0.62, 0], window: [0.2, 1], viewDir: [-0.9, 0.7, 0.55], viewDistance: 1.1 },
   { id: "bumper_rear", explode: [-1.05, 0, 0], window: [0.1, 0.85] },
   ...pair("taillight", {
     info: "taillights",
@@ -62,8 +62,8 @@ const parts: PartDef[] = [
     viewDir: [-1, 0.25, 0.6],
     viewDistance: 3.4,
   }),
-  { id: "diffuser", info: "rear", explode: [-1.4, -0.02, 0], window: [0, 0.7], viewDir: [-1, 0.18, 0.4], viewDistance: 2.4 },
-  { id: "exhaust", info: "rear", explode: [-1.9, 0, 0], window: [0, 0.7], viewDir: [-1, 0.18, 0.4], viewDistance: 2.6 },
+  { id: "diffuser", info: "rear", explode: [-1.4, -0.02, 0], window: [0, 0.7], viewDir: [-1, 0.18, 0.4], viewDistance: 1.15 },
+  { id: "exhaust", info: "rear", explode: [-1.9, 0, 0], window: [0, 0.7], viewDir: [-1, 0.18, 0.4], viewDistance: 1.3 },
 ];
 
 export const m4: CarManifest = {

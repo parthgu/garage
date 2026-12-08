@@ -4,6 +4,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { Color, DoubleSide, type Mesh, NoBlending, OrthographicCamera, ShaderMaterial, Vector2, WebGLRenderTarget } from "three";
 import { FULLSCREEN_VERTEX, FullscreenPass } from "./fullscreen";
+import { runtime } from "./runtime";
 import { LAYER_CAR, stage } from "./stage";
 
 /**
@@ -129,6 +130,8 @@ export function ContactShadow() {
   );
 
   useFrame(() => {
+    // the shadow belongs to the whole car: let it recede with the ghosting in inspect mode
+    r.material.uniforms.uOpacity.value = 0.78 - 0.56 * (runtime.car?.staticPart.ghost ?? 0);
     if (baked.current === stage.shadowVersion) return;
     baked.current = stage.shadowVersion;
 

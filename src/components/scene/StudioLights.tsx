@@ -15,7 +15,7 @@ export function StudioLights() {
     <Environment resolution={256} frames={1}>
       <color attach="background" args={["#0d0d0d"]} />
       {/* overhead softbox, running the length of the car */}
-      <Lightformer form="rect" intensity={5} color="#ffffff" position={[0, 6, 0.5]} rotation-x={Math.PI / 2} scale={[12, 2.2, 1]} />
+      <Lightformer form="rect" intensity={3.2} color="#ffffff" position={[0, 6, 0.5]} rotation-x={Math.PI / 2} scale={[12, 2, 1]} />
       {/* rim strips: above/behind (towards the back wall), catching the roofline and shoulders */}
       <Lightformer form="rect" intensity={40} color="#ffffff" position={[0, 4.6, -6]} rotation-x={0.62} scale={[16, 0.4, 1]} />
       <Lightformer form="rect" intensity={7} color="#fff4ea" position={[0, 1.4, -9]} scale={[18, 0.8, 1]} />

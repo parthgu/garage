@@ -185,6 +185,9 @@ export function Rig() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, focus, ready, reducedMotion, invalidate]);
 
+  // ---- on-demand rendering: any UI state change (slider, toggles, hover) asks for a frame ----
+  useEffect(() => useGarage.subscribe(() => invalidate()), [invalidate]);
+
   // ---- resize: re-fit the current mode's framing ----------------------------------
   useEffect(() => {
     const { mode, focus } = useGarage.getState();

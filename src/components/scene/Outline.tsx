@@ -40,7 +40,7 @@ const fragmentShader = /* glsl */ `
     }
     ring /= 32.0;
     float line = smoothstep(0.02, 0.42, ring) * (1.0 - centre);
-    float tint = centre * 0.1;
+    float tint = centre * 0.07;
     gl_FragColor = vec4(uColor, max(line, tint));
   }
 `;

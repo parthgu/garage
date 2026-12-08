@@ -67,7 +67,7 @@ export interface PartDef {
   window?: [number, number];
   /** Inspect framing: direction from the part towards the camera (car space, need not be unit length). */
   viewDir?: Vec3;
-  /** Camera distance as a multiple of the part's bounding radius. Default 3.2. */
+  /** Camera distance as a multiple of the distance at which the part exactly fills the free viewport. Default 1.25. */
   viewDistance?: number;
 }
 

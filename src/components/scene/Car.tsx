@@ -15,7 +15,7 @@ import { baseOpacity } from "./materials";
 import { runtime } from "./runtime";
 import { LAYER_OUTLINE, stage } from "./stage";
 
-const GHOST_OPACITY = 0.07;
+const GHOST_OPACITY = 0.05;
 
 let bindingPromise: Promise<ModelBinding> | null = null;
 function loadBinding() {
@@ -46,6 +46,8 @@ export function Car() {
   const gltf = useGLTF(`${MODEL_DIR}/${binding.file}`, false, true);
   const invalidate = useThree((s) => s.invalidate);
   const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
 
   const bound = useMemo(() => {
     let b = boundCache.get(gltf.scene);
@@ -79,6 +81,23 @@ export function Car() {
       t.kill();
     };
   }, [bound, binding, invalidate]);
+
+  // ---- warm up the "ghosted" shader variants so the first inspect doesn't hitch -----
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      const opaque = bound.all.flatMap((p) => p.materials).filter((m) => !m.transparent);
+      for (const m of opaque) {
+        m.transparent = true;
+        m.needsUpdate = true;
+      }
+      gl.compile(scene, camera);
+      for (const m of opaque) {
+        m.transparent = false;
+        m.needsUpdate = true;
+      }
+    }, 1800);
+    return () => window.clearTimeout(id);
+  }, [bound, gl, scene, camera]);
 
   // ---- outline layer follows hover ----------------------------------------------
   const hover = useGarage((s) => s.hover);
@@ -122,7 +141,12 @@ export function Car() {
       const ghosted = part.ghost > 0;
       for (const m of part.materials) {
         m.opacity = baseOpacity(m) * MathUtils.lerp(1, GHOST_OPACITY, part.ghost);
-        m.transparent = ghosted || (m.userData.baseTransparent as boolean);
+        const transparent = ghosted || (m.userData.baseTransparent as boolean);
+        if (m.transparent !== transparent) {
+          // opaque and blended are different shader variants; both stay cached per material
+          m.transparent = transparent;
+          m.needsUpdate = true;
+        }
         m.depthWrite = ghosted ? false : (m.userData.baseDepthWrite as boolean);
       }
     }
