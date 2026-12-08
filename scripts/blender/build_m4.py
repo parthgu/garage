@@ -336,7 +336,7 @@ def classify(src, kind, c, mn, mx):
         return "body", "interior"
     if kind == "mesh":
         if inside(c, x=(0.75, 0.95), y=(-2.1, -1.65)):
-            return f"headlight_{s}", "trim"  # mesh behind the headlight's outer corner
+            return "body", "trim"  # grille mesh past the headlight's outer corner: not part of the lamp
         return "body", "interior"
     if kind == "engine":
         return "body", None
