@@ -44,7 +44,7 @@ const parts: PartDef[] = [
     viewDir: [1, 0.25, 0.7],
     viewDistance: 1.05,
   }),
-  { id: "hood", info: "hood", explode: [0.5, 0.65, 0], window: [0.2, 1], viewDir: [0.75, 0.85, 0.5], viewDistance: 1.2 },
+  { id: "hood", explode: [0.5, 0.65, 0], window: [0.2, 1] },
   ...pair("fender_f", { explode: [0.3, 0.04, 0.72], window: [0.15, 0.9] }, ""),
 
   // --- sides -----------------------------------------------------------------
@@ -81,9 +81,9 @@ export const mercedesAmgGt3Evo: CarManifest = {
   chassis: "Customer Racing",
   edgeWord: "Customer Racing",
   fullName: "Mercedes-AMG GT3 Evo",
-  modelYear: "2020",
+  modelYear: "2019",
   dimensions,
-  description: "A GT4-class customer race car built on the AMG GT R. Click the car to take it apart.",
+  description: "Mercedes-AMG's GT3-class customer race car, in its 2019 evolution. Click the car to take it apart.",
   headline,
   overview,
   info,
