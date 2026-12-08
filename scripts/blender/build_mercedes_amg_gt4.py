@@ -26,7 +26,7 @@ it organised by *part*. Differences from the M4:
     **UV seams** - which follow the real shut lines - and each UV island is
     classified by where it is (`classify_panel`).
   * The livery (sponsor logos, race number, stripes) lives in the paint texture
-    and simply becomes satin black with the `paint` role. Third-party stickers
+    and simply becomes black (the app's black metallic) with the `paint` role. Third-party stickers
     that are separate geometry (the yellow window marker, a fuel-filler
     sticker), the race-number light boxes and the second, unbuckled set of
     seat belts are dropped.
