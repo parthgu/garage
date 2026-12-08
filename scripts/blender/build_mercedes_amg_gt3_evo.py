@@ -122,10 +122,10 @@ def corner(c):
 def part_at(c, mn, mx):
     """Part for a piece of black hardware, by where it is."""
     ay = abs(c.y)
+    if c.x > 1.45 and mn.z < 0.12 and c.z < 0.22:
+        return "splitter"  # checked first: its outer ends reach back beside the front wheels
     if ay > 0.5 and mx.z < 0.65 and min(abs(c.x - FRONT_AXLE), abs(c.x - REAR_AXLE)) < 0.33:
         return f"brake_{corner(c)}"  # uprights, hubs, brake ducts
-    if c.x > 1.6 and mx.z < 0.2:
-        return "splitter"
     if c.x < -1.45 and mx.z < 0.45 and ay < 0.8:
         return "diffuser"
     if c.x < -1.7 and (mn.z > 0.85 or (0.35 < ay < 0.45 and mx.z > 0.95)):
@@ -152,7 +152,7 @@ def part_at(c, mn, mx):
 
 
 def region_at(p):
-    """Face-by-face split of long black pieces (underbody tray, skirts, splitter + diffuser)."""
+    """Face-by-face fallback for UV islands that run the length of the car (underbody tray)."""
     if p.x > 1.55:
         return "splitter" if p.z < 0.2 else "bumper_front"
     if p.x < -1.45:
@@ -247,7 +247,7 @@ def classify(kind, c, mn, mx):
 
     if kind == "carbon":
         if mx.x - mn.x > 1.2 and mx.z < 0.8:
-            return "REGION", "carbon"  # splitter + side skirts + diffuser in one piece
+            return "REGION", "carbon"  # splitter + side skirts + diffuser in one piece: split by UV island
         return part_at(c, mn, mx), "carbon"
 
     # mech: suspension, engine, screws
@@ -376,6 +376,8 @@ def crop_keep_material(piece, source, name):
 
 # --------------------------------------------------------------------- the run
 
+SINGLE_SHEET = {"splitter"}
+
 pieces = defaultdict(list)  # node name -> [objects]
 report = defaultdict(int)
 dropped = 0
@@ -399,15 +401,23 @@ for src in [o for o in bpy.data.objects if o.type == "MESH"]:
     for faces in groups.values():
         c, mn, mx = bounds(mesh, faces)
         part, role = classify(kind, c, mn, mx)
-        if part == "SHELL":
+        if part in ("SHELL", "REGION"):
+            # split along UV seams, then place each UV island; what is still too
+            # long to place (an island running the length of the car) is cut face by face
             for sub in islands_by_uv(mesh, faces):
-                p, r = classify_shell_panel(*bounds(mesh, sub))
+                b = bounds(mesh, sub)
+                if part == "SHELL":
+                    p, r = classify_shell_panel(*b)
+                elif b[2].x - b[1].x > 1.2:
+                    p, r = "FACES", role
+                else:
+                    p, r = part_at(*b), role
                 for f in sub:
-                    face_part[f], face_role[f] = p, r
+                    face_part[f] = region_at(mesh.polygons[f].center) if p == "FACES" else p
+                    face_role[f] = r
             continue
         for f in faces:
-            face_part[f] = region_at(mesh.polygons[f].center) if part == "REGION" else part
-            face_role[f] = role
+            face_part[f], face_role[f] = part, role
 
     names = sorted({(face_part[i], face_role[i]) for i in range(len(face_part)) if face_part[i]}, key=str)
     dropped += sum(1 for p in face_part if p is None)
@@ -417,9 +427,16 @@ for src in [o for o in bpy.data.objects if o.type == "MESH"]:
         bm.faces.ensure_lookup_table()
         drop = [f for f in bm.faces if (face_part[f.index], face_role[f.index]) != (part, role)]
         bmesh.ops.delete(bm, geom=drop, context="FACES")
+        if part in SINGLE_SHEET:
+            # a single sheet facing down, drawn double-sided in the source; the app's
+            # role materials are single-sided, so give it a flipped copy facing up
+            dup = bmesh.ops.duplicate(bm, geom=list(bm.verts) + list(bm.edges) + list(bm.faces))
+            bmesh.ops.reverse_faces(bm, faces=[g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)])
         piece = bpy.data.meshes.new(f"{part}__{role}")
         bm.to_mesh(piece)
         bm.free()
+        if part in SINGLE_SHEET and piece.has_custom_normals:
+            piece.normals_split_custom_set([(0, 0, 0)] * len(piece.loops))  # back to automatic normals
         piece.materials.clear()
         if role.startswith("keep_badge_star"):
             piece.materials.append(crop_keep_material(piece, material, role))
