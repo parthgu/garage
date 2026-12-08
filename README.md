@@ -52,6 +52,7 @@ Code that runs only in the browser (the 3D scene, the store) reads the car with 
 ## Credits
 
 - **3D model:** This work is based on "BMW M4" (https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a) by Huzaifa Zaeem (https://sketchfab.com/huzaifainnovator) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified for this project: repainted, split into parts, simplified and compressed (`scripts/build-m4.sh`; details in `docs/MODEL.md`).
+- **3D model (Porsche 911 GT3 RS):** This work is based on "Porsche GT3 RS" (https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d) by Black Snow (https://sketchfab.com/BlackSnow02) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified for this project: repainted, split into parts, simplified and compressed (`scripts/build-porsche-911-gt3-rs.sh`; details in `docs/MODEL.md`).
 - **Fallback stand-in model** (`public/models/standin`, not an M4): from the "BMW27" Blender demo scene by Mike Pan, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via [blender.org demo files](https://www.blender.org/download/demo-files/). Split into parts and stripped of textures.
 - **Typefaces:** [Saira](https://fonts.google.com/specimen/Saira) (Omnibus-Type) and [Inter](https://rsms.me/inter/) (Rasmus Andersson), both SIL Open Font License 1.1, self-hosted by `next/font`.
 
