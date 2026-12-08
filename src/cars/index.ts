@@ -1,4 +1,5 @@
 import { m4 } from "./m4/manifest";
+import { mercedesAmgGt4 } from "./mercedes-amg-gt4/manifest";
 import type { CarManifest } from "./types";
 
 /**
@@ -7,7 +8,7 @@ import type { CarManifest } from "./types";
  *
  * Adding a car = adding its manifest here (see "Adding a car" in the README).
  */
-export const cars: CarManifest[] = [m4];
+export const cars: CarManifest[] = [m4, mercedesAmgGt4];
 
 export const defaultCar = cars[0];
 
