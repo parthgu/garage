@@ -1,5 +1,6 @@
 import { Box3, DoubleSide, Group, type Material, Matrix3, Matrix4, type Mesh, type Object3D, Sphere, Vector3 } from "three";
 import type { CarManifest, MaterialRole, ModelBinding, PartDef } from "@/cars/types";
+import { addFadeCopies } from "./ghost";
 import { baseOpacity, makeMaterial, ROLES } from "./materials";
 import { LAYER_CAR } from "./stage";
 
@@ -15,6 +16,8 @@ export interface BoundPart {
   radius: number;
   /** 0 = solid, 1 = ghosted (animated) */
   ghost: number;
+  /** copies of the meshes, drawn only while the part fades between solid and ghosted (see ./ghost) */
+  fade: { meshes: Mesh[]; materials: Material[] };
 }
 
 export interface BoundCar {
@@ -93,6 +96,7 @@ export function bindModel(scene: Object3D, binding: ModelBinding, car: CarManife
     center: new Vector3(),
     radius: 0,
     ghost: 0,
+    fade: { meshes: [], materials: [] },
   });
   const parts = new Map<string, BoundPart>(car.parts.map((def) => [def.id, mkPart(def)]));
   const staticPart = mkPart({ id: "__static", explode: [0, 0, 0] });
@@ -146,6 +150,7 @@ export function bindModel(scene: Object3D, binding: ModelBinding, car: CarManife
       box.expandByObject(mesh);
     }
     part.materials = [...cache.values()];
+    addFadeCopies(part);
     if (!box.isEmpty()) {
       const sphere = box.getBoundingSphere(new Sphere());
       part.center.copy(sphere.center);
