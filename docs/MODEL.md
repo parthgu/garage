@@ -1,11 +1,11 @@
 # The 3D model
 
-**Status:** the repo ships a **stand-in** (a CC0 BMW 1 Series M Coupe from Blender's demo files — realistic, but _not_ an M4). The best real G82 M4 found needs a Sketchfab login to download, so it is an owner action: see [What the owner needs to do](#what-the-owner-needs-to-do). Everything in the app is built against the stand-in and swapping models is a config change.
+**Status:** the site ships the **real M4** — `public/models/m4/car.glb`, built from ["BMW M4" by Huzaifa Zaeem](https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a) (CC-BY-4.0) by a scripted pipeline: repainted satin black, split into the manifest's parts, simplified and compressed to **3.2 MB**. The CC0 stand-in car is kept as a fallback (`NEXT_PUBLIC_MODEL_DIR=/models/standin`).
 
 Contents:
 
-1. [What the owner needs to do](#what-the-owner-needs-to-do)
-2. [Candidates](#candidates) — what was found, and why most "free" M4s are not usable
+1. [The M4 model](#the-m4-model) — source, licence, what the pipeline does, how to rebuild it
+2. [Candidates](#candidates) — the earlier research: what else exists, and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app) — folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
 5. [Splitting a model into parts (Blender)](#splitting-a-model-into-parts-blender)
@@ -14,24 +14,73 @@ Contents:
 
 ---
 
-## What the owner needs to do
+## The M4 model
 
-1. **Download the recommended model** (free, CC-BY 4.0, needs a Sketchfab account):
-   [BMW M4 G82 by Rosemarin](https://sketchfab.com/3d-models/5a9007d569a846548dbf352877550c4e) → _Download 3D Model_ → pick **glTF** (or the original `.blend`/`.fbx` if offered — better for step 2).
-2. **Split and name the parts.** It is one "subdivision-ready" mesh set (104k triangles before subdivision), so it will need the same treatment the stand-in got: subdivide one level, split into the parts listed in [the naming convention](#naming-convention), assign role materials. Copy `scripts/blender/build_standin.py` as the starting point ([details](#splitting-a-model-into-parts-blender)). I could not do this step without the file.
-3. **Optimise** it: `pnpm model:optimize path/to/exported.glb public/models/m4/car.glb`
-4. **Add a `binding.json`** next to it ([format](#bindingjson)) and check it: `pnpm model:inspect public/models/m4/car.glb --binding public/models/m4/binding.json`
-5. **Point the app at it:** set `NEXT_PUBLIC_MODEL_DIR=/models/m4` (in `.env.local`, or as the default in `src/config/model.ts`).
-6. Because that model is CC-BY and appears to be the author's own work, it **can be committed** (in `public/models/m4/`, not `local/`) — add the attribution line to `README.md` and `docs/SOURCES.md`. For anything _not_ redistributable (a purchased model, a game rip you want to try privately), use `public/models/local/…` instead: that folder is git-ignored.
+|                 |                                                                                                                |
+| --------------- | -------------------------------------------------------------------------------------------------------------- |
+| Model           | ["BMW M4"](https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a) (G82)                      |
+| Author          | Huzaifa Zaeem ([sketchfab.com/huzaifainnovator](https://sketchfab.com/huzaifainnovator), display name "SABLE") |
+| Licence         | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) — chosen and cleared to commit by the repo owner      |
+| Source file     | glTF download: 216 nodes, 55 meshes, 30 materials, 18 textures, 533,897 triangles, 22 MB                       |
+| In the repo     | `public/models/m4/car.glb` (**3.17 MB**, 334,979 triangles, 72 mesh nodes, 7 textures) + `binding.json`        |
+| Not in the repo | the raw download — it lives in the git-ignored `public/models/local/bmw-m4/`                                   |
 
-Two things to decide while you're there:
+Required credit (also in the README, `docs/SOURCES.md` and the site UI):
 
-- It is the **pre-facelift (2021–2024) G82**, not the 2025 LCI. The visible differences are the headlight internals, the taillights and wheel designs; the body is the same. No original, permissively licensed LCI model exists as far as I could find.
-- The interior is simplified ("just visual parts") and there are no textures. Both are fine here: the app is exterior-only and applies its own all-black materials.
+> This work is based on "BMW M4" (https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a) by Huzaifa Zaeem (https://sketchfab.com/huzaifainnovator) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: repainted, split into parts, simplified and compressed.
+
+### What this particular car is
+
+It is a G82 M4 with a **wide-body / track kit**, not a stock Competition: big rear wing, front splitter and canards, vented front fenders, a centre rain light in the diffuser, centre-lock wheels and bucket seats. It is the pre-facelift (2021–2024) body. The site's copy and numbers describe the stock 2025 M4 Competition xDrive, so a few panels say things the model contradicts (the "decklid & spoiler" text talks about a lip spoiler; the model has a wing). Flagged in the PR as an open question.
+
+### A note on provenance
+
+Worth having on file. The download's internal names — `bBMW_M4CompetitionG82TNR0_2021…`, `Kit0_Paint_Geo_lodA`, `GrilleNoAlpha5`, `ManufacturerPlate` — follow the naming scheme of a racing game's car assets, and the file is organised the way a game organises a car (by material kit, with LOD suffixes). That suggests the geometry may come from a game rather than having been modelled by the uploader, in which case the uploader could not grant CC-BY on it. This is the same pattern that ruled out most of the [candidates](#candidates) below; the earlier research had this upload down as "unknown: no authorship evidence".
+
+The owner has reviewed this and decided to use the model on the strength of its published CC-BY-4.0 licence. If that is ever challenged, backing out is one change: set the default in `src/config/model.ts` to `/models/standin` and delete `public/models/m4/car.glb`. The stand-in is CC0 and stays in the repo for exactly that reason.
+
+### What the pipeline does
+
+`scripts/build-m4.sh` runs two steps:
+
+1. **`scripts/blender/build_m4.py`** (headless Blender). The download is organised by _material_ — one mesh for all the paint, one for all the glass, one for all four rims — inside several nested Sketchfab wrapper nodes. The script:
+   - imports the glTF and bakes every mesh to world space, which **flattens** the `Sketchfab_model / root / GLTF_SceneRootNode` wrappers;
+   - finds each mesh's **connected islands** (matching edges by position, so the mesh and its authored normals are left untouched) and classifies every island into a manifest part by where it is and what it is made of — splitting left/right and front/rear as it goes. Two islands hold more than one part and are divided face by face: the front clip (bumper + both fenders) and each side frame (door frame + mirror);
+   - replaces materials with **roles** (`paint`, `glass`, `rim`, …) that the app shades itself. That is what makes the car satin black: the "Nero" paint, the **cyan stripes** (they are just more paint, coloured through a palette texture) and the **cyan wheel nuts** all become black. The roof panel is authored as dark glass and is mapped to `carbon`;
+   - **keeps** the original textured materials where the artwork matters: the **badges** (roundels, M4 Competition, M badges — logos are allowed), the plates, the lamp internals and the engine. These are exported as `keep_*` materials and the binding maps `keep_*` to the `keep` role;
+   - joins everything into one node per part and material, named `<part>__<material>` — the [naming convention](#naming-convention), so `binding.json` needs no part map at all.
+2. **`scripts/optimize-model.mjs`** with per-part budgets. More than half of the source's triangles are brake and wheel hardware (32k per caliper, 30k per rim) plus a full interior, so those are simplified hard and the body is left alone. Textures go to 512px WebP; geometry is Meshopt-compressed.
+
+|                           | Source                    | Shipped                                                                      |
+| ------------------------- | ------------------------- | ---------------------------------------------------------------------------- |
+| Triangles                 | 533,897                   | 334,979                                                                      |
+| Brakes (4)                | 181k                      | 96k                                                                          |
+| Wheels (4)                | 121k                      | 62k                                                                          |
+| Interior + engine         | 102k                      | 62k                                                                          |
+| Body, lights, glass, aero | 130k                      | 116k (splitter, diffuser and cabin carbon trimmed; painted panels untouched) |
+| File size                 | 22 MB (glTF + bin + PNGs) | 3.17 MB                                                                      |
+
+The **interior** is kept (simplified) because it is visible through the glass and when the doors and roof come off in the exploded view; it is not interactive. The **engine** is a real mesh under the hood: it is kept as the node `body__keep_engine`, hidden by the hood until the exploded view lifts it away, and is there for a later engine-inspect feature.
+
+**Git LFS is not needed**: the only binary is 3.2 MB, far below GitHub's limits (50 MB warning, 100 MB hard limit).
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF from Sketchfab (needs a free account) and unzip it to
+#    public/models/local/bmw-m4/   (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-m4.sh
+#    -> public/models/m4/car.glb, then prints the binding check
+```
+
+Known rough edges, all in `classify()` / `split_faces()` in `build_m4.py` if they want refining: the bumper / front-fender seam is a straight cut at one station rather than the real shut line; the door inner frames stay with the body (only the door skin, handle and door card move); the rear quarter panels are part of the body.
 
 ---
 
 ## Candidates
+
+_This is the research done before the owner picked the model above. It is kept because it explains what else is out there._
 
 Searched Sketchfab (API, sorted by likes, downloadable only) plus general web search. The rule applied: **the uploader has to actually hold the rights.** A Creative Commons label on a game rip or on a re-upload of somebody else's model is not a licence, and a public repo is exactly where that matters.
 
@@ -87,18 +136,19 @@ A model is a **folder under `public/`** containing a GLB and a `binding.json`. T
 
 ```
 public/models/
-  standin/            committed, redistributable (the default)
+  m4/                 the M4 (the default) - built by scripts/build-m4.sh
     car.glb
     binding.json
-  local/              git-ignored: anything you can't redistribute
-    m4/
-      car.glb
-      binding.json
+  standin/            the CC0 stand-in car, kept as a fallback
+    car.glb
+    binding.json
+  local/              git-ignored: raw downloads and anything you can't redistribute
+    bmw-m4/           the Sketchfab download the M4 is built from
 ```
 
 ```bash
 # .env.local
-NEXT_PUBLIC_MODEL_DIR=/models/local/m4
+NEXT_PUBLIC_MODEL_DIR=/models/standin
 ```
 
 Three layers, each ignorant of the next:
@@ -147,7 +197,7 @@ At load time (`src/components/scene/bindModel.ts`) the model is rotated so its n
 
 ### Naming convention
 
-If a part has no entry under `"parts"`, the app looks for a node named exactly `<partId>` plus any nodes named `<partId>__<anything>`. A GLB exported with these names needs **no `parts` map at all** — that is how the stand-in works.
+If a part has no entry under `"parts"`, the app looks for a node named exactly `<partId>` plus any nodes named `<partId>__<anything>`. A GLB exported with these names needs **no `parts` map at all** — that is how both the M4 and the stand-in work.
 
 Part ids come from the manifest (`src/cars/m4/manifest.ts`):
 
@@ -175,7 +225,7 @@ Part ids come from the manifest (`src/cars/m4/manifest.ts`):
 
 `paint`, `carbon`, `trim`, `chrome` (rendered as dark "shadow-line"), `rim`, `tire`, `disc`, `caliper`, `glass`, `light_glass`, `light_housing`, `light_reflector`, `light_emissive_front`, `light_emissive_rear`, `interior`, and `keep`.
 
-A material whose name _is_ a role name gets that role automatically (again how the stand-in works). Everything except `keep` is replaced by the app's own material for that role, which is how any model ends up as the same blacked-out, de-badged satin car.
+A material whose name _is_ a role name gets that role automatically (again how the shipped models work). Everything except `keep` is replaced by the app's own material for that role, which is how any model ends up as the same blacked-out, de-badged satin car.
 
 ---
 
@@ -229,14 +279,14 @@ Blender is only needed for this step. It doesn't have to be installed system-wid
 ## Optimising
 
 ```bash
-pnpm model:optimize <in.glb> <out.glb> [--ratio 0.7] [--error 0.0004] [--texture-size 2048]
+pnpm model:optimize <in.glb> <out.glb> [--ratio 0.7] [--part-ratio "brake_*=0.2"]... [--error 0.0004] [--texture-size 1024]
 ```
 
-`scripts/optimize-model.mjs` (glTF-Transform): dedup → prune → weld → simplify (meshoptimizer, borders locked so panel edges stay put) → reorder → quantize → **Meshopt compression**; textures, if any, are resized and re-encoded to WebP. Node names and hierarchy are preserved (no join/flatten) because the binding depends on them.
+`scripts/optimize-model.mjs` (glTF-Transform): dedup → prune → weld → simplify (meshoptimizer, borders locked so panel edges stay put; `--part-ratio` gives individual nodes their own budget) → reorder → quantize → **Meshopt compression**; textures, if any, are resized and re-encoded to WebP. Node names and hierarchy are preserved (no join/flatten) because the binding depends on them.
 
 The app decodes Meshopt locally. Draco is deliberately not enabled in the loader (its decoder would be fetched from a third-party CDN), so run downloaded models through this script rather than using them raw.
 
-Budget: aim for under ~15 MB and roughly 500k triangles. The stand-in is **2.96 MB, 499,568 triangles, 65 mesh nodes**.
+Budget: aim for under ~15 MB and roughly 500k triangles. The M4 is **3.17 MB, 334,979 triangles, 72 mesh nodes**; the stand-in is 2.96 MB, 499,568 triangles, 65 mesh nodes.
 
 ---
 
@@ -250,7 +300,7 @@ Budget: aim for under ~15 MB and roughly 500k triangles. The stand-in is **2.96 
 | Source file | `BMW27_2.blend.zip` from [download.blender.org/demo/test](https://download.blender.org/demo/test/) (also on the official mirrors)                                                                                          |
 | In the repo | `public/models/standin/car.glb` + `binding.json`                                                                                                                                                                           |
 
-It is a realistic BMW coupe, which makes it a far better development target than a blockout — but it is a different, older, smaller car. In the app it is scaled to the M4's length so framing and explode distances carry over, and the UI shows a "Stand-in model" badge whenever `standIn` is true in the binding.
+It is no longer the default — the app loads the M4 — but it stays in the repo as a fallback that is unquestionably redistributable (`NEXT_PUBLIC_MODEL_DIR=/models/standin`). It is a realistic BMW coupe, which made it a far better development target than a blockout — but it is a different, older, smaller car. In the app it is scaled to the M4's length so framing and explode distances carry over, and the UI shows a "Stand-in model" badge whenever `standIn` is true in the binding.
 
 What the build script does to it: applies modifiers; un-steers the front wheels and re-mounts the front-right wheel (it is inside-out in the source file — a known bug); splits the one-piece body shell into hood / roof / doors / front fenders / decklid / bumpers with plane cuts; splits mirrored objects into left and right; removes the roundels, plate artwork and all textures; renames everything to the part convention.
 

@@ -63,7 +63,7 @@ const parts: PartDef[] = [
     viewDistance: 3.4,
   }),
   { id: "diffuser", info: "rear", explode: [-1.4, -0.02, 0], window: [0, 0.7], viewDir: [-1, 0.18, 0.4], viewDistance: 1.15 },
-  { id: "exhaust", info: "rear", explode: [-1.9, 0, 0], window: [0, 0.7], viewDir: [-1, 0.18, 0.4], viewDistance: 1.3 },
+  { id: "exhaust", info: "rear", explode: [-1.9, 0, 0], window: [0, 0.7], viewDir: [-1, 0.18, 0.4], viewDistance: 2.3 },
 ];
 
 export const m4: CarManifest = {

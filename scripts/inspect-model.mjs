@@ -54,21 +54,64 @@ for (const r of rows) {
   );
 }
 
+// Naming convention: a node called `<part>` or `<part>__<detail>` belongs to that part.
+const byConvention = new Map();
+for (const r of rows) {
+  const part = r.name.split("__")[0];
+  byConvention.set(part, [...(byConvention.get(part) ?? []), r]);
+}
+console.log(`\nparts by naming convention (<part>__<detail>): ${byConvention.size}`);
+for (const [part, list] of [...byConvention].sort()) {
+  console.log(
+    `  ${part.padEnd(18)} ${String(Math.round(list.reduce((n, r) => n + r.tris, 0))).padStart(7)} tris  ${list.map((r) => r.name.split("__")[1] ?? "-").join(", ")}`,
+  );
+}
+
+const ROLES = [
+  "paint",
+  "carbon",
+  "trim",
+  "chrome",
+  "rim",
+  "tire",
+  "disc",
+  "caliper",
+  "glass",
+  "light_glass",
+  "light_housing",
+  "light_reflector",
+  "light_emissive_front",
+  "light_emissive_rear",
+  "interior",
+];
+
 if (bindingPath) {
   const binding = JSON.parse(readFileSync(bindingPath, "utf8"));
   const toRegex = (pattern) => new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}$`, "i");
-  const claimed = new Map();
   console.log(`\nbinding: ${bindingPath}`);
-  for (const [partId, patterns] of Object.entries(binding.parts ?? {})) {
+  const explicit = Object.entries(binding.parts ?? {});
+  const claimed = new Map();
+  for (const [partId, patterns] of explicit) {
     const hits = rows.filter((r) => patterns.some((p) => toRegex(p).test(r.name)));
     for (const h of hits) claimed.set(h.name, [...(claimed.get(h.name) ?? []), partId]);
     console.log(`${hits.length ? "ok  " : "MISS"} ${partId.padEnd(18)} -> ${hits.map((h) => h.name).join(", ") || "(no nodes matched)"}`);
   }
-  const unbound = rows.filter((r) => !claimed.has(r.name)).map((r) => r.name);
+  if (!explicit.length) console.log("no explicit part map: every part is resolved by the naming convention above");
   const dupes = [...claimed].filter(([, ids]) => ids.length > 1);
-  console.log(`\nunbound nodes (static, not explodable): ${unbound.join(", ") || "none"}`);
   if (dupes.length) console.log(`nodes bound to several parts: ${dupes.map(([n, ids]) => `${n} (${ids.join("/")})`).join(", ")}`);
+  const hidden = (binding.hide ?? []).map(toRegex);
+  if (hidden.length)
+    console.log(
+      `hidden nodes: ${
+        rows
+          .filter((r) => hidden.some((re) => re.test(r.name)))
+          .map((r) => r.name)
+          .join(", ") || "none"
+      }`,
+    );
+  // a material gets its role from the binding, or from being named after a role
   const materials = root.listMaterials().map((m) => m.getName());
-  const unmapped = materials.filter((name) => !Object.keys(binding.materials ?? {}).some((p) => toRegex(p).test(name)));
+  const rules = Object.keys(binding.materials ?? {}).map(toRegex);
+  const unmapped = materials.filter((name) => !rules.some((re) => re.test(name)) && !ROLES.includes(name));
   console.log(`materials without a role (fall back to "${binding.defaultRole ?? "paint"}"): ${unmapped.join(", ") || "none"}`);
 }

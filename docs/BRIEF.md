@@ -92,8 +92,8 @@ The repo is **public**, so the model's license must allow redistribution.
 ## 5. Milestones (commit at each; small, logical commits)
 
 1. **Scaffold** — Next.js + R3F, lint/format, README, part manifest skeleton, model research → `docs/MODEL.md`.
-2. **Hero** — studio scene, satin-black car (stand-in or real), giant type, stripe graphic, parallax.
-3. **Swoop** — side → top-down camera transition and back; type collapse; stripes as ground.
+2. **Hero** — studio scene, satin-black car (stand-in or real), giant type, ground ring, parallax.
+3. **Swoop** — side → top-down camera transition and back; type collapse; ground ring becomes the orbit ring.
 4. **Explore & inspect** — orbit, hover outline, click-to-focus, ghosting, side panel.
 5. **Exploded-view slider.**
 6. **Airflow mode.**

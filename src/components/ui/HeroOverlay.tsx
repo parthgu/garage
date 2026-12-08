@@ -114,7 +114,10 @@ export function HeroOverlay() {
       {/* ---- bottom row: name + description, three stat cards ---- */}
       <footer className="absolute right-6 bottom-6 left-6 flex items-end justify-between gap-x-10 gap-y-5 max-[759px]:flex-col max-[759px]:items-stretch sm:right-7 sm:bottom-7 sm:left-7">
         <div className="max-w-[26rem]">
-          <h1 className="display text-[1.75rem] font-medium tracking-[0.01em] text-ink normal-case sm:text-[2.125rem]">
+          <h1
+            className="display text-[1.75rem] font-medium tracking-[0.01em] text-ink sm:text-[2.125rem]"
+            style={{ textTransform: "none" }}
+          >
             <span className="text-ink-soft">BMW</span> {car.title} {car.subtitle}
           </h1>
           <p className="mt-2.5 text-[0.8125rem] leading-[1.5] text-ink-soft">{car.description}</p>

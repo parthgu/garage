@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Rebuild public/models/m4/car.glb from the Sketchfab download.
+#
+#   scripts/build-m4.sh [path/to/scene.gltf]
+#
+# Needs Blender 4.2+ (set BLENDER=/path/to/blender if it is not on PATH).
+# See docs/MODEL.md.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+SRC="${1:-public/models/local/bmw-m4/scene.gltf}"
+BLENDER="${BLENDER:-blender}"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+
+[ -f "$SRC" ] || { echo "Not found: $SRC - download the model first (docs/MODEL.md)"; exit 1; }
+
+# 1. split by part, assign role materials, name nodes
+"$BLENDER" -b --factory-startup -P scripts/blender/build_m4.py -- --src "$SRC" --out "$TMP/m4-source.glb" | grep -E "^(TOTAL|WROTE)|Error|Traceback" || true
+[ -f "$TMP/m4-source.glb" ] || { echo "Blender export failed"; exit 1; }
+
+# 2. simplify + compress. More than half of the source's triangles are brake and
+#    wheel hardware and a full interior; spend the budget on the body instead.
+mkdir -p public/models/m4
+node scripts/optimize-model.mjs "$TMP/m4-source.glb" public/models/m4/car.glb \
+  --ratio 1 \
+  --part-ratio "brake_*__caliper=0.14" \
+  --part-ratio "brake_*__disc=0.3" \
+  --part-ratio "wheel_*__rim=0.5" \
+  --part-ratio "body__interior=0.3" \
+  --part-ratio "body__keep_engine=0.45" \
+  --part-ratio "body__carbon=0.5" \
+  --part-ratio "bumper_front__trim=0.6" \
+  --part-ratio "diffuser__trim=0.7" \
+  --texture-size 512
+
+node scripts/inspect-model.mjs public/models/m4/car.glb --binding public/models/m4/binding.json | sed -n '/^binding/,$p'

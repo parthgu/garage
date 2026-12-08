@@ -83,8 +83,16 @@ Also note: BMW's metric and US figures come from different measurement standards
 
 ## Assets
 
-| Asset                                                                                     | Author   | Licence                                                       | Source                                                                                                                                                                                           |
-| ----------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Stand-in car model (the "BMW27" Blender demo car — a BMW 1 Series M Coupe, **not** an M4) | Mike Pan | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [blender.org demo files](https://www.blender.org/download/demo-files/) ([archived listing stating CC0](https://web.archive.org/web/20230305042151/https://www.blender.org/download/demo-files/)) |
+### 3D model
 
-See [`MODEL.md`](MODEL.md) for how the model was processed and for the model that will replace it.
+This work is based on "BMW M4" (https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a) by Huzaifa Zaeem (https://sketchfab.com/huzaifainnovator) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+**Modified:** repainted (all paint, stripes and wheel hardware to satin black; original badges, plates, lamp and engine textures kept), split into separately named parts, simplified and compressed. The pipeline is `scripts/build-m4.sh`; see [`MODEL.md`](MODEL.md).
+
+### Other assets
+
+| Asset                                                                                                                           | Author           | Licence                                                       | Source                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Fallback stand-in car model (the "BMW27" Blender demo car — a BMW 1 Series M Coupe, **not** an M4; only loaded when configured) | Mike Pan         | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [blender.org demo files](https://www.blender.org/download/demo-files/) ([archived listing stating CC0](https://web.archive.org/web/20230305042151/https://www.blender.org/download/demo-files/)) |
+| Saira (display typeface)                                                                                                        | Omnibus-Type     | SIL OFL 1.1                                                   | [Google Fonts](https://fonts.google.com/specimen/Saira)                                                                                                                                          |
+| Inter (body typeface)                                                                                                           | Rasmus Andersson | SIL OFL 1.1                                                   | [Google Fonts](https://fonts.google.com/specimen/Inter)                                                                                                                                          |

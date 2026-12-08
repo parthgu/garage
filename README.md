@@ -4,10 +4,8 @@ A for-fun interactive site for exploring sports cars: see the car, click it, swo
 
 First car: **BMW M4 Competition xDrive (G82)**, in satin black.
 
-> **The 3D model is currently a stand-in** (a CC0 BMW 1 Series M Coupe, not an M4). See [`docs/MODEL.md`](docs/MODEL.md) for the model research, the recommended real model, and how to swap it in.
-
 - [`docs/BRIEF.md`](docs/BRIEF.md) — the design and build brief (source of truth)
-- [`docs/MODEL.md`](docs/MODEL.md) — the 3D model: candidates and licensing, how models bind to the app, splitting and optimising
+- [`docs/MODEL.md`](docs/MODEL.md) — the 3D model: source and licence, the build pipeline, how models bind to the app
 - [`docs/SOURCES.md`](docs/SOURCES.md) — where every spec number comes from, with the exact wording quoted
 
 ## Run it
@@ -34,11 +32,12 @@ Append `?debug` to the URL for a small performance read-out (frame time, draw ca
 - `public/models/<name>/binding.json` — maps one model file onto the manifest. Swapping models is `NEXT_PUBLIC_MODEL_DIR=/models/<name>`.
 - `src/components/scene/` — the 3D scene on a transparent canvas: camera rig, car loading/binding, ground ring + floor reflection, baked contact shadow, hover outline, airflow.
 - `src/components/ui/` — the DOM layers: the backdrop behind the canvas (giant model word, faded edge text) and the chrome in front of it (hero overlay, corner label, controls, inspect / spec panel).
-- `scripts/` — model tooling (Blender split script, glTF-Transform optimiser, inspector).
+- `scripts/` — model tooling (Blender split scripts, glTF-Transform optimiser, inspector).
 
 ## Credits
 
-- **Stand-in car model:** from the "BMW27" Blender demo scene by Mike Pan, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via [blender.org demo files](https://www.blender.org/download/demo-files/). Split, renamed and stripped of badges for this project (see `docs/MODEL.md`).
+- **3D model:** This work is based on "BMW M4" (https://sketchfab.com/3d-models/bmw-m4-4f23f654344945e2b291a957e5d2025a) by Huzaifa Zaeem (https://sketchfab.com/huzaifainnovator) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified for this project: repainted, split into parts, simplified and compressed (`scripts/build-m4.sh`; details in `docs/MODEL.md`).
+- **Fallback stand-in model** (`public/models/standin`, not an M4): from the "BMW27" Blender demo scene by Mike Pan, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via [blender.org demo files](https://www.blender.org/download/demo-files/). Split into parts and stripped of textures.
 - **Typefaces:** [Saira](https://fonts.google.com/specimen/Saira) (Omnibus-Type) and [Inter](https://rsms.me/inter/) (Rasmus Andersson), both SIL Open Font License 1.1, self-hosted by `next/font`.
 
 > Not affiliated with or endorsed by BMW or any other manufacturer. Car names are used descriptively.
