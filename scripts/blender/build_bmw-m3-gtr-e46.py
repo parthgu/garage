@@ -316,6 +316,10 @@ def classify(kind, c, mn, mx, nfaces):
         if kind in ("chrome", "blackchrome", "detailchrome", "matte", "plastic"):
             if ext_y > 0.68:
                 return "body", "trim"  # wheel-arch liner
+            hub = FRONT_AXLE if axle == "f" else REAR_AXLE
+            if ((y - hub) ** 2 + (z - AXLE_Z) ** 2) ** 0.5 > 0.34:
+                # bolts around the wide-body arch flares
+                return (f"fender_f{s}" if axle == "f" else "body"), "chrome"
             if ax >= 0.855 or radial > 0.2:
                 return f"wheel_{corner}", "rim"  # hub, nuts, valve, rim barrel
             if ax >= 0.72:
@@ -475,6 +479,9 @@ def islands_of(mesh):
     return [find(i) for i in range(len(mesh.polygons))]
 
 
+# roles whose pieces get explicit back faces (see below)
+TWO_SIDED = {"paint", "trim", "carbon", "interior"}
+
 pieces = defaultdict(list)  # node name -> [objects]
 report = defaultdict(int)
 dropped = 0
@@ -546,6 +553,16 @@ for src in sources:
         bpy.context.scene.collection.objects.link(obj)
         pieces[f"{part}__{matname}"].append(obj)
         report[f"{part}__{matname}"] += sum(len(p.vertices) - 2 for p in piece.polygons)
+        if role in TWO_SIDED:
+            # The source materials are double-sided and the model relies on it: the
+            # wheel-arch flares, sills and liners are single sheets seen from both
+            # sides. The app's role materials are single-sided, so add the back faces.
+            back = piece.copy()
+            back.flip_normals()
+            bobj = bpy.data.objects.new(piece.name, back)
+            bpy.context.scene.collection.objects.link(bobj)
+            pieces[f"{part}__{matname}"].append(bobj)
+            report[f"{part}__{matname}"] += sum(len(p.vertices) - 2 for p in back.polygons)
 
 # ------------------------------------------------------------------ materials out
 
