@@ -11,11 +11,9 @@ import { useGarage } from "@/state/store";
 import { partTravel } from "./bindModel";
 import { ContactShadow } from "./ContactShadow";
 import { bindOnce, loadBinding, modelUrl } from "./loadModel";
-import { baseOpacity } from "./materials";
+import { applyGhost } from "./ghost";
 import { type CarSlot, runtime } from "./runtime";
 import { LAYER_OUTLINE, stage } from "./stage";
-
-const GHOST_OPACITY = 0.05;
 
 /** Which parts stay solid / get outlined for a given part id. */
 function related(partId: string | null): Set<string> {
@@ -76,11 +74,15 @@ export function Car({ car, index }: { car: CarManifest; index: number }) {
     if (!opened) return;
     const id = window.setTimeout(() => {
       const opaque = bound.all.flatMap((p) => p.materials).filter((m) => !m.transparent);
+      // ...and the copies a part is drawn with while it fades (see ./ghost), hidden at rest
+      const fade = bound.all.flatMap((p) => p.fade.meshes).filter((m) => !m.visible);
       for (const m of opaque) {
         m.transparent = true;
         m.needsUpdate = true;
       }
+      for (const m of fade) m.visible = true;
       gl.compile(scene, camera);
+      for (const m of fade) m.visible = false;
       for (const m of opaque) {
         m.transparent = false;
         m.needsUpdate = true;
@@ -135,17 +137,7 @@ export function Car({ car, index }: { car: CarManifest; index: number }) {
       const g = s.reducedMotion || !mine ? goal : MathUtils.damp(part.ghost, goal, 9, dt);
       part.ghost = Math.abs(g - goal) < 0.004 ? goal : g;
       moving = true;
-      const ghosted = part.ghost > 0;
-      for (const m of part.materials) {
-        m.opacity = baseOpacity(m) * MathUtils.lerp(1, GHOST_OPACITY, part.ghost);
-        const transparent = ghosted || (m.userData.baseTransparent as boolean);
-        if (m.transparent !== transparent) {
-          // opaque and blended are different shader variants; both stay cached per material
-          m.transparent = transparent;
-          m.needsUpdate = true;
-        }
-        m.depthWrite = ghosted ? false : (m.userData.baseDepthWrite as boolean);
-      }
+      applyGhost(part, part.ghost);
     }
 
     if (moving) invalidate();
