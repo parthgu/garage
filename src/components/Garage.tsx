@@ -321,8 +321,18 @@ export function Garage({ initial }: { initial?: string }) {
           </nav>
         </header>
 
-        {/* In the lineup, everything that scrolls fades out under the header, so its labels never sit on a black car. */}
-        <div className={`absolute inset-0 ${inLineup ? "[mask-image:linear-gradient(to_bottom,transparent_1.25rem,black_6.5rem)]" : ""}`}>
+        {/* In the lineup, everything that scrolls fades out under the header, so its labels never sit on a black car:
+            the paper is laid back over it there. (Not a mask on what scrolls: the browser would then composite the
+            canvas through an offscreen layer on every frame. This band never changes.) The gradient is sized to the
+            whole stage, as it is on the page behind, so the two meet without a seam. */}
+        {inLineup && (
+          <div
+            aria-hidden
+            className="paper pointer-events-none absolute inset-x-0 top-0 z-25 h-[6.5rem] [mask-image:linear-gradient(to_bottom,black_1.25rem,transparent_6.5rem)]"
+            style={{ backgroundSize: `auto, 100% ${size.h}px` }}
+          />
+        )}
+        <div className="absolute inset-0">
           {/* ---- 1. the giant words, behind the canvas ---- */}
           <div ref={back} className={`pointer-events-none absolute inset-x-0 top-0 z-0 will-change-transform ${fade}`} aria-hidden>
             {cars.map((car, i) => (
