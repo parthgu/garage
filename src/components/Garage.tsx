@@ -236,18 +236,28 @@ export function Garage({ initial }: { initial?: string }) {
 
   // While a car is in the viewer the lineup stays at that car's row, so that going back lands
   // where the car belongs - whichever way it was opened (a row, the menu, another car). Moved
-  // once the lineup is out of sight: the swoop starts from the row as it was.
+  // once the lineup is out of sight: the swoop starts from the row as it was. (When another car is
+  // picked in the viewer, it already is.)
   const active = useGarage((s) => s.active);
   useEffect(() => {
-    if (inLineup || !size.measured) return;
-    const still = useGarage.getState().reducedMotion;
-    const id = window.setTimeout(
-      () => {
-        const row = lineupLayout(size.w, size.h);
-        if (scroller.current) scroller.current.scrollTop = row.intro + active * row.rowH - (size.h - row.rowH) / 2;
-      },
-      still ? 0 : 1150,
-    );
+    const el = scroller.current;
+    if (!el || !size.measured) return;
+    const row = lineupLayout(size.w, size.h);
+    const target = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, row.intro + active * row.rowH - (size.h - row.rowH) / 2));
+    const place = () => {
+      el.scrollTop = target;
+    };
+    // the lineup is out of sight while the swoop is all the way in (a car swapped for another in the viewer)
+    const hidden = sceneStage.swoop >= 0.95;
+    if (inLineup) {
+      // On the way back: if the lineup never got there (Back right after another car was picked from
+      // the menu), put it there now, while it is still off screen, or the car would fly to a row that
+      // isn't on screen and the lineup would land on the row of the car before it.
+      if (hidden && Math.abs(el.scrollTop - target) > 1) place();
+      return;
+    }
+    if (hidden || useGarage.getState().reducedMotion) return place();
+    const id = window.setTimeout(place, 1150);
     return () => window.clearTimeout(id);
   }, [inLineup, active, size]);
 
