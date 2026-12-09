@@ -82,24 +82,28 @@ export function Rig() {
     home.current = null;
     gsap.killTweensOf(stage, "swoop");
     Object.assign(goal.current, dest);
+    const setSwooping = useGarage.getState().setSwooping;
     if (duration === 0) {
       Object.assign(p, dest);
       stage.swoop = swoop;
       stage.transitioning = false;
+      setSwooping(false);
       invalidate();
       return;
     }
     stage.transitioning = true;
+    setSwooping(toViewerOrBack);
     const ease = toViewerOrBack ? SWOOP_EASE : "power3.out";
     gsap.to(stage, { swoop, duration, ease });
     const done = () => {
       home.current = null;
       stage.swoop = swoop;
       stage.transitioning = false;
+      setSwooping(false);
       invalidate();
     };
-    // The lineup can be scrolled while the car is on its way back: aim at where its row is
-    // on every frame (see the frame loop), not where it was when it set off.
+    // Aim at where the row is on every frame (see the frame loop), not where it was when the car
+    // set off: the page can still move under it (a resize, or a scroll that was already coasting).
     if (toLineup) {
       home.current = { from: { ...p }, t: 0 };
       tween.current = gsap.to(home.current, { t: 1, duration, ease, onUpdate: invalidate, onComplete: done });
