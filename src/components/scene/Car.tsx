@@ -42,6 +42,7 @@ export function Car({ car, index }: { car: CarManifest; index: number }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
+  const get = useThree((s) => s.get);
 
   const bound = useMemo(() => bindOnce(gltf.scene, binding, car), [gltf, binding, car]);
   const group = useRef<Group>(null);
@@ -60,14 +61,25 @@ export function Car({ car, index }: { car: CarManifest; index: number }) {
     runtime.cars[index] = mine;
     setSlot(mine);
     useGarage.getState().settle(car.slug, "ready", { standIn: !!binding.standIn, name: binding.name, credit: binding.credit ?? null });
+    // The lineup shows only the front of a car: the rest of it (rear lights, plate, the
+    // double-sided panels) is culled there, so its shaders would first be compiled
+    // mid-swoop, freezing everything on screen while the camera pulls back. Compile the
+    // whole car once it is at rest in its row (in parallel, where the browser can).
+    const precompile = () => {
+      const { gl, camera, scene } = get();
+      void gl.compileAsync(mine.bound.root, camera, scene);
+    };
     // the car slides into its row from its own edge of the screen
-    const t = reducedMotion ? null : gsap.to(mine, { arrive: 0, duration: 1.25, ease: "expo.out", onUpdate: invalidate });
+    const t = reducedMotion
+      ? null
+      : gsap.to(mine, { arrive: 0, duration: 1.25, ease: "expo.out", onUpdate: invalidate, onComplete: precompile });
+    if (!t) precompile();
     invalidate();
     return () => {
       t?.kill();
       if (runtime.cars[index] === mine) runtime.cars[index] = null;
     };
-  }, [bound, binding, car, index, invalidate]);
+  }, [bound, binding, car, index, invalidate, get]);
 
   // ---- warm up the "ghosted" shader variants so the first inspect doesn't hitch -----
   useEffect(() => {

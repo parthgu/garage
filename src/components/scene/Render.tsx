@@ -176,7 +176,7 @@ export function Render() {
       const layout = lineupLayout(w, h);
       const scroll = stage.scroller?.scrollTop ?? 0;
       const still = state.reducedMotion;
-      const away = smoothstep(0, 1, swoop) * h * 1.15;
+      const away = smoothstep(0, 1, swoop);
       for (let i = 0; i < cars.length; i++) {
         const slot = runtime.cars[i];
         if (!slot || (viewer && i === state.active)) continue;
@@ -188,12 +188,27 @@ export function Render() {
           moving = true;
         }
 
-        // rows above the car being opened leave upwards, rows below it downwards
-        const shift = viewer ? Math.sign(i - state.active) * away : 0;
+        // how far the car reaches above its ground line (a tall wing) and below it (the shadow), px
         const { max, min } = slot.bound.bounds;
-        const oy = rowTop(layout, i, scroll) + layout.groundY + shift;
-        // off screen (with room for the shadow underneath and a tall wing on top): nothing to draw
-        if (oy - (max.y + 0.4) * layout.ppm > h || oy + (max.z - min.z) * 0.5 * layout.ppm < 0) continue;
+        const above = (max.y + 0.4) * layout.ppm;
+        const below = (max.z - min.z) * 0.5 * layout.ppm;
+        const offScreen = (y: number) => y - above > h || y + below < 0;
+        const ground = rowTop(layout, i, scroll) + layout.groundY;
+
+        // Rows above the car being opened leave upwards, rows below it downwards. Only the rows
+        // whose car is on screen (not just its reflection): the car may be opened from far away
+        // (the Cars menu), and the rows in between would be pushed into view, then stop there
+        // until the viewer took over. Each goes far enough to clear the screen, whichever edge
+        // it starts from.
+        let shift = 0;
+        if (viewer) {
+          if (ground <= 0 || ground - above >= h) continue;
+          const down = i > state.active;
+          shift = (down ? 1 : -1) * away * Math.max(h * 1.15, down ? h - ground + above : ground + below);
+        }
+        const oy = ground + shift;
+        // off screen: nothing to draw
+        if (offScreen(oy)) continue;
 
         const pose = rowPose(i, layout, scroll, w, h, still);
         pose.sy -= shift / h;
