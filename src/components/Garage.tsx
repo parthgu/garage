@@ -100,10 +100,15 @@ export function Garage({ initial }: { initial?: string }) {
     const measureFont = () => {
       const first = words.current[0];
       if (!first) return;
-      const widths = words.current.map((word) => (word ? word.offsetWidth / parseFloat(getComputedStyle(word).fontSize) : 1));
+      // Fractional widths: `offsetWidth` rounds to whole pixels, so every measurement came out
+      // a little different, resized the words, and set off the observer again - for ever.
+      const widths = words.current.map((word) =>
+        word ? word.getBoundingClientRect().width / parseFloat(getComputedStyle(word).fontSize) : 1,
+      );
       const next = { ...displayMetrics(getComputedStyle(first).fontFamily), widths };
-      // (the same numbers again must not re-render: resizing the words is what calls this)
-      const same = (a: number, b: number) => Math.abs(a - b) < 0.002;
+      // (the same numbers again must not re-render: resizing the words is what calls this. A
+      // font arriving changes them by far more than this; text layout at a new size, by less.)
+      const same = (a: number, b: number) => Math.abs(a - b) < 0.01;
       setMetrics((m) =>
         m && same(m.capRatio, next.capRatio) && same(m.baselineRatio, next.baselineRatio) && m.widths.every((w, i) => same(w, widths[i]))
           ? m
