@@ -85,6 +85,9 @@ export function Garage({ initial }: { initial?: string }) {
   const status = useGarage((s) => s.status);
   const pending = useGarage((s) => s.pending);
   const inLineup = useGarage((s) => s.mode === "lineup");
+  // the lineup scrolls only once a car is all the way back in its row: scrolling while it is on
+  // its way would pull the rows (and the row it is aiming for) about underneath it
+  const scrollable = useGarage((s) => s.mode === "lineup" && !s.swooping);
 
   const layout = lineupLayout(size.w, size.h);
   const total = layout.intro + cars.length * layout.rowH + layout.footer;
@@ -283,7 +286,7 @@ export function Garage({ initial }: { initial?: string }) {
   return (
     <main
       ref={scroller}
-      className={`paper fixed inset-0 overflow-x-hidden overscroll-none select-none ${inLineup ? "overflow-y-auto" : "overflow-y-hidden"}`}
+      className={`paper fixed inset-0 overflow-x-hidden overscroll-none select-none ${scrollable ? "overflow-y-auto" : "overflow-y-hidden"}`}
     >
       {/* `clip`, not `hidden`: this must not become a scroll container, or focusing a row would scroll it instead of the page */}
       <div

@@ -42,6 +42,8 @@ interface GarageState {
   /** the lowest lineup row that has been on screen so far: models load in order, a little ahead of it */
   reach: number;
   reducedMotion: boolean;
+  /** a car is on its way into the viewer or back to its row (the lineup doesn't scroll meanwhile) */
+  swooping: boolean;
 
   /**
    * Put a car in the viewer: from the lineup (the swoop), or in place of the car that is there.
@@ -60,6 +62,7 @@ interface GarageState {
   settle: (slug: string, status: ModelStatus, meta?: ModelMeta) => void;
   setReach: (row: number) => void;
   setReducedMotion: (v: boolean) => void;
+  setSwooping: (v: boolean) => void;
 }
 
 const lineup = { mode: "lineup" as const, focus: null, hover: null, explode: 0, airflow: false, specs: false, pending: null };
@@ -77,6 +80,7 @@ export const useGarage = create<GarageState>((set, get) => ({
   meta: {},
   reach: 0,
   reducedMotion: false,
+  swooping: false,
 
   open: (index) => {
     const car = cars[index];
@@ -127,6 +131,9 @@ export const useGarage = create<GarageState>((set, get) => ({
     if (row > get().reach) set({ reach: row });
   },
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
+  setSwooping: (swooping) => {
+    if (get().swooping !== swooping) set({ swooping });
+  },
 }));
 
 /** What the model of the car in the viewer says about itself. */
