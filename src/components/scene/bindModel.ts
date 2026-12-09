@@ -14,7 +14,7 @@ import {
 import type { CarManifest, MaterialRole, ModelBinding, PartDef } from "@/cars/types";
 import { addFadeCopies } from "./ghost";
 import { baseOpacity, makeMaterial, ROLES } from "./materials";
-import { LAYER_CAR } from "./stage";
+import { LAYER_CAR, LAYER_REFLECT } from "./stage";
 
 /** A manifest part resolved against a concrete model. */
 export interface BoundPart {
@@ -156,8 +156,10 @@ export function bindModel(scene: Object3D, binding: ModelBinding, car: CarManife
         mesh.material = pickOnly;
         continue;
       }
+      let cabin = true;
       const convert = (m: Material) => {
         const role = roleFor(m.name, binding, rules);
+        if (role !== "interior") cabin = false;
         const key = role === "keep" ? `keep:${m.uuid}` : role;
         if (!cache.has(key)) {
           const made = makeMaterial(role, m);
@@ -169,6 +171,9 @@ export function bindModel(scene: Object3D, binding: ModelBinding, car: CarManife
       };
       mesh.material = Array.isArray(mesh.material) ? mesh.material.map(convert) : convert(mesh.material);
       mesh.layers.enable(LAYER_CAR);
+      // The mirrored car goes into a blurred mask in which the body and the glass (opaque there)
+      // already cover the cabin: drawing it too would only cost the GPU its triangles.
+      if (!cabin) mesh.layers.enable(LAYER_REFLECT);
       // transparent bits of the car draw after the type + shadow behind it
       mesh.renderOrder = 5;
       const g = mesh.geometry;

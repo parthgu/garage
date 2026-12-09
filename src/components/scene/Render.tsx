@@ -1,13 +1,13 @@
 "use client";
 
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
-import { Color, MathUtils, type PerspectiveCamera, ShaderMaterial, Vector2 } from "three";
+import { useEffect, useMemo, useRef } from "react";
+import { Color, MathUtils, type Mesh, type PerspectiveCamera, ShaderMaterial } from "three";
 import { cars } from "@/cars";
 import { useGarage } from "@/state/store";
 import { facing, lineupLayout, rowTop } from "../lineup/layout";
 import { applyPose, RING_RADIUS, rowPose } from "./poses";
-import { FloorReflection, REFLECTION_STRENGTH } from "./reflection";
+import { FloorReflection } from "./reflection";
 import { rig } from "./Rig";
 import { runtime } from "./runtime";
 import { COLORS, frameListeners, stage } from "./stage";
@@ -27,11 +27,21 @@ import { COLORS, frameListeners, stage } from "./stage";
  *    the other rows are still drawn, sliding off the top and bottom.
  *
  * The floor only draws what a car adds to it:
- *  - a soft reflection (see ./reflection), laid on the floor in screen space;
+ *  - a soft reflection (see ./reflection), laid over the screen under the cars;
  *    skipped when the camera looks down (it would be hidden under the car);
  *  - in the viewer, the ground ring with tick marks that the car is orbited on.
  *    It grows with the exploded view.
+ *
+ * A frame is drawn in two runs: first every car's reflection into one mask, then
+ * the screen, start to finish. (Switching back and forth between the two for every
+ * car is what a phone's GPU is slowest at: each time, it has to put the whole
+ * screen aside and fetch it back.)
  */
+
+/** how far the ground ring grows with the exploded view, metres */
+const RING_GROWTH = 1.55;
+/** the floor is only as big as the ring can get, with its ticks */
+const FLOOR_SIZE = 2 * (RING_RADIUS + RING_GROWTH + 0.5);
 
 const floorVertex = /* glsl */ `
   varying vec3 vWorld;
@@ -45,9 +55,6 @@ const floorVertex = /* glsl */ `
 const floorFragment = /* glsl */ `
   precision highp float;
   varying vec3 vWorld;
-  uniform sampler2D tReflection;
-  uniform vec2 uResolution;
-  uniform float uReflection;
   uniform float uRing;
   uniform float uTicks;
   uniform float uOpacity;
@@ -74,12 +81,7 @@ const floorFragment = /* glsl */ `
     float ticks = line * band * uTicks * mix(0.55, 1.0, major);
 
     float mark = max(ring * 0.5, ticks * 0.42) * uOpacity;
-
-    // ---- reflection: screen-space lookup into the mirrored-car mask --------------
-    float reflection = texture2D(tReflection, gl_FragCoord.xy / uResolution).r * uReflection;
-
-    float alpha = 1.0 - (1.0 - mark) * (1.0 - reflection);
-    gl_FragColor = vec4(uInk, alpha);
+    gl_FragColor = vec4(uInk, mark);
     #include <colorspace_fragment>
   }
 `;
@@ -96,6 +98,7 @@ export function Render() {
   const size = useThree((s) => s.size);
   const dpr = useThree((s) => s.viewport.dpr);
   const invalidate = useThree((s) => s.invalidate);
+  const floor = useRef<Mesh>(null);
 
   const r = useMemo(() => {
     const reflection = new FloorReflection();
@@ -103,9 +106,6 @@ export function Render() {
       vertexShader: floorVertex,
       fragmentShader: floorFragment,
       uniforms: {
-        tReflection: { value: reflection.texture },
-        uResolution: { value: new Vector2(1, 1) },
-        uReflection: { value: 0 },
         uRing: { value: RING_RADIUS },
         uTicks: { value: 1 },
         uOpacity: { value: 0 },
@@ -121,7 +121,6 @@ export function Render() {
   useEffect(() => {
     const w = Math.max(2, Math.round(size.width * dpr));
     const h = Math.max(2, Math.round(size.height * dpr));
-    (r.material.uniforms.uResolution.value as Vector2).set(w, h);
     r.reflection.setSize(w, h);
   }, [size, dpr, r]);
 
@@ -144,32 +143,13 @@ export function Render() {
     const swoop = stage.swoop;
     let moving = false;
 
-    /** one car, through the camera as it stands */
-    const pass = (index: number, ring: number) => {
+    /** what one car on screen needs: its index, how much ring it stands on, and its camera */
+    const passes: { index: number; ring: number; aim: () => void }[] = [];
+    const show = (index: number) => {
       const slot = runtime.cars[index]!;
       for (const other of runtime.cars) if (other) other.group.visible = other === slot;
-      // a car that stood on the right of the lineup has the studio turned round with its camera
-      scene.environmentRotation.y = facing(index) > 0 ? 0 : Math.PI;
-
-      const ghost = slot.bound.staticPart.ghost;
-      u.uRing.value = RING_RADIUS + stage.explode * 1.55;
-      u.uOpacity.value = ring * (1 - 0.6 * ghost);
-      // how much of the reflection can be seen: all of it from the side, none from above
-      const up = camera.position.y / Math.max(camera.position.length(), 1e-3);
-      const visible = (1 - smoothstep(0.42, 0.86, up)) * (1 - ghost);
-      u.uReflection.value = visible * REFLECTION_STRENGTH;
-      if (visible >= 0.01) r.reflection.render(gl, scene, camera, slot.group);
-
-      gl.clearDepth();
-      gl.render(scene, camera);
+      return slot;
     };
-
-    // The canvas is transparent. Say so on every frame: the studio's environment render
-    // leaves its own (opaque) clear colour behind, and nothing else resets it.
-    gl.setRenderTarget(null);
-    gl.setClearColor(0x000000, 0);
-    gl.autoClear = false;
-    gl.clear();
 
     // ---- the lineup's rows (all of them, or the ones making way for the car being opened) ----
     if (!viewer || swoop < 1) {
@@ -212,15 +192,44 @@ export function Render() {
 
         const pose = rowPose(i, layout, scroll, w, h, still);
         pose.sy -= shift / h;
-        applyPose(camera, pose, w, h);
-        pass(i, 0);
+        passes.push({ index: i, ring: 0, aim: () => applyPose(camera, pose, w, h) });
       }
     }
 
     // ---- the car in the viewer, last: its camera is the one the pointer is read against ----
-    if (viewer && runtime.cars[state.active]) {
-      rig.apply!();
-      pass(state.active, smoothstep(0.35, 1, swoop));
+    if (viewer && runtime.cars[state.active]) passes.push({ index: state.active, ring: smoothstep(0.35, 1, swoop), aim: rig.apply! });
+
+    // ---- 1. the reflections, all into one mask ----
+    r.reflection.begin();
+    for (const p of passes) {
+      const slot = show(p.index);
+      p.aim();
+      // how much of the reflection can be seen: all of it from the side, none from above
+      const up = camera.position.y / Math.max(camera.position.length(), 1e-3);
+      const visible = (1 - smoothstep(0.42, 0.86, up)) * (1 - slot.bound.staticPart.ghost);
+      const exploded = viewer && p.index === state.active && stage.explode > 0.001;
+      if (visible >= 0.01) r.reflection.add(gl, scene, camera, slot.group, visible, exploded);
+    }
+    const reflection = r.reflection.finish(gl);
+
+    // ---- 2. the screen ----
+    // The canvas is transparent. Say so on every frame: the studio's environment render
+    // leaves its own (opaque) clear colour behind, and nothing else resets it.
+    gl.setRenderTarget(null);
+    gl.setClearColor(0x000000, 0);
+    gl.autoClear = false;
+    gl.clear();
+    if (reflection) r.reflection.draw(gl);
+    for (const p of passes) {
+      const slot = show(p.index);
+      // a car that stood on the right of the lineup has the studio turned round with its camera
+      scene.environmentRotation.y = facing(p.index) > 0 ? 0 : Math.PI;
+      p.aim();
+      u.uRing.value = RING_RADIUS + stage.explode * RING_GROWTH;
+      u.uOpacity.value = p.ring * (1 - 0.6 * slot.bound.staticPart.ghost);
+      floor.current!.visible = u.uOpacity.value > 0.002;
+      gl.clearDepth();
+      gl.render(scene, camera);
     }
     gl.autoClear = true;
 
@@ -229,8 +238,8 @@ export function Render() {
   }, 1);
 
   return (
-    <mesh rotation-x={-Math.PI / 2} renderOrder={-10} material={r.material} frustumCulled={false}>
-      <planeGeometry args={[80, 80]} />
+    <mesh ref={floor} rotation-x={-Math.PI / 2} renderOrder={-10} material={r.material} frustumCulled={false}>
+      <planeGeometry args={[FLOOR_SIZE, FLOOR_SIZE]} />
     </mesh>
   );
 }

@@ -100,10 +100,15 @@ export function Garage({ initial }: { initial?: string }) {
     const measureFont = () => {
       const first = words.current[0];
       if (!first) return;
-      const widths = words.current.map((word) => (word ? word.offsetWidth / parseFloat(getComputedStyle(word).fontSize) : 1));
+      // Fractional widths: `offsetWidth` rounds to whole pixels, so every measurement came out
+      // a little different, resized the words, and set off the observer again - for ever.
+      const widths = words.current.map((word) =>
+        word ? word.getBoundingClientRect().width / parseFloat(getComputedStyle(word).fontSize) : 1,
+      );
       const next = { ...displayMetrics(getComputedStyle(first).fontFamily), widths };
-      // (the same numbers again must not re-render: resizing the words is what calls this)
-      const same = (a: number, b: number) => Math.abs(a - b) < 0.002;
+      // (the same numbers again must not re-render: resizing the words is what calls this. A
+      // font arriving changes them by far more than this; text layout at a new size, by less.)
+      const same = (a: number, b: number) => Math.abs(a - b) < 0.01;
       setMetrics((m) =>
         m && same(m.capRatio, next.capRatio) && same(m.baselineRatio, next.baselineRatio) && m.widths.every((w, i) => same(w, widths[i]))
           ? m
@@ -316,8 +321,18 @@ export function Garage({ initial }: { initial?: string }) {
           </nav>
         </header>
 
-        {/* In the lineup, everything that scrolls fades out under the header, so its labels never sit on a black car. */}
-        <div className={`absolute inset-0 ${inLineup ? "[mask-image:linear-gradient(to_bottom,transparent_1.25rem,black_6.5rem)]" : ""}`}>
+        {/* In the lineup, everything that scrolls fades out under the header, so its labels never sit on a black car:
+            the paper is laid back over it there. (Not a mask on what scrolls: the browser would then composite the
+            canvas through an offscreen layer on every frame. This band never changes.) The gradient is sized to the
+            whole stage, as it is on the page behind, so the two meet without a seam. */}
+        {inLineup && (
+          <div
+            aria-hidden
+            className="paper pointer-events-none absolute inset-x-0 top-0 z-25 h-[6.5rem] [mask-image:linear-gradient(to_bottom,black_1.25rem,transparent_6.5rem)]"
+            style={{ backgroundSize: `auto, 100% ${size.h}px` }}
+          />
+        )}
+        <div className="absolute inset-0">
           {/* ---- 1. the giant words, behind the canvas ---- */}
           <div ref={back} className={`pointer-events-none absolute inset-x-0 top-0 z-0 will-change-transform ${fade}`} aria-hidden>
             {cars.map((car, i) => (

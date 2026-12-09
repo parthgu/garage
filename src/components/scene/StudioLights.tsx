@@ -1,6 +1,7 @@
 "use client";
 
 import { Environment, Lightformer } from "@react-three/drei";
+import { memo } from "react";
 
 /**
  * A procedural photo studio, rendered once into an environment map (no HDRI
@@ -9,8 +10,11 @@ import { Environment, Lightformer } from "@react-three/drei";
  *  - a long overhead softbox for the roof / shoulder line,
  *  - bright strips behind the car for the rim light on the silhouette,
  *  - the pale floor and walls bouncing back from below and the sides.
+ *
+ * Memoised: drei's <Environment> re-renders the whole cube (and the GPU then
+ * re-filters it) every time its children change, i.e. on every render of this.
  */
-export function StudioLights() {
+export const StudioLights = memo(function StudioLights() {
   return (
     <Environment resolution={256} frames={1}>
       <color attach="background" args={["#0d0d0d"]} />
@@ -38,4 +42,4 @@ export function StudioLights() {
       <Lightformer form="rect" intensity={0.5} color="#e6e3dd" position={[0, -3, 0]} rotation-x={-Math.PI / 2} scale={[40, 40, 1]} />
     </Environment>
   );
-}
+});
