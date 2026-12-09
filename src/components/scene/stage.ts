@@ -37,3 +37,5 @@ export const COLORS = {
 /** three.js layers used by the mask passes (outline, reflection, shadow bake) */
 export const LAYER_CAR = 1;
 export const LAYER_OUTLINE = 2;
+/** the car minus what can't show in its floor reflection while it is in one piece (the cabin, behind the body and glass) */
+export const LAYER_REFLECT = 3;
