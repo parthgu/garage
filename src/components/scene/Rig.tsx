@@ -47,6 +47,8 @@ export function Rig() {
   const goal = useRef<Pose>(explorePose(size.width, size.height));
   const tween = useRef<gsap.core.Tween | null>(null);
   const wasLineup = useRef(true);
+  /** on the way back to the lineup: where the camera set off from, and how far it is (eased, 0..1) */
+  const home = useRef<{ from: Pose; t: number } | null>(null);
 
   /** the pose of the active car's row in the lineup, as it is right now */
   const row = (w: number, h: number) =>
@@ -77,6 +79,7 @@ export function Rig() {
     const duration = reducedMotion ? 0 : toViewerOrBack ? SWOOP_SECONDS : 0.8;
 
     tween.current?.kill();
+    home.current = null;
     gsap.killTweensOf(stage, "swoop");
     Object.assign(goal.current, dest);
     if (duration === 0) {
@@ -89,17 +92,20 @@ export function Rig() {
     stage.transitioning = true;
     const ease = toViewerOrBack ? SWOOP_EASE : "power3.out";
     gsap.to(stage, { swoop, duration, ease });
-    tween.current = gsap.to(p, {
-      ...dest,
-      duration,
-      ease,
-      onUpdate: invalidate,
-      onComplete: () => {
-        stage.swoop = swoop;
-        stage.transitioning = false;
-        invalidate();
-      },
-    });
+    const done = () => {
+      home.current = null;
+      stage.swoop = swoop;
+      stage.transitioning = false;
+      invalidate();
+    };
+    // The lineup can be scrolled while the car is on its way back: aim at where its row is
+    // on every frame (see the frame loop), not where it was when it set off.
+    if (toLineup) {
+      home.current = { from: { ...p }, t: 0 };
+      tween.current = gsap.to(home.current, { t: 1, duration, ease, onUpdate: invalidate, onComplete: done });
+    } else {
+      tween.current = gsap.to(p, { ...dest, duration, ease, onUpdate: invalidate, onComplete: done });
+    }
     // size is read at transition time on purpose; resizes are handled below
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, focus, specs, active, reducedMotion, invalidate]);
@@ -239,6 +245,14 @@ export function Rig() {
         if (Math.abs(next - g[k]) > 1e-4) moving = true;
         p[k] = Math.abs(next - g[k]) > 1e-5 ? next : g[k];
       }
+    }
+
+    // on the way back: from where the camera set off to the row as it is now
+    const back = home.current;
+    if (back) {
+      const to = row(size.width, size.height);
+      to.az = back.from.az + MathUtils.euclideanModulo(to.az - back.from.az + Math.PI, Math.PI * 2) - Math.PI;
+      for (const k of POSE_KEYS) p[k] = back.from[k] + (to[k] - back.from[k]) * back.t;
     }
 
     // the user steers in the viewer, so the camera is kept out of the car and above the floor;
