@@ -8,6 +8,7 @@ Contents:
    - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
    - [The Mercedes-AMG GT3 Evo model](#the-mercedes-amg-gt3-evo-model): source, licence, provenance, pipeline
    - [The M3 GTR model](#the-m3-gtr-model): source, licence (non-commercial), provenance, pipeline
+   - [The Aventador SVJ model](#the-aventador-svj-model): source, licence (non-commercial), the "Black-Ghost" kit, provenance, pipeline
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -297,6 +298,93 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bmw-m3-gt
 Built and checked with Blender 4.5.17 LTS against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b9c5b6ac9a46ae24` / `6093b60a782f6cff`. A different revision of the upload may need the constants adjusted; unknown material names are printed as `UNKNOWN MATERIALS`.
 
 Known rough edges, all in `shell_part()` / `classify()` if they want refining: shell triangles that straddle the hood's rear edge at the cowl (which has no seam strip) leave that edge slightly stepped when the hood is lifted; the door inner frames and the rear quarter panels stay with the body; the arch-flare bolts stay with the fender/body rather than a separate flare part.
+
+---
+
+## The Aventador SVJ model
+
+|             |                                                                                                                                                      |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model       | ["Aventador SVJ Black-Ghost™️"](https://sketchfab.com/3d-models/aventador-svj-black-ghosttm-412e5ba4c1264a4fab97660ebc0695a4), published 9 June 2022 |
+| Author      | SDC PERFORMANCE™️ ([sketchfab.com/3Duae](https://sketchfab.com/3Duae); the Sketchfab API now lists the account as `Lambo_SC04`)                      |
+| Licence     | [CC-BY-NC-4.0](http://creativecommons.org/licenses/by-nc/4.0/): **non-commercial**. See the licence and provenance notes below                       |
+| Source file | glTF download: 63 meshes, 32 materials, 2 textures, 882,018 triangles, 47 MB                                                                         |
+| In the repo | `public/models/lamborghini-aventador-svj/car.glb` (**2.85 MB**, 347,180 triangles, 99 mesh nodes, no textures) + `binding.json`                      |
+| Not in repo | the raw download, which lives in the git-ignored `public/models/local/lamborghini-aventador-svj/src/`                                                |
+
+Required credit (also in the README, `docs/SOURCES.md` and the site UI, from the download's `license.txt`, title and author spelled as it spells them):
+
+> This work is based on "Aventador SVJ Black-Ghost™️" (https://sketchfab.com/3d-models/aventador-svj-black-ghosttm-412e5ba4c1264a4fab97660ebc0695a4) by SDC PERFORMANCE™️ (https://sketchfab.com/3Duae) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/). Modified: repainted, split into parts, simplified and compressed.
+
+### What this particular car is
+
+An Aventador SVJ coupé with an aftermarket-style kit the author designed and called "Black-Ghost". The site's copy and numbers describe the **stock Aventador SVJ coupé** from Lamborghini's own press material (`docs/SOURCES.md`); on screen, these parts differ from it:
+
+- a large **GT-style rear wing** on two uprights, with end plates, in place of the SVJ's ALA wing;
+- **wide carbon wheel-arch flares** front and rear, and the front fenders' tops cut with vents;
+- a **deeper front splitter** with canards at its corners, and a hexagonal mesh in the lower intakes;
+- **two round tailpipes low in the tail**, either side of a hexagonal-mesh panel, where the stock SVJ has its high-mounted pair;
+- a much **taller diffuser** with long fins that stick out below the bumper;
+- **deeper side skirts** with a purple stripe;
+- **multi-spoke aftermarket wheels** with a ring of bolts round each rim lip, and **purple calipers**;
+- a carbon front bonnet, roof and engine bonnet (on the stock car the front bonnet is aluminium; the roof is painted). The build paints the front bonnet and roof black metallic, like the rest of the site's cars, and keeps the engine bonnet carbon.
+
+There is **no engine and almost no cabin**: under the engine bonnet is a flat deck, and the cabin is a floor tub with a tunnel and the door cards. The windows are opaque black in the source, with black panels behind the windshield and front quarter windows; the build keeps those panels with their glass (`glass_*__interior`), so the empty cabin shows only when the glass is lifted in the exploded view.
+
+### Licence and provenance
+
+- **NonCommercial (NC).** CC BY-NC allows use for non-commercial purposes only, with credit. The owner has confirmed the site is non-commercial and accepted this model on that basis, as with the M4 and the M3 GTR. If the site ever stops being non-commercial, this model has to go.
+- **Provenance.** For the owner's information. The Sketchfab description says the author made it in Blender ("Blender 3.0") and reworked the colours, rims and body kit several times before naming it Black-Ghost; it names no game and credits no one else. The listing's face count (882,046) matches the download. The tags include "game", "gaming", "batman" and "batmobile", but nothing names a source. Inside the file:
+  - the body groups and materials follow one consistent English naming scheme, of the kind a game vehicle asset uses: groups `Body`, `DoorFrLeft` (holding both doors), `EngineHood`, `Headlights`, `Trunk`, `Undercarriage`, `Taillights`; materials `HdLightsLens`, `GlassRedLights`, `GlassOrangeLights`, `LightEmissiveWhite`, `intTexButtonsGlossy`, `MetalExhaustTextured`, `GLS_MR`. A cabin material (`intTexButtonsGlossy`) with almost no cabin also suggests the base car came from somewhere fuller;
+  - the paint, the carbon and the whole wheel set are named in **French** (`CARROSSERIE`, `CARBONE`, `CRBN_JANTE`, `pneu`, `plaquette_de_frein`, `visse`, `Bling_Bling_chrom`), and the kit pieces are Blender duplicates (`1.001` … `1.006`, `Circle`): that looks like the author's own work on top of the base car, with the wheels possibly from yet another asset;
+  - no game prefixes (`CSR2_`, `MI_*_Inst`, `TwiXeR_`) and no texture names pointing at a game.
+
+  So the kit looks like the uploader's work, and the base Aventador body may not be. A Creative Commons licence only covers what the uploader had the right to license. The site relies on the published licence, as it does for the other cars. Backing out is one change: delete `public/models/lamborghini-aventador-svj/car.glb` (the car's row then says the model is not in the build), or remove the car from `cars` in `src/cars/index.ts`.
+
+### What the pipeline does
+
+`scripts/build-lamborghini-aventador-svj.sh` runs two steps:
+
+1. **`scripts/blender/build_lamborghini-aventador-svj.py`** (headless Blender), written from `build_m4.py`. The download is half organised by part: the doors (with the mirrors), front bonnet, engine bonnet, headlights, taillights, tailpipes, the wheels-and-brakes set and each kit piece hang under their own group nodes; everything else is one mesh per material under `Body` (all the paint in one mesh, the carbon trim in two of 80k and 56k triangles). The script:
+   - imports the glTF and bakes every mesh to world space, which flattens the `Sketchfab_model / root / GLTF_SceneRootNode` wrappers;
+   - finds each mesh's **connected islands** and classifies each into a part from its group, its material and where it is (`classify`): a group that is already a part is mostly renamed (left/right by side, wheels and brakes by corner); the `Body` meshes are placed island by island (rear bumper and its hexagonal mesh, diffuser, wing and uprights, roof and A-pillars, the side intakes and their fins, the door cards, the mirror bases, the fender-top vents, the side marker lamps, the quarter windows);
+   - divides two islands face by face (`split_faces`): the **front clip** is one piece of bumper and both front fenders, cut into bumper (below the headlights' lower edge, and the nose between them) and fenders, with the strip along each sill going to the skirt; the **side skirts** are one piece across the car, cut at |x| = 0.75 m;
+   - assigns **role materials** (`paint`, `carbon`, `trim`, `rim`, `glass`, …), which is what makes the car black metallic, the purple calipers and sill stripes included. The carbon front bonnet and roof become `paint` (the stock SVJ paints them); the engine bonnet, wing, splitter, skirts, diffuser, flares and intakes stay `carbon`. The three untextured white badges keep their material (`keep_badge`): the shield on the nose, the emblem in the tail and the lettering on the calipers. The P ZERO sidewall texture goes black with the tyre;
+   - **decimates** (Blender's collapse decimation) the tyres to 20%, the rim-lip bolts to 10% and the brake discs to 30%. They are hundreds of small closed islands (tread blocks, bolts), which `optimize-model.mjs` hardly reduces because it locks open borders;
+   - joins everything into one node per part and material, named `<part>__<material>`, so `binding.json` needs no part map.
+2. **`scripts/optimize-model.mjs`**: the rims, calipers, taillight LED detail, the rear hexagonal mesh, the tailpipes, the side-intake fins and the hidden carbon are simplified, with `--error 0.002` (as the Mercedes uses); painted panels, glass, the wing and the lamps' housings are left alone. There are no textures to ship.
+
+|            | Source                       | Built   |
+| ---------- | ---------------------------- | ------- |
+| Triangles  | 882,018                      | 347,180 |
+| Wheels (4) | 412k                         | 81k     |
+| Brakes (4) | 76k                          | 29k     |
+| Taillights | 137k                         | 41k     |
+| File size  | 47 MB (glTF + bin + 2 JPEGs) | 2.85 MB |
+
+The binding sets **`doubleSided: true`**, as the M4's does: every source material is double-sided and the kit pieces (flares, splitter, fins) are single sheets.
+
+Parts: the usual ids where the car has the part (`bumper_front`, `hood` (the front bonnet), `fender_fl/fr`, `headlight_l/r`, `door_l/r`, `mirror_l/r`, `wheel_*`, `brake_*`, `roof`, `decklid` (the engine bonnet), `taillight_l/r`, `bumper_rear`, `diffuser`, `exhaust`, `wing`, `skirt_l/r`, `glass_windshield`, `glass_side_l/r`), plus **`intake_l/r`**: the SVJ's large side air intakes ahead of the rear wheels, with their fins. The door glass moves with the doors; `glass_side_*` are the small fixed windows ahead of and behind them. No `grille`, `gill_*`, `glass_rear` or `engine`.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/lamborghini-aventador-svj/src/
+#    (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-lamborghini-aventador-svj.sh
+#    -> public/models/lamborghini-aventador-svj/car.glb, then prints the binding check
+# 3. pnpm dev and open /lamborghini-aventador-svj
+```
+
+Built and checked with Blender 5.3.1 against the download whose `scene.gltf` / `scene.bin` SHA-256 start `5aab4e15a4848b1c` / `03024d7e94d3d37c`. Unknown material names are printed as `UNKNOWN MATERIALS`, islands no rule places as `UNCLASSIFIED`. Coordinates in the script are the model's own (metres; nose to -Y, the car's left to +X).
+
+Known rough edges, all in `classify()` / `split_faces()` if they want refining:
+
+- The bumper / fender cut is straight (a height and a width), not the real shut line, so its edges are stepped where long triangles cross it.
+- The rear quarters, the rear wheel-arch flares and the engine-bay side walls stay with the body; so does the cowl under the windshield.
+- The wheel and tyre detail is thinned hard (tyres to 20%, the rim-lip bolts to 10%): fine at viewing distance, faceted up close.
 
 ---
 
