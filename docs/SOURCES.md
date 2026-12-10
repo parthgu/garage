@@ -781,6 +781,70 @@ Car: **2018 Lamborghini Urus**, the original car as launched in December 2017 (n
 - **Exact weight.** The release gives only "< 2,200 kg" (and a weight-to-power ratio of 3.38 kg/hp); no exact figure is used.
 - **Fuel use and CO2** (12.7 l/100 km, 290 g/km under the old NEDC regulation) are in the release but left out: the cycle is obsolete and no panel needs them.
 - The release describes the headlights (LED, Y-shaped) and taillights only in words, with no figures; the lights, mirrors, skirts, the kit's wing and its diffuser are not inspectable.
+## Rolls-Royce Ghost Series II
+
+Car: **2014 Rolls-Royce Ghost Series II**, the facelift of the first-generation Ghost (2009–2020), **standard wheelbase**, with the figures Rolls-Royce published at the car's launch at the 2014 Geneva Motor Show (UK / metric, as printed). Which generation the 3D model shows, and how that was worked out, is in [`MODEL.md`](MODEL.md#the-rolls-royce-ghost-model). Rolls-Royce's old PressClub links now redirect to a newsroom that has no 2014 articles, so every link below is an archive.org copy of a Rolls-Royce document. In the code each spec carries one of the ids below (`src/cars/rolls-royce-ghost/info.ts`).
+
+### `rr-ghost-ii-kit-2014` — Rolls-Royce Motor Cars media information and technical specifications
+
+"Rolls-Royce Ghost Series II", Media Information, "4 March 2014, Geneva", with the tables "TECHNICAL SPECIFICATIONS Ghost Series II SWB" and "… EWB". A Word file linked as "Ghost Series II Press Kit" from Rolls-Royce's 2014 motor-show media site ([archived](https://web.archive.org/web/20140307104228/http://rolls-roycemotorshowmedia.com/)).
+<https://web.archive.org/web/20140308175449/http://9fb5ad09a456acaf2752-48b2fe551b826b9646be6c704758177f.r87.cf3.rackcdn.com/rolls-royce%20ghost%20series%20ii%20press%20pack.docx>
+
+| Used for             | Value                                          | Wording in the source                                                                                                                 |
+| -------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Launched 2009        |                                                | "Since its launch in 2009, Ghost has become…"                                                                                         |
+| Engine               | 6.6 L twin-turbo V12, 48 valves, direct inj.   | "the Rolls-Royce 6.6 litre twin-turbo V12" · "Engine / cylinders / valves V / 12 / 48" · "Fuel management Direct injection"           |
+| Power                | 563 bhp / 570 PS / 420 kW at 5,250 rpm         | "563bhp /570 PS(DIN)/420 kW@ 5,250 rpm"                                                                                               |
+| Torque               | 780 Nm / 575 lb ft at 1,500 rpm                | "780 Nm / 575 lb ft @ 1,500 rpm"                                                                                                      |
+| Gearbox, SAT         | 8-speed ZF; Satellite Aided Transmission, std. | "the Ghost Series II's 8-speed ZF gearbox" · "Satellite Aided Transmission comes as standard on all Ghost Series II cars."            |
+| SAT: how, and origin | GPS; holds a lower gear into a bend; Wraith    | "a technology that made its debut on Wraith in 2013" · "it will hold the lower gear to ensure maximum power is available"             |
+| Acceleration         | 0–60 mph 4.7 s (UK); 0–100 km/h 4.9 s          | "Acceleration 0 - 60 mph (UK) 4.7 sec" · "Acceleration 0 - 100 km/h 4.9 sec"                                                          |
+| Top speed            | 155 mph / 250 km/h, governed                   | "250 km/h / 155 mph (governed)"                                                                                                       |
+| Weight               | 2,360 kg (DIN)                                 | "Unladen Weight (DIN) 2360 kg / 5203 lb"                                                                                              |
+| Dimensions           | 5,399 / 1,948 / 1,550 mm; wheelbase 3,295 mm   | "Vehicle length 5399 mm" · "Vehicle width 1948 mm" · "Vehicle height (unladen) 1550 mm" · "Wheelbase 3295 mm"                         |
+| EWB wheelbase        | 3,465 mm                                       | EWB table: "Wheelbase 3465 mm"                                                                                                        |
+| Turning circle, boot | 13.4 m; 490 L                                  | "Turning circle 13.4 m / 44 ft" · "Boot Volume (DIN) 490 ltr"                                                                         |
+| Fuel, CO2            | 14.0 L/100 km combined; 327 g/km               | "Combined consumption / range 14.0 ltr/100 km / 20.2 mpg (Imp.)" · "CO2 emissions 327 g/km"                                           |
+| Grille               | likened to a jet intake                        | "its subtle curvature more akin to a jet air-intake than traditional pantheon facia"                                                  |
+| Proportions          | long bonnet, short overhang                    | "elevated prow, large uninterrupted surfaces, long bonnet and short overhang"                                                         |
+| Bonnet               | wake channel, new                              | "A tapered 'wake channel' on the bonnet, emanating from the Spirit of Ecstasy's wings, evokes the sight of a jet's vapour trail"      |
+| Brake cooling        | chrome inserts in the front intakes            | "chrome inserts to the front air intakes, which now feed more air cooling to the front brakes"                                        |
+| Wheels               | 19 in standard, 21 in forged optional          | "new optional 21" forged wheels and standard 19" wheels"                                                                              |
+| Headlights           | LED, adaptive reflectors                       | "Electronically controlled reflectors move in the direction of travel in response to steering-wheel turns"                            |
+| High beam            | glare-free, replaces automatic dipping         | "automatic dipping of full-beam headlights has been replaced with revolutionary new glare-free technology"                            |
+| Suspension           | Dynamic Driving Package; rear axle bearings    | "Re-designed front and rear struts married to new steering gear and adjusted dampers" · "new rear hydraulic axle bearings"            |
+| Coach doors          |                                                | "On opening the car's coach doors…"                                                                                                   |
+| Seats                | thigh supports; lounge seats                   | "Electronically adjustable thigh supports for front seat passengers" · "In 'lounge seat' configuration, the seats are gently angled…" |
+| Rotary controller    | Spirit of Ecstasy under glass                  | "depicted below the crystal glass surface of the new rotary controller"                                                               |
+
+### `rr-ghost-ii-geneva-2014` — Rolls-Royce Motor Cars PressClub release
+
+"Rolls-Royce Motor Cars unveils Ghost Series II to the world at 2014 Geneva Motor Show", PressClub article T0170466EN, 4 March 2014.
+<https://web.archive.org/web/20190818173948/https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0170466EN/rolls-royce-motor-cars-unveils-ghost-series-ii-to-the-world-at-2014-geneva-motor-show>
+
+| Used for   | Value                  | Wording in the source                                            |
+| ---------- | ---------------------- | ---------------------------------------------------------------- |
+| Headlights | LED, framed by the DRL | "Re-sculpted LED headlights encircled by daytime running lights" |
+
+### `rr-ghost-page-2016` — rolls-roycemotorcars.com Ghost model page
+
+"Ghost", rolls-roycemotorcars.com (en-GB), archived 13 January 2016 (the Series II era).
+<https://web.archive.org/web/20160113042318/https://www.rolls-roycemotorcars.com/en-GB/ghost.html>
+
+| Used for          | Value                     | Wording in the source                                                                                       |
+| ----------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Air suspension    |                           | "the intelligent air suspension system detects the slightest of movements and automatically adjusts itself" |
+| Spirit of Ecstasy | tilted 7° further forward | "tilted seven degrees further forward"                                                                      |
+
+The quotes from this page and from the PressClub release were read in their archive.org copies on 9 December 2026.
+
+### Ghost Series II: not published — deliberately left out
+
+- **0–62 mph:** the 2016 model page gives 0–62 mph in 4.9 seconds with the footnote "5.1 seconds in North America"; the site uses the press kit's UK 0–60 mph (4.7 s) and 0–100 km/h (4.9 s), and no US figures (Rolls-Royce's New York release for the car gives none).
+- **Displacement in cc, suspension layout (wishbones / links), brake disc sizes and tyre sizes:** not in any Rolls-Royce Series II document found. Third-party tables for the 2009 car have them; they are not used.
+- **The EWB car's imperial conversions** in the press kit are inconsistent with its millimetres; only the SWB car's figures, and the EWB wheelbase in millimetres, are used.
+- **Rear lights, tailpipes, the roof and sunroof, and whether the Spirit of Ecstasy retracts:** no Series II source describes them, so the tail lights, exhaust and roof are not inspectable.
+- **Anything about the 3D model's own wheels, brakes or engine**: they are not the real car's (see `docs/MODEL.md`), so the panels describe the real car, not the mesh.
 
 ## Assets
 
@@ -826,6 +890,9 @@ This work is based on "2026 Bugatti Tourbillon" (https://sketchfab.com/3d-models
 This work is based on "Urus Absolut™️" (https://sketchfab.com/3d-models/urus-absoluttm-914bbca2f7f54783a00062a695bae0ea) by SDC PERFORMANCE™️ (https://sketchfab.com/3Duae) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/).
 
 **Modified:** repainted (paint and the carbon kit to the site's black finishes, wheels and brakes to black; the uploader's logos and plates, the "Lamborghini" tailgate lettering and the amber indicators kept with their original materials), the studio ground plane removed, split into separately named parts, simplified (wheels and brakes decimated) and compressed. **Non-commercial licence**; the model is a Lamborghini Urus with the uploader's own "Absolut" tuning kit, while the site's copy describes the stock 2018 Urus — see [`MODEL.md`](MODEL.md#the-lamborghini-urus-model). The pipeline is `scripts/build-lamborghini-urus.sh`.
+This work is based on "Rolls-Royce Ghost" (https://sketchfab.com/3d-models/rolls-royce-ghost-4a590f4afa094fa8b407a14db77a63a8) by Black Snow (https://sketchfab.com/BlackSnow02) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+**Modified:** repainted (the two-tone paint, wheels, brakes and trim to the site's black finish; the Rolls-Royce badges on the grille, boot lid, indicator repeaters and engine cover kept), split into separately named parts (the roof cut out of the body shell), duplicate variant meshes and invisible decals removed, simplified (the cabin and the lower grille mesh decimated) and compressed. The pipeline is `scripts/build-rolls-royce-ghost.sh`; see [`MODEL.md`](MODEL.md#the-rolls-royce-ghost-model), including a note on the model's likely origin as a BeamNG.drive mod.
 
 ### Other assets
 
