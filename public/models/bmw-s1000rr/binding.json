@@ -1,0 +1,19 @@
+{
+  "name": "BMW S 1000 RR (K67) - \"BMW S1000RR 2019\" by VTX, CC-BY-NC-SA-4.0, modified",
+  "file": "car.glb",
+  "forward": "-z",
+  "defaultRole": "trim",
+  "materials": {
+    "keep_*": "keep"
+  },
+  "doubleSided": true,
+  "credit": {
+    "title": "BMW S1000RR 2019",
+    "author": "VTX",
+    "license": "CC-BY-NC-SA-4.0",
+    "url": "https://sketchfab.com/3d-models/bmw-s1000rr-2019-f842e86791ae4820aa7d45f76ecc94dc",
+    "authorUrl": "https://sketchfab.com/VTX_car",
+    "licenseUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "changes": "modified: repainted, add-on parts removed, split into parts, simplified and compressed; this adaptation is also CC-BY-NC-SA-4.0"
+  }
+}
