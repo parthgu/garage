@@ -173,9 +173,10 @@ async function checkModel(car: CarManifest) {
   if (glb.startsWith("public/models/local/"))
     warn(`${glb} is in the git-ignored local folder: the deployed site will say the model is unavailable`);
   if (!existsSync(path.join(root, glb))) return fail(`${glb} is missing - build it (scripts/build-${car.slug}.sh)`);
-  const mb = statSync(path.join(root, glb)).size / 1e6;
+  // binary megabytes, as docs/MODEL.md and optimize-model.mjs count them
+  const mb = statSync(path.join(root, glb)).size / 2 ** 20;
   if (mb > MAX_MB) fail(`${glb} is ${mb.toFixed(2)} MB (budget ${MAX_MB} MB)`);
-  else if (mb > WARN_MB) warn(`${glb} is ${mb.toFixed(2)} MB (the other cars are 1-2.4 MB)`);
+  else if (mb > WARN_MB) warn(`${glb} is ${mb.toFixed(2)} MB (the other cars are 1-2.9 MB)`);
   else ok(`${glb}: ${mb.toFixed(2)} MB`);
   check(
     existsSync(path.join(root, `scripts/build-${car.slug}.sh`)),
