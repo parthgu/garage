@@ -8,6 +8,7 @@ Contents:
    - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
    - [The Mercedes-AMG GT3 Evo model](#the-mercedes-amg-gt3-evo-model): source, licence, provenance, pipeline
    - [The M3 GTR model](#the-m3-gtr-model): source, licence (non-commercial), provenance, pipeline
+   - [The Lamborghini Urus model](#the-lamborghini-urus-model): source, licence (non-commercial), the tuning kit, provenance, pipeline
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -297,6 +298,89 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bmw-m3-gt
 Built and checked with Blender 4.5.17 LTS against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b9c5b6ac9a46ae24` / `6093b60a782f6cff`. A different revision of the upload may need the constants adjusted; unknown material names are printed as `UNKNOWN MATERIALS`.
 
 Known rough edges, all in `shell_part()` / `classify()` if they want refining: shell triangles that straddle the hood's rear edge at the cowl (which has no seam strip) leave that edge slightly stepped when the hood is lifted; the door inner frames and the rear quarter panels stay with the body; the arch-flare bolts stay with the fender/body rather than a separate flare part.
+
+---
+
+## The Lamborghini Urus model
+
+|             |                                                                                                                                |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Model       | ["Urus Absolut™️"](https://sketchfab.com/3d-models/urus-absoluttm-914bbca2f7f54783a00062a695bae0ea), uploaded 17 Jan 2022      |
+| Author      | SDC PERFORMANCE™️ ([sketchfab.com/3Duae](https://sketchfab.com/3Duae), per `license.txt`; the account is now `Lambo_SC04`)     |
+| Licence     | [CC-BY-NC-4.0](http://creativecommons.org/licenses/by-nc/4.0/): **non-commercial**. See the licence and provenance notes below |
+| Source file | glTF download: 99 meshes, 36 materials, 5 textures, 1,257,465 triangles, 59 MB                                                 |
+| In the repo | `public/models/lamborghini-urus/car.glb` (**2.25 MB**, 239,685 triangles, 101 mesh nodes, 2 textures) + `binding.json`         |
+| Not in repo | the raw download, which lives in the git-ignored `public/models/local/lamborghini-urus/source/`                                |
+
+Required credit (also in the README, `docs/SOURCES.md` and the site UI), copied from the download's `license.txt`, title and author name included as written there:
+
+> This work is based on "Urus Absolut™️" (https://sketchfab.com/3d-models/urus-absoluttm-914bbca2f7f54783a00062a695bae0ea) by SDC PERFORMANCE™️ (https://sketchfab.com/3Duae) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/). Modified: repainted, split into parts, simplified and compressed.
+
+### What this particular car is
+
+A **first-generation Lamborghini Urus** (2018 on) wearing the uploader's own tuning kit, which the listing calls "Absolut": "a carbon kit", "22p rim" and a claimed "900hp". The site's copy describes the **stock 2018 Urus** from Lamborghini's launch press release (`docs/SOURCES.md`).
+
+Why the 2018 car and not a later variant: the stock parts of the body are the original car's. The bonnet has the raised centre and the diagonal creases of the 2018 car, with no vents (the Urus Performante's carbon bonnet has them), the headlights and taillights are the original Y-shaped lamps (the 2024 Urus SE has new ones), and the glasshouse, doors and hexagonal arches match. The bumpers, which are what tell the Urus S and Performante apart from the original, are replaced by the kit, so they cannot decide it; but the upload (January 2022) predates both, which were shown in the second half of 2022. Measured off the model, the wheelbase is 2.92 model units for 4.94 units of length, the 2018 car's 3,003 / 5,112 mm within 2%.
+
+What differs from the stock car:
+
+- a large carbon rear wing on uprights above the tailgate;
+- a carbon front splitter, canards and carbon blades in the intakes;
+- carbon wheel-arch flares at all four corners, and vents behind the front wheels;
+- carbon side skirts;
+- a carbon rear diffuser with six large fins, and a mesh panel above it;
+- a carbon bonnet (the stock shape), a carbon roof panel and carbon mirror caps, roof rails and door handles;
+- aftermarket wheels with drilled discs, a generic Pirelli P Zero sidewall texture (marked 255/35 R20, not a Urus size) and the uploader's logo on the centre caps;
+- the uploader's logo where the Lamborghini shield sits on the nose and on both C-pillars, and "SDC PERFORMANCE DUBAI" plates. There is **no Lamborghini badge** on the model; the only Lamborghini mark is the lettering across the tailgate.
+
+The logos and plates are kept like any other artwork (`bumper_front__keep_badge`, `body__keep_badge`, `*__keep_plate`), as the M4's "KNITRO BUILDS" plate is; drop them in `classify()` if unwanted. There is no interior: the glass is backed by black panels (`body__interior`).
+
+### Licence and provenance
+
+- **NonCommercial (NC).** CC BY-NC allows use for non-commercial purposes only, with credit. The owner accepted this model on that basis, as with the M4 and the M3 GTR. If the site ever stops being non-commercial, this model has to go first.
+- **Author link.** `license.txt` links the author as `sketchfab.com/3Duae`. The Sketchfab API now gives the uploader's username as `Lambo_SC04` (display name still "SDC PERFORMANCE™️"), so the account was renamed; the credit keeps the `license.txt` wording, as the licence asks.
+- **Provenance.** For the owner's information. No game tells: no `CSR2_`, `MI_*_Inst`, `TwiXeR_`-style names, and the description names no game (its tags include "game" and "low poly" among 35 search tags, apparently for search). The description says the model was made in Blender 3.0 by SDC, and the kit, the wheels and the uploader's logos are named in French (`Sous`, `plaquette de frein`, `visse`, `CRBN JANTE`, `Vitres`, `Fond`), consistent with that. The base body, though, sits under its own `Chassis / Lamborghini_Urus_1` hierarchy with objects named by paint colour (`yellow`, `gloss_black_00x`, `matt_black`, `silver_00x`, `lights_0xx`, `glass_00x`), a different naming style from the kit, so the stock Urus body may come from another source that the listing does not credit. Nothing found identifies it. The site relies on the published licence, as it does for the other cars. Backing out is one change: delete `public/models/lamborghini-urus/car.glb`, or remove the car from `cars` in `src/cars/index.ts`.
+
+### What the pipeline does
+
+`scripts/build-lamborghini-urus.sh` runs two steps:
+
+1. **`scripts/blender/build_lamborghini-urus.py`** (headless Blender), copied from the M3 GTR script. Sketchfab exported one node per Blender object and material, so the node name says which object a piece came from (`yellow` = the painted shell, `gloss_black_004` = the skirts, `<Wheel.001` = the front axle's wheels and brakes) and the material what it is. The paint material (`Material`) is shared with the rim spokes and some trim, so the **node** decides, not the material. Most panels are already separate islands of the painted shell: front bumper, both front fenders, all four doors, the tailgate panels. The script:
+   - imports the glTF, bakes every mesh to world space (flattening the Sketchfab wrappers) and drops the studio prop (a transparent ground plane carrying the uploader's logo);
+   - classifies every connected island by node, material and position (`classify`), splitting left/right and front/rear: four doors, each with its handle, belt-line trim and window; mirrors with their caps, bases and indicators; the taillights split at the tailgate edge (the inner halves go with `decklid`); wheels vs brakes by how far outboard they sit (the caliper is inboard of the spokes);
+   - gives every piece a role material: paint, the kit's carbon (`carbon`), black trim, glass, the lamp roles. Kept with their original materials (`keep_*`): the uploader's logos, the two plates, the tailgate's "Lamborghini" lettering and the amber indicators;
+   - **decimates the wheels and brakes** (Blender's collapse decimation; custom normals dropped and rebuilt from a 35° sharp-edge angle). They are 1.15M of the 1.26M source triangles: each rim spoke is ~20k triangles and each tyre ~116k, as thousands of small separate islands (every tread block is its own mesh). `optimize-model.mjs` locks island borders, so it could only take a rim from 142k to ~25k; the decimation takes it to 14k (tyres 9k, discs 4k);
+   - joins everything into one node per part and material, named `<part>__<material>`, so `binding.json` has no part map.
+2. **`scripts/optimize-model.mjs`**: trims the honeycomb grille mesh (777 small islands, so it stays at ~38k), the diffuser fins, the tailgate lettering and the blackout panels; leaves the painted panels, carbon kit, glass and lamps alone. Textures (the logo and the plate) go to 512px WebP; geometry is Meshopt-compressed.
+
+|           | Source                     | Shipped |
+| --------- | -------------------------- | ------- |
+| Triangles | 1,257,465                  | 239,685 |
+| Wheels    | 1,034k                     | 94k     |
+| Brakes    | 98k                        | 28k     |
+| Grille    | 39k                        | 38k     |
+| The rest  | 87k                        | 79k     |
+| File size | 59 MB (glTF + bin + JPEGs) | 2.25 MB |
+
+Every source material is double-sided and the kit's flares and blades are single sheets, so the binding sets **`doubleSided: true`** rather than the script adding back faces.
+
+Parts: the usual ids where the car has the part, plus **four doors** (`door_fl`, `door_fr`, `door_rl`, `door_rr`) and the kit's `skirt_l` / `skirt_r`, `diffuser` and `wing` (not inspectable: they are the kit's, and the copy describes the stock car). `decklid` is the tailgate, with its spoiler, the band between the taillights and the inner taillight halves. There are no `glass_side_*` parts: the door glass moves with its door, the fixed quarter glass stays with the body.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/lamborghini-urus/source/
+#    (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-lamborghini-urus.sh
+#    -> public/models/lamborghini-urus/car.glb, then prints the binding check
+# 3. pnpm dev and open /lamborghini-urus
+```
+
+Built and checked with Blender 5.3.1 (the script also uses only APIs present in 4.2+). Unknown material names are printed as `UNKNOWN MATERIALS`, unplaced islands as `UNCLASSIFIED`.
+
+Known rough edges, all in `classify()`: the chrome window surround runs across both doors in one piece, so it stays with the body when the doors open; the rear quarter panels, rear arch flares and B-pillar trim are part of the body; the roof spoiler exists twice in the source (a painted and a carbon copy in the same place), and both are kept; the grille part is the whole honeycomb mesh, which also fills both side intakes.
 
 ---
 
