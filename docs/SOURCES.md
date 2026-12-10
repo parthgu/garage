@@ -401,6 +401,7 @@ Car: **McLaren Senna** (2018 on), the road car of McLaren's Ultimate Series, not
 - **Two figures in the US press kit that are evidently misprints**: each rear light unit "weighing only 2.2 inches" and the body panels together weighing "less than .03lbs". Neither is used; the taillight panel gives only the kit's "half the weight" comparison.
 - **Price** ($958,966 in the US kit): not a spec, left out.
 - **The 3D model's own hardware**: its brakes are a borrowed generic set and the right door has the optional glazed lower panel while the left does not (see `docs/MODEL.md`); the panels describe the real car, not the mesh.
+
 ## Ferrari LaFerrari
 
 Car: **Ferrari LaFerrari** (2013), the limited-series hybrid coupé, not the later Aperta. In the code each spec carries one of the ids below (`src/cars/ferrari-laferrari/info.ts`). Figures are **as Ferrari printed them**: metric, with power in CV. Ferrari's Media Centre copy of the launch release is behind a login, so the release is cited from PR Newswire, where Ferrari issued it ("News provided by Ferrari").
@@ -490,6 +491,7 @@ Car: **Ferrari LaFerrari** (2013), the limited-series hybrid coupé, not the lat
 - **Bore and stroke:** the 2013 release prints "94 x 752 mm" (a typo for the 94 x 75.2 mm on the current page); left out.
 - **Chassis code:** the "F150" project code does not appear in these Ferrari documents, so the site does not use it.
 - **Lights, mirrors, tailpipes, roof:** no Ferrari source describes them, so those parts are not inspectable. The roof opens the chassis copy (the tub's carbon fibre), not a roof-specific claim.
+
 ## Lamborghini Aventador SVJ
 
 Car: **Lamborghini Aventador SVJ coupé** (launched August 2018; the 2019 model year), the stock car, not the modified "Black-Ghost" build the 3D model shows (see [`MODEL.md`](MODEL.md#the-aventador-svj-model)). In the code each spec carries one of the ids below (`src/cars/lamborghini-aventador-svj/info.ts`). Figures are **metric, as Lamborghini published them**. Lamborghini's English press releases give power in hp, its model page in CV (metric horsepower); the site uses the press release's "770 hp" and notes the CV figure.
@@ -553,6 +555,7 @@ Car: **Lamborghini Aventador SVJ coupé** (launched August 2018; the 2019 model 
 - **The date the Nordschleife lap was driven**: the record release (26 July 2018) gives none.
 - **Price**: not used.
 - No Lamborghini source describes the SVJ's headlights, taillights or roof, so those parts are not inspectable.
+
 ## Pagani Utopia
 
 Car: **Pagani Utopia coupé** (2023 on), the car Pagani revealed on 12 September 2022, in its standard specification. In the code each spec carries one of the ids below (`src/cars/pagani-utopia/info.ts`). Figures are as Pagani printed them: metric first, power as "HP" (metric horsepower) with bhp and kW alongside. Pagani's own pages and PDFs were read on 9 December 2026; the PDFs' text was copied out of a browser, so a few longer quotes are joined from fragments and abridged with "…".
@@ -648,6 +651,7 @@ Pagani's Utopia Roadster specification sheet (July 2024; see `pagani-roadster-20
 - **Drive layout, weight distribution, downforce, fuel tank, fuel economy and CO₂, price:** not found in Pagani's material. (Car and Driver lists an MSRP of $2,190,000 and estimated fuel economy; not used.)
 - **Door type in Pagani's own words:** Pagani's material does not name it; "butterfly" is Car and Driver's.
 - The Roadster's figures (its dimensions, the P Zero Winter tyre) are not mixed in, except the top speed used as the basis of the estimate.
+
 ## Bugatti Tourbillon
 
 Car: **Bugatti Tourbillon**, unveiled on 20 June 2024, customer deliveries from 2026. In the code each spec carries one of the ids below (`src/cars/bugatti-tourbillon/info.ts`). Figures are **as Bugatti printed them**: metric first, power in hp. Bugatti gives no 0–60 mph time, so the headline acceleration is 0–100 km/h. The launch release has no performance or dimension figures; those come from the model page's specification table.
@@ -731,6 +735,7 @@ Car: **Bugatti Tourbillon**, unveiled on 20 June 2024, customer deliveries from 
 - **Battery capacity:** the launch release says 25 kWh, the model page 24.8 kWh gross, and an October 2024 platform release 24 kWh; the site shows the model page's figure.
 - **Mirrors, hood, exhaust:** no Bugatti source describes them, so those parts are not inspectable.
 - **Instrument cluster** (more than 600 parts, 700 g): in the launch release, but the 3D model's cabin is scenery only, so it is not used.
+
 ## Lamborghini Urus
 
 Car: **2018 Lamborghini Urus**, the original car as launched in December 2017 (not the later Urus S, Performante or SE). In the code each spec carries the id below (`src/cars/lamborghini-urus/info.ts`). Units are as Lamborghini printed them in the English release: hp (with kW), Nm, km/h, mm.
@@ -781,6 +786,7 @@ Car: **2018 Lamborghini Urus**, the original car as launched in December 2017 (n
 - **Exact weight.** The release gives only "< 2,200 kg" (and a weight-to-power ratio of 3.38 kg/hp); no exact figure is used.
 - **Fuel use and CO2** (12.7 l/100 km, 290 g/km under the old NEDC regulation) are in the release but left out: the cycle is obsolete and no panel needs them.
 - The release describes the headlights (LED, Y-shaped) and taillights only in words, with no figures; the lights, mirrors, skirts, the kit's wing and its diffuser are not inspectable.
+
 ## Rolls-Royce Ghost Series II
 
 Car: **2014 Rolls-Royce Ghost Series II**, the facelift of the first-generation Ghost (2009–2020), **standard wheelbase**, with the figures Rolls-Royce published at the car's launch at the 2014 Geneva Motor Show (UK / metric, as printed). Which generation the 3D model shows, and how that was worked out, is in [`MODEL.md`](MODEL.md#the-rolls-royce-ghost-model). Rolls-Royce's old PressClub links now redirect to a newsroom that has no 2014 articles, so every link below is an archive.org copy of a Rolls-Royce document. In the code each spec carries one of the ids below (`src/cars/rolls-royce-ghost/info.ts`).
@@ -871,6 +877,7 @@ This work is based on "BMW M3 GTR E46 Street ACschnitzer BlackEdition" (https://
 **McLaren Senna.** This work is based on "McLaren Senna Free" (https://sketchfab.com/3d-models/mclaren-senna-free-ea3e43a6eb004853a87fe9c58422eb96) by Black Snow (https://sketchfab.com/BlackSnow02) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
 
 **Modified:** repainted (the blue paint, carbon, wheels, trim and red calipers to the site's black finish; the McLaren badges and the McLaren and SENNA lettering kept), split into separately named parts, duplicate variant meshes removed, simplified and compressed. The pipeline is `scripts/build-mclaren-senna.sh`; see [`MODEL.md`](MODEL.md#the-mclaren-senna-model), including a note on the model's likely driving-sim mod origin.
+
 **Ferrari LaFerrari.** This work is based on "Ferrari Laferrari | www.vecarz.com" (https://sketchfab.com/3d-models/ferrari-laferrari-wwwvecarzcom-979f7085012e4d6399f38de3f9c39012) by vecarz (https://sketchfab.com/heynic) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 vecarz credits "2013 Ferrari laferrari" (https://sketchfab.com/3d-models/2013-ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48) by XENVOR creations (srineshchethiya) (https://sketchfab.com/srineshchethiya), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
@@ -878,18 +885,23 @@ vecarz credits "2013 Ferrari laferrari" (https://sketchfab.com/3d-models/2013-fe
 **Modified:** repainted (paint to black metallic, the carbon, wheel and brake hardware to the site's own materials; the badges and lettering, the wheel centre caps and the cabin's sticker sheet kept with their original textures), split into separately named parts, simplified and compressed. The pipeline is `scripts/build-ferrari-laferrari.sh`; see [`MODEL.md`](MODEL.md#the-laferrari-model), which also has a provenance note.
 
 **Licence of the modified model:** `public/models/ferrari-laferrari/car.glb` is an adaptation of a CC-BY-NC-SA-4.0 work, so it is licensed under [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) as well: non-commercial use only, and adaptations of it must carry the same licence. This applies to the model file only, not to the site's code.
+
 This work is based on "Aventador SVJ Black-Ghost™️" (https://sketchfab.com/3d-models/aventador-svj-black-ghosttm-412e5ba4c1264a4fab97660ebc0695a4) by SDC PERFORMANCE™️ (https://sketchfab.com/3Duae) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/).
 
 **Modified:** repainted (paint, the carbon bonnet and roof to black metallic, the purple calipers and sill stripes and all wheel hardware to black; the badges kept with their original materials), split into separately named parts, simplified (tyres, rims, brakes, taillights and the rear mesh thinned) and compressed. **Non-commercial licence**; see the licence and provenance notes in [`MODEL.md`](MODEL.md#the-aventador-svj-model). The pipeline is `scripts/build-lamborghini-aventador-svj.sh`.
+
 This work is based on "Pagani Utopia 2023" (https://sketchfab.com/3d-models/pagani-utopia-2023-a8a0264c80714a21b6f3e2ab4b538b0b) by DFLEX (https://sketchfab.com/DFLEX) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
 
 **Modified:** repainted (paint, trim, wheels and brakes to the site's black roles; the Pagani badges, the rear plate, the lamp reflectors and the engine keep their original colour textures, with their extra maps dropped), the dashboard's instrument-cluster photo replaced by the plain interior material, split into separately named parts, simplified and compressed. The file's internal names follow the _CSR Racing 2_ car-asset scheme — see the provenance note in [`MODEL.md`](MODEL.md#the-pagani-utopia-model). The pipeline is `scripts/build-pagani-utopia.sh`.
+
 This work is based on "2026 Bugatti Tourbillon" (https://sketchfab.com/3d-models/2026-bugatti-tourbillon-4f63f5a74611477989cefd9861b9784a) by Ddiaz Design (https://sketchfab.com/ddiaz-design) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 **Modified:** repainted (the blue and dark paint, carbon, wheels and trim to the site's black finish; the badges, the rear plate, the headlamp internals, the caliper badges and the engine textures kept), the inner layer of the glass and a stray helper mesh removed, split into separately named parts, simplified and compressed. The modified model, `public/models/bugatti-tourbillon/car.glb`, is licensed under [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) as well (ShareAlike): non-commercial use only, and adaptations of it must carry the same licence. The pipeline is `scripts/build-bugatti-tourbillon.sh`; see [`MODEL.md`](MODEL.md#the-bugatti-tourbillon-model), including a note on the model's likely game origin.
+
 This work is based on "Urus Absolut™️" (https://sketchfab.com/3d-models/urus-absoluttm-914bbca2f7f54783a00062a695bae0ea) by SDC PERFORMANCE™️ (https://sketchfab.com/3Duae) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/).
 
 **Modified:** repainted (paint and the carbon kit to the site's black finishes, wheels and brakes to black; the uploader's logos and plates, the "Lamborghini" tailgate lettering and the amber indicators kept with their original materials), the studio ground plane removed, split into separately named parts, simplified (wheels and brakes decimated) and compressed. **Non-commercial licence**; the model is a Lamborghini Urus with the uploader's own "Absolut" tuning kit, while the site's copy describes the stock 2018 Urus — see [`MODEL.md`](MODEL.md#the-lamborghini-urus-model). The pipeline is `scripts/build-lamborghini-urus.sh`.
+
 This work is based on "Rolls-Royce Ghost" (https://sketchfab.com/3d-models/rolls-royce-ghost-4a590f4afa094fa8b407a14db77a63a8) by Black Snow (https://sketchfab.com/BlackSnow02) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
 
 **Modified:** repainted (the two-tone paint, wheels, brakes and trim to the site's black finish; the Rolls-Royce badges on the grille, boot lid, indicator repeaters and engine cover kept), split into separately named parts (the roof cut out of the body shell), duplicate variant meshes and invisible decals removed, simplified (the cabin and the lower grille mesh decimated) and compressed. The pipeline is `scripts/build-rolls-royce-ghost.sh`; see [`MODEL.md`](MODEL.md#the-rolls-royce-ghost-model), including a note on the model's likely origin as a BeamNG.drive mod.

@@ -368,6 +368,23 @@ So, as with the Porsche, it is likely the uploader could not actually grant CC-B
 The binding sets **`doubleSided: true`**: every source material is double-sided and many panels (fender liners, aero blades, the deck's louvres) are single sheets, which would otherwise be see-through from behind.
 
 Parts that differ from the Porsche: new **`fender_rl` / `fender_rr`** (the rear fenders with the side intakes, which are separate panels on this car), **`taillight_l` / `taillight_r`** (two blades rather than a full-width strip) and **`glass_rear`** (the clear engine cover over the plenum, behind the cabin); no `radiator` and no `glass_side_*` (the door glass moves with the dihedral doors). `decklid` is the whole rear clamshell, `engine` the V8, turbos, intercoolers and gearbox behind the cabin, and the headlights leave with the front bumper.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to public/models/local/mclaren-senna/src/  (scene.gltf, scene.bin, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-mclaren-senna.sh
+#    -> public/models/mclaren-senna/car.glb, then prints the binding check
+```
+
+Built and checked with **Blender 5.3.1** against the download whose `scene.gltf` / `scene.bin` SHA-256 start `76206d529fbab440` / `eb27c0da113e0439`. It was not run on 4.x. The one change from the Porsche template for 5.x is that the role materials no longer set `Material.use_nodes = False` (deprecated in 5.x); nothing else in the template needed changing.
+
+Known rough edges: the island rules in `split_island()` are boxes in the model's own coordinates, so a different revision of the upload may need them adjusted; the door inner frames, sills and A-pillars stay with the body (they are one island with the roof frame), so only the door skins, glass and cards move; the rear-wheelhouse liners and the frunk tub stay in `body`; the gear-indicator quads were dropped, so the dash shows no gear.
+
+---
+
 ## The LaFerrari model
 
 |             |                                                                                                                                                                                             |
@@ -427,6 +444,24 @@ For the owner's information, as for the other cars.
 | File size  | 26 MB (glTF + bin + 4 textures) | 2.45 MB |
 
 The binding sets **`doubleSided: true`**: 84 of the 85 source materials are double-sided (all but the paint), and some trim and aero pieces are single sheets.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/ferrari-laferrari/source/
+#    (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-ferrari-laferrari.sh
+#    -> public/models/ferrari-laferrari/car.glb, then prints the binding check
+```
+
+Built and checked with **Blender 5.3.1** (the script also only uses APIs that exist in 4.2+; `Material.use_nodes` prints a deprecation warning in 5.x and is harmless). `UNCLASSIFIED` lists ~46 faces of paint slivers at the roof edges and ~280 faces of badge artwork (side-intake badges, an underbody stripe) that are left in `body` on purpose.
+
+Known rough edges, all in `classify()` / `part_at()` if they want refining: the rear fenders and the deck around the engine cover are one piece with the body, so only the glass engine cover lifts off; the doors take the sills below them (one island in the source); the engine is only a cover; the spoiler is the top surface of the tail between the lamps, split from the rear bumper along a UV seam.
+
+---
+
 ## The Aventador SVJ model
 
 |             |                                                                                                                                                      |
@@ -491,6 +526,29 @@ There is **no engine and almost no cabin**: under the engine bonnet is a flat de
 The binding sets **`doubleSided: true`**, as the M4's does: every source material is double-sided and the kit pieces (flares, splitter, fins) are single sheets.
 
 Parts: the usual ids where the car has the part (`bumper_front`, `hood` (the front bonnet), `fender_fl/fr`, `headlight_l/r`, `door_l/r`, `mirror_l/r`, `wheel_*`, `brake_*`, `roof`, `decklid` (the engine bonnet), `taillight_l/r`, `bumper_rear`, `diffuser`, `exhaust`, `wing`, `skirt_l/r`, `glass_windshield`, `glass_side_l/r`), plus **`intake_l/r`**: the SVJ's large side air intakes ahead of the rear wheels, with their fins. The door glass moves with the doors; `glass_side_*` are the small fixed windows ahead of and behind them. No `grille`, `gill_*`, `glass_rear` or `engine`.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/lamborghini-aventador-svj/src/
+#    (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-lamborghini-aventador-svj.sh
+#    -> public/models/lamborghini-aventador-svj/car.glb, then prints the binding check
+# 3. pnpm dev and open /lamborghini-aventador-svj
+```
+
+Built and checked with Blender 5.3.1 against the download whose `scene.gltf` / `scene.bin` SHA-256 start `5aab4e15a4848b1c` / `03024d7e94d3d37c`. Unknown material names are printed as `UNKNOWN MATERIALS`, islands no rule places as `UNCLASSIFIED`. Coordinates in the script are the model's own (metres; nose to -Y, the car's left to +X).
+
+Known rough edges, all in `classify()` / `split_faces()` if they want refining:
+
+- The bumper / fender cut is straight (a height and a width), not the real shut line, so its edges are stepped where long triangles cross it.
+- The rear quarters, the rear wheel-arch flares and the engine-bay side walls stay with the body; so does the cowl under the windshield.
+- The wheel and tyre detail is thinned hard (tyres to 20%, the rim-lip bolts to 10%): fine at viewing distance, faceted up close.
+
+---
+
 ## The Pagani Utopia model
 
 |                 |                                                                                                                                                |
@@ -545,6 +603,32 @@ A CC-BY label only covers what the uploader had the right to license, so it is l
 The binding sets **`doubleSided: true`**, as for the M4: the CSR2 materials are authored double-sided and some pieces are single sheets.
 
 Parts: `hood` is the front clamshell (bonnet, front fenders and nose) and `decklid` the rear clamshell (engine cover and rear fenders); there is no separate `fender_*`, `grille` or `gill_*`. `wing` is the pair of active flaps in the tail, `engine` the V12 under the rear clamshell. The door windows move with the doors (no `glass_side_*`).
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/pagani-utopia/source/
+#    (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-pagani-utopia.sh
+#    -> public/models/pagani-utopia/car.glb, then prints the binding check
+# 3. pnpm dev and open /pagani-utopia
+```
+
+Built and checked with **Blender 5.3.1** against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b52a80d0ba2468c0` / `2219f6bf7a9a9306`. The script classifies by source mesh name (`Object_25`, `Object_453`, …), so a different revision of the upload may need those adjusted; unknown material names are printed as `UNKNOWN MATERIALS`, and islands that nothing claims as `UNCLASSIFIED`.
+
+Known rough edges, all in `classify()` / `split_faces()` if they want refining:
+
+- The **roof** is a straight horizontal cut out of the shell (`ROOF_Z`, `ROOF_Y`), not a real shut line; on the real car it is part of the tub.
+- **`engine`** takes everything of the engine material within about a metre of the centreline behind the cabin, so the tubular subframe struts and some rear suspension links rise with the V12.
+- The small lamps low in the nose stay with the front clamshell (`hood`), not with the headlights; the side marker lamps follow the clamshells by position.
+- The active-aero actuators under the rear flaps and the clamshell hinges stay in `body` / `decklid`; only the flap skins are `wing`.
+- `bumper_front` is the lower nose and splitter plus the central intake ducting behind them, so at full explode it carries a fair amount of black hardware.
+- The door windows move with the doors; there are no `glass_side_*` parts.
+
+---
+
 ## The Bugatti Tourbillon model
 
 |             |                                                                                                                                       |
@@ -598,6 +682,24 @@ Things it gets wrong or simplifies: the brake discs are flat, low-polygon faces 
 The binding sets **`doubleSided: true`**: as on the M4, the source's materials are double-sided and some pieces are single sheets.
 
 Parts: `hood`, `grille` (the horseshoe), `bumper_front`, `fender_fl/fr`, `headlight_l/r`, `door_l/r`, `mirror_l/r`, `skirt_l/r`, `wheel_*`, `brake_*`, `roof` (with the A-pillars), `glass_windshield`, `glass_side_l/r`, `wing`, `decklid` (the rear deck with the spine and its brake light), `engine` (the V16 seen through the deck), `taillight` (one full-width part), `bumper_rear`, `diffuser`, `exhaust`, and `body`.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/bugatti-tourbillon/src/
+#    (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bugatti-tourbillon.sh
+#    -> public/models/bugatti-tourbillon/car.glb, then prints the binding check
+```
+
+Built and checked with Blender 5.3.1 (the script uses no API that changed since 4.2; Blender 5 prints a deprecation warning for `Material.use_nodes`, which is harmless). Coordinates in the script are metres after normalising: nose to -Y, the car's right to -X, front axle at y = -1.29.
+
+Known rough edges, all in `classify()` / `place()` / `split_faces()`: the bumper / front-fender cut is a straight line at fixed stations (y = -2.0, |x| = 0.5) through large triangles, so its edge is slightly stepped; the rear quarters and the C-line trim stay with the body; the door inner skins and cards stay with the body (only the painted door, its glass and the mirror move); the exhaust outlets are taken by position from a badge and a trim mesh.
+
+---
+
 ## The Lamborghini Urus model
 
 |             |                                                                                                                                |
@@ -662,6 +764,25 @@ The logos and plates are kept like any other artwork (`bumper_front__keep_badge`
 Every source material is double-sided and the kit's flares and blades are single sheets, so the binding sets **`doubleSided: true`** rather than the script adding back faces.
 
 Parts: the usual ids where the car has the part, plus **four doors** (`door_fl`, `door_fr`, `door_rl`, `door_rr`) and the kit's `skirt_l` / `skirt_r`, `diffuser` and `wing` (not inspectable: they are the kit's, and the copy describes the stock car). `decklid` is the tailgate, with its spoiler, the band between the taillights and the inner taillight halves. There are no `glass_side_*` parts: the door glass moves with its door, the fixed quarter glass stays with the body.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/lamborghini-urus/source/
+#    (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-lamborghini-urus.sh
+#    -> public/models/lamborghini-urus/car.glb, then prints the binding check
+# 3. pnpm dev and open /lamborghini-urus
+```
+
+Built and checked with Blender 5.3.1 (the script also uses only APIs present in 4.2+). Unknown material names are printed as `UNKNOWN MATERIALS`, unplaced islands as `UNCLASSIFIED`.
+
+Known rough edges, all in `classify()`: the chrome window surround runs across both doors in one piece, so it stays with the body when the doors open; the rear quarter panels, rear arch flares and B-pillar trim are part of the body; the roof spoiler exists twice in the source (a painted and a carbon copy in the same place), and both are kept; the grille part is the whole honeycomb mesh, which also fills both side intakes.
+
+---
+
 ## The Rolls-Royce Ghost model
 
 |                 |                                                                                                                                         |
@@ -735,79 +856,6 @@ Parts: the same ids as the Porsche where the car has the part, plus **`grille`**
 
 ```bash
 # 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
-#    and unzip it to public/models/local/mclaren-senna/src/  (scene.gltf, scene.bin, license.txt)
-# 2. build
-BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-mclaren-senna.sh
-#    -> public/models/mclaren-senna/car.glb, then prints the binding check
-```
-
-Built and checked with **Blender 5.3.1** against the download whose `scene.gltf` / `scene.bin` SHA-256 start `76206d529fbab440` / `eb27c0da113e0439`. It was not run on 4.x. The one change from the Porsche template for 5.x is that the role materials no longer set `Material.use_nodes = False` (deprecated in 5.x); nothing else in the template needed changing.
-
-Known rough edges: the island rules in `split_island()` are boxes in the model's own coordinates, so a different revision of the upload may need them adjusted; the door inner frames, sills and A-pillars stay with the body (they are one island with the roof frame), so only the door skins, glass and cards move; the rear-wheelhouse liners and the frunk tub stay in `body`; the gear-indicator quads were dropped, so the dash shows no gear.
-#    and unzip it to  public/models/local/ferrari-laferrari/source/
-#    (scene.gltf, scene.bin, textures/, license.txt)
-# 2. build
-BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-ferrari-laferrari.sh
-#    -> public/models/ferrari-laferrari/car.glb, then prints the binding check
-```
-
-Built and checked with **Blender 5.3.1** (the script also only uses APIs that exist in 4.2+; `Material.use_nodes` prints a deprecation warning in 5.x and is harmless). `UNCLASSIFIED` lists ~46 faces of paint slivers at the roof edges and ~280 faces of badge artwork (side-intake badges, an underbody stripe) that are left in `body` on purpose.
-
-Known rough edges, all in `classify()` / `part_at()` if they want refining: the rear fenders and the deck around the engine cover are one piece with the body, so only the glass engine cover lifts off; the doors take the sills below them (one island in the source); the engine is only a cover; the spoiler is the top surface of the tail between the lamps, split from the rear bumper along a UV seam.
-#    and unzip it to  public/models/local/lamborghini-aventador-svj/src/
-#    (scene.gltf, scene.bin, textures/, license.txt)
-# 2. build
-BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-lamborghini-aventador-svj.sh
-#    -> public/models/lamborghini-aventador-svj/car.glb, then prints the binding check
-# 3. pnpm dev and open /lamborghini-aventador-svj
-```
-
-Built and checked with Blender 5.3.1 against the download whose `scene.gltf` / `scene.bin` SHA-256 start `5aab4e15a4848b1c` / `03024d7e94d3d37c`. Unknown material names are printed as `UNKNOWN MATERIALS`, islands no rule places as `UNCLASSIFIED`. Coordinates in the script are the model's own (metres; nose to -Y, the car's left to +X).
-
-Known rough edges, all in `classify()` / `split_faces()` if they want refining:
-
-- The bumper / fender cut is straight (a height and a width), not the real shut line, so its edges are stepped where long triangles cross it.
-- The rear quarters, the rear wheel-arch flares and the engine-bay side walls stay with the body; so does the cowl under the windshield.
-- The wheel and tyre detail is thinned hard (tyres to 20%, the rim-lip bolts to 10%): fine at viewing distance, faceted up close.
-#    and unzip it to  public/models/local/pagani-utopia/source/
-#    (scene.gltf, scene.bin, textures/, license.txt)
-# 2. build
-BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-pagani-utopia.sh
-#    -> public/models/pagani-utopia/car.glb, then prints the binding check
-# 3. pnpm dev and open /pagani-utopia
-```
-
-Built and checked with **Blender 5.3.1** against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b52a80d0ba2468c0` / `2219f6bf7a9a9306`. The script classifies by source mesh name (`Object_25`, `Object_453`, …), so a different revision of the upload may need those adjusted; unknown material names are printed as `UNKNOWN MATERIALS`, and islands that nothing claims as `UNCLASSIFIED`.
-
-Known rough edges, all in `classify()` / `split_faces()` if they want refining:
-
-- The **roof** is a straight horizontal cut out of the shell (`ROOF_Z`, `ROOF_Y`), not a real shut line; on the real car it is part of the tub.
-- **`engine`** takes everything of the engine material within about a metre of the centreline behind the cabin, so the tubular subframe struts and some rear suspension links rise with the V12.
-- The small lamps low in the nose stay with the front clamshell (`hood`), not with the headlights; the side marker lamps follow the clamshells by position.
-- The active-aero actuators under the rear flaps and the clamshell hinges stay in `body` / `decklid`; only the flap skins are `wing`.
-- `bumper_front` is the lower nose and splitter plus the central intake ducting behind them, so at full explode it carries a fair amount of black hardware.
-- The door windows move with the doors; there are no `glass_side_*` parts.
-#    and unzip it to  public/models/local/bugatti-tourbillon/src/
-#    (scene.gltf, scene.bin, textures/, license.txt)
-# 2. build
-BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bugatti-tourbillon.sh
-#    -> public/models/bugatti-tourbillon/car.glb, then prints the binding check
-```
-
-Built and checked with Blender 5.3.1 (the script uses no API that changed since 4.2; Blender 5 prints a deprecation warning for `Material.use_nodes`, which is harmless). Coordinates in the script are metres after normalising: nose to -Y, the car's right to -X, front axle at y = -1.29.
-
-Known rough edges, all in `classify()` / `place()` / `split_faces()`: the bumper / front-fender cut is a straight line at fixed stations (y = -2.0, |x| = 0.5) through large triangles, so its edge is slightly stepped; the rear quarters and the C-line trim stay with the body; the door inner skins and cards stay with the body (only the painted door, its glass and the mirror move); the exhaust outlets are taken by position from a badge and a trim mesh.
-#    and unzip it to  public/models/local/lamborghini-urus/source/
-#    (scene.gltf, scene.bin, textures/, license.txt)
-# 2. build
-BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-lamborghini-urus.sh
-#    -> public/models/lamborghini-urus/car.glb, then prints the binding check
-# 3. pnpm dev and open /lamborghini-urus
-```
-
-Built and checked with Blender 5.3.1 (the script also uses only APIs present in 4.2+). Unknown material names are printed as `UNKNOWN MATERIALS`, unplaced islands as `UNCLASSIFIED`.
-
-Known rough edges, all in `classify()`: the chrome window surround runs across both doors in one piece, so it stays with the body when the doors open; the rear quarter panels, rear arch flares and B-pillar trim are part of the body; the roof spoiler exists twice in the source (a painted and a carbon copy in the same place), and both are kept; the grille part is the whole honeycomb mesh, which also fills both side intakes.
 #    and unzip it to  public/models/local/rolls-royce-ghost/source/  (scene.gltf, scene.bin, license.txt)
 # 2. build
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-rolls-royce-ghost.sh
