@@ -648,6 +648,89 @@ Pagani's Utopia Roadster specification sheet (July 2024; see `pagani-roadster-20
 - **Drive layout, weight distribution, downforce, fuel tank, fuel economy and CO₂, price:** not found in Pagani's material. (Car and Driver lists an MSRP of $2,190,000 and estimated fuel economy; not used.)
 - **Door type in Pagani's own words:** Pagani's material does not name it; "butterfly" is Car and Driver's.
 - The Roadster's figures (its dimensions, the P Zero Winter tyre) are not mixed in, except the top speed used as the basis of the estimate.
+## Bugatti Tourbillon
+
+Car: **Bugatti Tourbillon**, unveiled on 20 June 2024, customer deliveries from 2026. In the code each spec carries one of the ids below (`src/cars/bugatti-tourbillon/info.ts`). Figures are **as Bugatti printed them**: metric first, power in hp. Bugatti gives no 0–60 mph time, so the headline acceleration is 0–100 km/h. The launch release has no performance or dimension figures; those come from the model page's specification table.
+
+### `bugatti-tourbillon-page` — Bugatti model page, specifications
+
+"BUGATTI TOURBILLON | BUGATTI", bugatti.com model page, "Specifications" table and feature text. Undated; read on 9 December 2026 in a browser (the page refuses automated fetches).
+<https://www.bugatti.com/en/models/tourbillon>
+
+| Used for          | Value                                       | Wording in the source                                                                                      |
+| ----------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 0–100 km/h        | 2.0 s                                       | "0 – 100 km/h (62 mph) 2.0 s"                                                                              |
+| 0–200 / 300 / 400 | < 5.0 / < 10.0 / < 25.0 s                   | "0 – 200 km/h (124 mph) < 5.0 s" · "0 – 300 km/h (186 mph) < 10.0 s" · "0 – 400 km/h (248 mph) < 25.0 s"   |
+| Top speed         | 380 km/h; 445 km/h with the Speed Key       | "Maximum speed 380 km/h (236 mph) limited 445 km/h (276 mph) with Speed Key"                               |
+| Top speed, wing   | reached without raising the wing            | "can even achieve its top speed without the need for a raised rear wing"                                   |
+| Power (headline)  | 1,800 hp                                    | "Power output 1,800 hp"                                                                                    |
+| Engine            | V16, 90°, 8.3 L, naturally aspirated        | "Engine configuration V16 Naturally aspirated" · "Architecture/Displacement V90°/8.3 l"                    |
+| Engine output     | 1,000 hp, 900 Nm, 9,000 rpm                 | "Power output 1,000 hp" · "Maximum torque 900 Nm" · "Maximum rpm 9,000 rpm"                                |
+| Electric motors   | 2 x 250 kW front, 250 kW rear               | "Motor 2x 250 kW dual motor" (front e-axle) · "Motor 250 kW" (rear) · "Drive system Full torque vectoring" |
+| Battery           | 24.8 kWh gross, 800 V                       | "Architecture 800 V" · "Energy 24.8 kWh gross"                                                             |
+| Electric range    | > 60 km (WLTP)                              | "Electric-only range (WLTP) > 60 km"                                                                       |
+| Transmission      | 8-speed DCT                                 | "8 Speed Longitudinal DCT"                                                                                 |
+| Mass              | < 1,995 kg (DIN)                            | "Mass (DIN) < 1,995 kg"                                                                                    |
+| Dimensions        | 4,671 / 2,051 (2,165 with mirrors) / 1,189  | "Length 4,671 mm" · "Width (with side mirrors) 2,051 mm (2,165 mm)" · "Height 1,189 mm"                    |
+| Wheelbase         | 2,740 mm                                    | "Wheelbase 2,740 mm"                                                                                       |
+| Versus the Chiron | narrower, 4 cm lower                        | "Narrowed and 4cm lower than its predecessor"                                                              |
+| Monocoque         | battery casing and air ducts are structural | "integrates the battery casing and front airducts as structural parts"                                     |
+| Doors             | dihedral, self-opening                      | "Self-opening dihedral doors elegantly rise"                                                               |
+| Headlights        | slim LED, "eight-eye" signature             | "Slimline LED technology reimagines the recognizable 'eight-eye' BUGATTI visual identity"                  |
+| Tail light        | one piece, full width                       | "Created as one single unbroken piece"                                                                     |
+
+### `bugatti-launch-2024` — Bugatti Newsroom launch release
+
+"The Bugatti Tourbillon: an automotive icon 'Pour l'éternité'", Bugatti Newsroom, dated 21 June 2024 (the car was unveiled on 20 June).
+<https://newsroom.bugatti.com/press-releases/the-bugatti-tourbillon-an-automotive-icon-pour-leternite>
+
+| Used for          | Value                               | Wording in the source                                                                                               |
+| ----------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Power split       | 1,800 hp = 1,000 V16 + 800 electric | "the Tourbillon produces 1,800 hp with 1,000 from the combustion engine itself and 800 hp from the electric motors" |
+| Cosworth          | engineered with Cosworth            | "an all-new 8.3-liter naturally aspirated V16 engine – engineered with the help of Cosworth"                        |
+| Engine weight     | 252 kg                              | "the engine weighs just 252 kg"                                                                                     |
+| Battery location  | central tunnel                      | "a 25 kWh oil-cooled 800V battery housed in the central tunnel" (the site shows the model page's 24.8 kWh gross)    |
+| Tyres             | 285/35 R20 front, 345/30 R21 rear   | "Michelin Pilot Cup Sport 2 tires – 285/35 R20 at the front and 345/30 R21 at the rear"                             |
+| Brakes            | carbon-ceramic, brake-by-wire       | "featuring the ultimate carboceramic technology. A bespoke brake-by-wire system"                                    |
+| Rear wing         | downforce at low speed, airbrake    | "to establish higher downforce at slower speeds and as an airbrake for improved stability under deceleration"       |
+| Wing at top speed | stays retracted                     | "the rear wing even remains submerged during top speed runs"                                                        |
+| Diffuser          | starts behind the cabin             | "the new diffuser concept, which starts to climb from just behind the passenger cabin"                              |
+| Carbon            | T800                                | "a next-generation T800 carbon composite"                                                                           |
+| Production, price | 250 cars, from EUR 3.8 m net        | "A total of 250 examples will be built, with a starting price of 3.8m EUR net"                                      |
+
+### `bugatti-design-2025` — Bugatti Newsroom design feature
+
+"Form, Function, and the Future: Shaping the Bugatti Tourbillon", Bugatti Newsroom, 30 October 2025.
+<https://newsroom.bugatti.com/en/press-releases/form-function-and-the-future>
+
+| Used for          | Value                         | Wording in the source                                                               |
+| ----------------- | ----------------------------- | ----------------------------------------------------------------------------------- |
+| Spine             | after the Type 57 SC Atlantic | "a feature that traces its lineage to the riveted spine of the Type 57 SC Atlantic" |
+| Third brake light | in the spine                  | "culminating in the third brake light, which is integrated into the spine itself"   |
+| Tail light        | more than 124 LED elements    | "More than 124 individual LED elements form a single monobloc tail light"           |
+| Active wing       | deploys only when needed      | "an active rear wing deploys only when needed"                                      |
+| Headlights        | on the "flying fender"        | "they attach to what Bugatti calls the 'flying fender'"                             |
+| Grille            | lower and wider than before   | "The iconic horseshoe grille, lower and wider than on any Bugatti before it"        |
+
+### `bugatti-design-2025b` — Bugatti Newsroom design feature
+
+"Pushing the limits of design: fusing speed and elegance with the Bugatti Tourbillon", Bugatti Newsroom, 2 October 2025.
+<https://newsroom.bugatti.com/press-releases/pushing-the-limits-of-design>
+
+| Used for | Value                      | Wording in the source                                                                                          |
+| -------- | -------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Grille   | widened; feeds 2 radiators | "The iconic Bugatti horseshoe grille – widened for the Tourbillon – feeds precious air into the two radiators" |
+
+### Tourbillon: not published — deliberately left out
+
+- **0–60 mph:** Bugatti publishes only 0–100 km/h (62 mph); the site uses that and does not convert it.
+- **Kerb or dry weight:** the only official figure is "Mass (DIN) < 1,995 kg", shown as such.
+- **Downforce:** Bugatti gives no figure.
+- **Brake disc sizes, piston counts:** not published for the Tourbillon (the figures quoted online are the Chiron's).
+- **Wheel construction (forged, hollow, …):** not stated; only the tyre sizes are used.
+- **Battery capacity:** the launch release says 25 kWh, the model page 24.8 kWh gross, and an October 2024 platform release 24 kWh; the site shows the model page's figure.
+- **Mirrors, hood, exhaust:** no Bugatti source describes them, so those parts are not inspectable.
+- **Instrument cluster** (more than 600 parts, 700 g): in the launch release, but the 3D model's cabin is scenery only, so it is not used.
 
 ## Assets
 
@@ -687,6 +770,9 @@ This work is based on "Aventador SVJ Black-Ghost™️" (https://sketchfab.com/3
 This work is based on "Pagani Utopia 2023" (https://sketchfab.com/3d-models/pagani-utopia-2023-a8a0264c80714a21b6f3e2ab4b538b0b) by DFLEX (https://sketchfab.com/DFLEX) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
 
 **Modified:** repainted (paint, trim, wheels and brakes to the site's black roles; the Pagani badges, the rear plate, the lamp reflectors and the engine keep their original colour textures, with their extra maps dropped), the dashboard's instrument-cluster photo replaced by the plain interior material, split into separately named parts, simplified and compressed. The file's internal names follow the _CSR Racing 2_ car-asset scheme — see the provenance note in [`MODEL.md`](MODEL.md#the-pagani-utopia-model). The pipeline is `scripts/build-pagani-utopia.sh`.
+This work is based on "2026 Bugatti Tourbillon" (https://sketchfab.com/3d-models/2026-bugatti-tourbillon-4f63f5a74611477989cefd9861b9784a) by Ddiaz Design (https://sketchfab.com/ddiaz-design) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+**Modified:** repainted (the blue and dark paint, carbon, wheels and trim to the site's black finish; the badges, the rear plate, the headlamp internals, the caliper badges and the engine textures kept), the inner layer of the glass and a stray helper mesh removed, split into separately named parts, simplified and compressed. The modified model, `public/models/bugatti-tourbillon/car.glb`, is licensed under [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) as well (ShareAlike): non-commercial use only, and adaptations of it must carry the same licence. The pipeline is `scripts/build-bugatti-tourbillon.sh`; see [`MODEL.md`](MODEL.md#the-bugatti-tourbillon-model), including a note on the model's likely game origin.
 
 ### Other assets
 

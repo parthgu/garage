@@ -1,0 +1,19 @@
+{
+  "name": "Bugatti Tourbillon - \"2026 Bugatti Tourbillon\" by Ddiaz Design, CC-BY-NC-SA-4.0, modified",
+  "file": "car.glb",
+  "forward": "+z",
+  "defaultRole": "trim",
+  "materials": {
+    "keep_*": "keep"
+  },
+  "doubleSided": true,
+  "credit": {
+    "title": "2026 Bugatti Tourbillon",
+    "author": "Ddiaz Design",
+    "license": "CC-BY-NC-SA-4.0",
+    "url": "https://sketchfab.com/3d-models/2026-bugatti-tourbillon-4f63f5a74611477989cefd9861b9784a",
+    "authorUrl": "https://sketchfab.com/ddiaz-design",
+    "licenseUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "changes": "modified: repainted, split into parts, simplified and compressed; this adaptation is also CC-BY-NC-SA-4.0"
+  }
+}
