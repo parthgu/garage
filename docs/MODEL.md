@@ -8,6 +8,7 @@ Contents:
    - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
    - [The Mercedes-AMG GT3 Evo model](#the-mercedes-amg-gt3-evo-model): source, licence, provenance, pipeline
    - [The M3 GTR model](#the-m3-gtr-model): source, licence (non-commercial), provenance, pipeline
+   - [The LaFerrari model](#the-laferrari-model): source, licence (non-commercial, ShareAlike), provenance, pipeline
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -297,6 +298,83 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bmw-m3-gt
 Built and checked with Blender 4.5.17 LTS against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b9c5b6ac9a46ae24` / `6093b60a782f6cff`. A different revision of the upload may need the constants adjusted; unknown material names are printed as `UNKNOWN MATERIALS`.
 
 Known rough edges, all in `shell_part()` / `classify()` if they want refining: shell triangles that straddle the hood's rear edge at the cowl (which has no seam strip) leave that edge slightly stepped when the hood is lifted; the door inner frames and the rear quarter panels stay with the body; the arch-flare bolts stay with the fender/body rather than a separate flare part.
+
+---
+
+## The LaFerrari model
+
+|             |                                                                                                                                                                                             |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model       | ["Ferrari Laferrari \| www.vecarz.com"](https://sketchfab.com/3d-models/ferrari-laferrari-wwwvecarzcom-979f7085012e4d6399f38de3f9c39012), uploaded 14 Dec 2024                              |
+| Author      | vecarz ([sketchfab.com/heynic](https://sketchfab.com/heynic)), the uploader of the Mercedes above                                                                                           |
+| Credits     | ["2013 Ferrari laferrari"](https://sketchfab.com/3d-models/2013-ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48) by XENVOR creations (`srineshchethiya`), uploaded 3 Oct 2024; CC-BY-4.0 |
+| Licence     | [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) (from `license.txt`; also on the listing): **non-commercial, ShareAlike**. Accepted by the owner, as for the M4        |
+| Source file | glTF download: 85 meshes, 85 materials, 4 textures, 587,310 triangles, 26 MB                                                                                                                |
+| In the repo | `public/models/ferrari-laferrari/car.glb` (**2.45 MB**, 314,394 triangles, 98 mesh nodes, 2 textures) + `binding.json`                                                                      |
+| Not in repo | the raw download, which lives in the git-ignored `public/models/local/ferrari-laferrari/source/`                                                                                            |
+
+Required credit (also in the README, `docs/SOURCES.md` and the site UI). The first sentence is the `license.txt` line verbatim; the second credits the CC-BY model vecarz names:
+
+> This work is based on "Ferrari Laferrari | www.vecarz.com" (https://sketchfab.com/3d-models/ferrari-laferrari-wwwvecarzcom-979f7085012e4d6399f38de3f9c39012) by vecarz (https://sketchfab.com/heynic) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/). vecarz credits "2013 Ferrari laferrari" (https://sketchfab.com/3d-models/2013-ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48) by XENVOR creations (srineshchethiya) (https://sketchfab.com/srineshchethiya), licensed under CC-BY-4.0. Modified: repainted, split into parts, simplified and compressed. The modified model (`public/models/ferrari-laferrari/car.glb`) is licensed under CC-BY-NC-SA-4.0.
+
+### Licence
+
+As for the M4, all three conditions of CC-BY-NC-SA-4.0 bind this repo: **attribution** (the credit above, in the README, `docs/SOURCES.md` and on the Sources page from `binding.json`); **non-commercial** (the site is non-commercial; if that changes, this model has to go); **ShareAlike** (`car.glb` is an adaptation, so it is distributed under CC-BY-NC-SA-4.0 too, and the credit says so; this applies to the model file only, not to the code).
+
+### What this particular car is
+
+A stock **LaFerrari coupé** (2013 on): the nose with its central raised panel and the intake beneath it, the butterfly doors cut deep into the sides, a glass engine cover framed by pinstripes, round taillights either side of a tail section that is the active spoiler, an F1-style rain light in the diffuser, and five-spoke wheels with prancing-horse centre caps. It is left-hand drive. The cabin sticker sheet carries the "1/499 LIMITED EDITION" plaque. The roof is modelled as carbon fibre (on the real car a painted roof is also offered). The site's copy describes the stock coupé from Ferrari's own material (`docs/SOURCES.md`).
+
+Things the model gets wrong or simplifies:
+
+- it is about 5% small (4.48 m long against Ferrari's 4,702 mm); the app scales it to the real length, which keeps the proportions as modelled;
+- the "engine" under the glass is a cover with badges, not a V12: there is no engine block, gearbox or HY-KERS hardware;
+- the four exhaust tips are modelled as two pairs low in the bumper corners;
+- the wheels and brakes look like a generic set (`tire 1`–`tire 4`, calipers named `BrakeRearLeft.001`–`.004` at all four corners), so the brake hardware is not the real car's Brembo set.
+
+### A note on provenance
+
+For the owner's information, as for the other cars.
+
+- **Same mesh, two uploads, two licences.** vecarz's description thanks "[SC]" and links to "2013 Ferrari laferrari" by XENVOR creations, uploaded two months earlier under **CC-BY-4.0**. Sketchfab reports 587,750 faces for that upload and 587,310 for vecarz's, so this is the same model; vecarz's contribution appears to be the re-upload and the stricter licence, as with VTX and the M4. The credit names both.
+- **No game tells found.** The file was looked through for the signs that marked the Mercedes (Unreal-style `MI_…_Inst` / `*_Share` materials, `WorldGridMaterial`) and the Porsche (`CSR2_`, `TwiXeR_`): there are none. The root node is `Laferrari fbx.fbx`; the material names are hand-typed, typos included (`Viper` for the wipers, `Seets_logo`, `sreerean_wheel_buttons`, `breake_chrome_2`, `under_carreage`), alongside 3ds Max "wireframe colour" defaults (`wireframe_color_0x…`) and Blender duplicate suffixes (`.001`); the textures are four hand-assembled atlases. That reads like a hobbyist's model passed through several tools, not a game extraction, but nothing establishes who built it: XENVOR creations' listing has a generic description and no work-in-progress material, so authorship is **unverifiable**.
+- The owner accepted this model and its NC-SA terms. Backing out is one change: delete `public/models/ferrari-laferrari/car.glb` (the page then says the model is unavailable), or remove the car from `cars` in `src/cars/index.ts`.
+
+### What the pipeline does
+
+`scripts/build-ferrari-laferrari.sh` runs two steps:
+
+1. **`scripts/blender/build_ferrari-laferrari.py`** (headless Blender), copied from the Mercedes script (same uploader, same layout: one mesh per material):
+   - Most painted panels are already **separate islands** of the `Body` mesh: the doors, the mirrors and the central nose panel (`hood`). The front clip (bumper + both front fenders) and the tail (rear bumper + the spoiler between the lamps) are one island each and are split along their **UV seams**, which follow the shut lines (`classify_front`, `classify_tail`). The rear shell (rear fenders, the deck around the engine cover, sills) has no seam to split on and stays `body`; the `decklid` is the engine-cover glass with its pinstripe frame.
+   - Everything else is placed island by island by material and position (`classify`, `part_at`): lamps, the tailpipes and their surrounds (`exhaust`), the carbon diffuser, the carbon roof, the glass, the engine cover's contents (`engine`), wheel and brake hardware by corner.
+   - Materials become **roles**; the download's red paint, carbon weave, chrome and red calipers all go to the site's own materials. **Kept** with their original textures (`keep_*`): the `Logos` and `Rear_logo` atlases (prancing horses, the Scuderia shields, the LaFerrari script, the pinstripes), the wheel centre caps and the cabin's sticker sheet. Dropped: one invisible material (`Seets_logo`, alpha 0).
+   - The tyres carry 45k triangles of moulded tread each, in many small open patches that the optimiser's border-locked simplifier cannot reduce, so the script **decimates them to 25%** in Blender before export.
+2. **`scripts/optimize-model.mjs`**: brake discs, hubs and calipers, the cabin and black trim are simplified (`--error 0.002`, which only applies to simplified nodes); painted panels, glass and lamps are left alone. Textures go to 512 px WebP.
+
+|            | Source                          | Shipped |
+| ---------- | ------------------------------- | ------- |
+| Triangles  | 587,310                         | 314,394 |
+| Tyres (4)  | 180k                            | 45k     |
+| Brakes (4) | 147k                            | 59k     |
+| Cabin      | 52k                             | 21k     |
+| File size  | 26 MB (glTF + bin + 4 textures) | 2.45 MB |
+
+The binding sets **`doubleSided: true`**: 84 of the 85 source materials are double-sided (all but the paint), and some trim and aero pieces are single sheets.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/ferrari-laferrari/source/
+#    (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-ferrari-laferrari.sh
+#    -> public/models/ferrari-laferrari/car.glb, then prints the binding check
+```
+
+Built and checked with **Blender 5.3.1** (the script also only uses APIs that exist in 4.2+; `Material.use_nodes` prints a deprecation warning in 5.x and is harmless). `UNCLASSIFIED` lists ~46 faces of paint slivers at the roof edges and ~280 faces of badge artwork (side-intake badges, an underbody stripe) that are left in `body` on purpose.
+
+Known rough edges, all in `classify()` / `part_at()` if they want refining: the rear fenders and the deck around the engine cover are one piece with the body, so only the glass engine cover lifts off; the doors take the sills below them (one island in the source); the engine is only a cover; the spoiler is the top surface of the tail between the lamps, split from the rear bumper along a UV seam.
 
 ---
 
