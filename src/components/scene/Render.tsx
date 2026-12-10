@@ -6,11 +6,12 @@ import { Color, MathUtils, type Mesh, type PerspectiveCamera, ShaderMaterial } f
 import { cars } from "@/cars";
 import { useGarage } from "@/state/store";
 import { facing, lineupLayout, rowTop } from "../lineup/layout";
-import { applyPose, RING_RADIUS, rowPose } from "./poses";
+import { applyPose, rowPose } from "./poses";
 import { FloorReflection } from "./reflection";
 import { rig } from "./Rig";
 import { runtime } from "./runtime";
 import { COLORS, frameListeners, stage } from "./stage";
+import { MAX_RING, stagingFor } from "./staging";
 
 /**
  * The one place that draws. The canvas is transparent (the paper and the big
@@ -38,10 +39,10 @@ import { COLORS, frameListeners, stage } from "./stage";
  * screen aside and fetch it back.)
  */
 
-/** how far the ground ring grows with the exploded view, metres */
-const RING_GROWTH = 1.55;
-/** the floor is only as big as the ring can get, with its ticks */
-const FLOOR_SIZE = 2 * (RING_RADIUS + RING_GROWTH + 0.5);
+/** the floor is only as big as the largest ring can get, with its ticks (the ring's size is the vehicle's: see ./staging) */
+const FLOOR_SIZE = 2 * (MAX_RING + 0.5);
+/** the ring a car stands on: its tick marks are drawn in proportion to the ring they are on */
+const CAR_RING = 2.95;
 
 const floorVertex = /* glsl */ `
   varying vec3 vWorld;
@@ -56,6 +57,7 @@ const floorFragment = /* glsl */ `
   precision highp float;
   varying vec3 vWorld;
   uniform float uRing;
+  uniform float uTickScale;
   uniform float uTicks;
   uniform float uOpacity;
   uniform vec3 uInk;
@@ -75,8 +77,8 @@ const floorFragment = /* glsl */ `
     float aw = 72.0 / TAU * length(fwidth(vWorld.xz)) / max(d, 1e-3);
     float line = 1.0 - smoothstep(0.5, 1.2, abs(fract(a) - 0.5) / max(aw, 1e-5));
     float major = step(abs(fract(turns * 8.0) - 0.05556), 0.05);  // every ninth tick = 45 degrees
-    float inner = uRing + 0.07;
-    float outer = inner + mix(0.07, 0.2, major);
+    float inner = uRing + 0.07 * uTickScale;
+    float outer = inner + mix(0.07, 0.2, major) * uTickScale;
     float band = smoothstep(inner - px, inner + px, d) * (1.0 - smoothstep(outer - px, outer + px, d));
     float ticks = line * band * uTicks * mix(0.55, 1.0, major);
 
@@ -106,7 +108,8 @@ export function Render() {
       vertexShader: floorVertex,
       fragmentShader: floorFragment,
       uniforms: {
-        uRing: { value: RING_RADIUS },
+        uRing: { value: CAR_RING },
+        uTickScale: { value: 1 },
         uTicks: { value: 1 },
         uOpacity: { value: 0 },
         uInk: { value: new Color(COLORS.ink) },
@@ -225,7 +228,9 @@ export function Render() {
       // a car that stood on the right of the lineup has the studio turned round with its camera
       scene.environmentRotation.y = facing(p.index) > 0 ? 0 : Math.PI;
       p.aim();
-      u.uRing.value = RING_RADIUS + stage.explode * RING_GROWTH;
+      const { ring, ringGrowth } = stagingFor(cars[p.index]);
+      u.uRing.value = ring + stage.explode * ringGrowth;
+      u.uTickScale.value = ring / CAR_RING;
       u.uOpacity.value = p.ring * (1 - 0.6 * slot.bound.staticPart.ghost);
       floor.current!.visible = u.uOpacity.value > 0.002;
       gl.clearDepth();

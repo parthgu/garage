@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { cars } from "@/cars";
+import { vehicleNoun } from "@/cars/metadata";
 import type { CarManifest, ModelBinding, ModelCredit } from "@/cars/types";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { AUTHOR, REPO, SITE_TITLE, SOURCES_DOC } from "@/site";
@@ -99,8 +100,8 @@ export default function Sources() {
       <div className="mx-auto max-w-[62rem] px-6 pt-10 pb-24 sm:px-7 sm:pt-16">
         <h1 className="display text-[2.75rem] font-bold tracking-[-0.02em] text-ink italic sm:text-[4.5rem]">Sources</h1>
         <p className="mt-6 max-w-[38rem] text-[0.9375rem] leading-relaxed text-ink-soft">
-          The cars on this site are 3D models made by other people and shared under Creative Commons licences. Each is credited below, with
-          its licence and what was changed. The figures come from the manufacturers&apos; own published material; the few that no
+          The vehicles on this site are 3D models made by other people and shared under Creative Commons licences. Each is credited below,
+          with its licence and what was changed. The figures come from the manufacturers&apos; own published material; the few that no
           manufacturer published are estimates, and say so below.
         </p>
 
@@ -147,7 +148,7 @@ export default function Sources() {
                       )}
                     </div>
                   ) : (
-                    <p className="mt-3 text-ink-soft">No model is credited for this car.</p>
+                    <p className="mt-3 text-ink-soft">No model is credited for this {vehicleNoun(car)}.</p>
                   )}
                 </div>
 
@@ -179,7 +180,7 @@ export default function Sources() {
             </p>
             <p>
               This is a non-commercial project: no ads, no sponsorship, nothing for sale. It is not affiliated with or endorsed by any
-              manufacturer; car names are used descriptively.
+              manufacturer; vehicle names are used descriptively.
             </p>
             <p>
               Typefaces: <External href="https://fonts.google.com/specimen/Tomorrow">Tomorrow</External> by Tony de Marco and Monika Bartels

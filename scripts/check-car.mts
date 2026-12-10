@@ -60,11 +60,18 @@ function checkManifest(car: CarManifest) {
     if (!car[key]?.trim()) fail(`${key} is empty`);
   }
 
+  // what a vehicle of this kind measures, in metres (length, width, height): a typo or a model
+  // in millimetres falls outside. A motorcycle's width is over the mirrors (or the bars).
+  const kind = car.kind ?? "car";
   const [length, width, height] = car.dimensions;
+  const sane =
+    kind === "motorcycle"
+      ? length > 1.6 && length < 2.7 && width > 0.5 && width < 1.1 && height > 0.8 && height < 1.6
+      : length > 3 && length < 6.5 && width > 1.4 && width < 2.4 && height > 0.9 && height < 2;
   check(
-    length > 3 && length < 6.5 && width > 1.4 && width < 2.4 && height > 0.9 && height < 2,
-    `dimensions ${car.dimensions.join(" x ")} m`,
-    `dimensions ${car.dimensions.join(" x ")} do not look like metres (length, width, height)`,
+    sane,
+    `dimensions ${car.dimensions.join(" x ")} m (${kind})`,
+    `dimensions ${car.dimensions.join(" x ")} do not look like a ${kind}'s, in metres (length, width, height)`,
   );
 
   // the same three headline numbers for every car, in this order

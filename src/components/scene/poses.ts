@@ -1,10 +1,11 @@
 import { MathUtils, type PerspectiveCamera, Vector3 } from "three";
-import { getCar } from "@/cars";
+import { cars, getCar } from "@/cars";
 import { useGarage } from "@/state/store";
-import { facing, type LineupLayout, rowTop, rowTravel } from "../lineup/layout";
+import { facing, type LineupLayout, rowLayout, rowTop, rowTravel } from "../lineup/layout";
 import { partCenter } from "./bindModel";
 import { runtime } from "./runtime";
 import { stage } from "./stage";
+import { stagingFor } from "./staging";
 
 /**
  * Every camera in the app is one of these: a spherical position around a target,
@@ -36,9 +37,6 @@ const DEG = Math.PI / 180;
 export const PANEL_WIDTH = 400;
 export const isNarrow = (w: number) => w < 760;
 
-/** radius of the ground ring under the car in the viewer, metres */
-export const RING_RADIUS = 2.95;
-
 // ---- lineup -------------------------------------------------------------------------
 
 /** lineup camera: looking very slightly down on the car's flank */
@@ -57,7 +55,8 @@ const ARRIVE = 7;
  * pointing right; a car on the right from its left. The picture is shifted so the car
  * stands where the row is on screen, which keeps the pure side profile wherever that is.
  */
-export function rowPose(index: number, layout: LineupLayout, scroll: number, w: number, h: number, still: boolean): Pose {
+export function rowPose(index: number, lineup: LineupLayout, scroll: number, w: number, h: number, still: boolean): Pose {
+  const layout = rowLayout(lineup, cars[index]);
   const slot = runtime.cars[index];
   const side = facing(index);
   const half = slot ? slot.bound.bounds.max.x : 2.4;
@@ -96,13 +95,15 @@ export function explorePose(w: number, h: number, sheet = false): Pose {
   const tan = Math.tan((fov * DEG) / 2);
   const narrow = isNarrow(w);
   const portrait = w / h < 0.8;
-  const [LENGTH, WIDTH, HEIGHT] = getCar().dimensions;
+  const car = getCar();
+  const [LENGTH, WIDTH, HEIGHT] = car.dimensions;
+  const { headroom } = stagingFor(car);
   // leave room for the spec sheet when it is open
   const freeW = sheet && !narrow ? w - PANEL_WIDTH : w;
   const freeH = sheet && narrow ? h * 0.54 : h;
   // how wide the car is from there, and how much of the free space it may take
   const span = LENGTH * Math.cos(OPENING_AZIMUTH) + WIDTH * Math.sin(OPENING_AZIMUTH);
-  const r = Math.max(span / (portrait ? 0.88 : 0.56) / (2 * tan * (freeW / h)), (HEIGHT + 1) / 0.46 / (2 * tan * (freeH / h)));
+  const r = Math.max(span / (portrait ? 0.88 : 0.56) / (2 * tan * (freeW / h)), (HEIGHT + headroom) / 0.46 / (2 * tan * (freeH / h)));
   const side = facing(useGarage.getState().active);
   return {
     az: side > 0 ? OPENING_AZIMUTH : Math.PI - OPENING_AZIMUTH,

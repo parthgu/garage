@@ -1,4 +1,5 @@
 import { bmwM3GtrE46 } from "./bmw-m3-gtr-e46/manifest";
+import { bmwS1000rr } from "./bmw-s1000rr/manifest";
 import { bugattiTourbillon } from "./bugatti-tourbillon/manifest";
 import { ferrariLaFerrari } from "./ferrari-laferrari/manifest";
 import { lamborghiniAventadorSvj } from "./lamborghini-aventador-svj/manifest";
@@ -29,6 +30,7 @@ export const cars: CarManifest[] = [
   bugattiTourbillon,
   lamborghiniUrus,
   rollsRoyceGhost,
+  bmwS1000rr,
 ];
 
 export const defaultCar = cars[0];
