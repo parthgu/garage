@@ -326,6 +326,91 @@ Car: **2001 BMW M3 GTR road version** (E46), the street-legal M3 GTR announced a
 - The engine code (P60B40) appears only in the undated BMW M magazine article, so it is not used.
 - No official source describes the road car's lights, mirrors, side gills or exhaust; those parts are not inspectable.
 
+## BMW S 1000 RR (K67)
+
+Motorcycle: **2019 BMW S 1000 RR** (K67), the standard bike. The model wears the Motorsport livery of the M package; the site paints it black and describes the standard bike, quoting the M package only where BMW gives its figure alongside. In the code each spec carries one of the ids below (`src/cars/bmw-s1000rr/info.ts`). Figures are **metric, as BMW Motorrad printed them** in Germany and the UK. The 2018 press kit itself (its PDF and "Technical specifications" table) is no longer online and was never archived, so the figures come from BMW's press kit summary page and BMW Motorrad's own model and technical-data pages, through archived copies.
+
+### `bmw-s1000rr-kit-2018` — BMW Group PressClub, press kit summary
+
+"The new BMW S 1000 RR.", BMW Group PressClub Global, 6 November 2018 (the EICMA launch). The original address now redirects; the archived copy is the one quoted.
+<https://web.archive.org/web/20190308215341/https://www.press.bmwgroup.com/global/article/detail/T0286297EN/the-new-bmw-s-1000-rr?language=en> (formerly press.bmwgroup.com/global/article/detail/T0286297EN)
+
+| Used for                         | Value                                         | Wording in the source                                                                                                                                                                    |
+| -------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Torque                           | 113 Nm at 11,000 rpm; ≥100 Nm 5,500–14,500    | "152 kW (207 hp) (in the USA: 151 kW (205 hp)) at 13 500 rpm and 113 Nm at 11 000 rpm." · "At least 100 Nm of torque from 5 500 to 14 500 rpm."                                          |
+| Engine, ShiftCam                 | 4 kg lighter; varies intake timing and stroke | "4 kg lighter, newly developed 4-cylinder in-line engine with BMW ShiftCam Technology for variation of valve timings and valve strokes on the intake side."                              |
+| Weight saving                    | 11 kg, to 197 kg                              | "Weight reduction of 11 – 14.5 kg to 197 kg when fully fuelled (DIN unladen) and 193.5 kg with M Package."                                                                               |
+| Frame                            | Flex Frame, engine load-bearing               | "Newly developed suspension featuring Flex Frame, with the engine taking on more of a load-bearing function."                                                                            |
+| Tank and seat area               | leaner, for knee grip                         | "The new layout of the main frame – as a Flex Frame – has made it possible to create a much leaner fuel tank and seating area trim sections for further improved support and knee grip." |
+| Rear suspension                  | 300 g lighter, Full Floater Pro               | "New rear wheel suspension weighing 300 g less than before with Full Floater Pro kinematics."                                                                                            |
+| Dynamic Damping Control          | option                                        | "Further developed electronic damping adaptation Dynamic Damping Control DDC with new valve generation as an optional equipment item."                                                   |
+| Exhaust                          | some 1.3 kg lighter, front silencer           | "New exhaust system weighing some 1.3 kg less, with front silencer."                                                                                                                     |
+| Riding modes                     | 4 standard; Race Pro 1-3 optional             | "New riding modes "Rain", "Road", "Dynamic" and "Race" as standard and "Pro Modes" option with three additional configurable modes "Race Pro 1-3""                                       |
+| Launch control, pit lane limiter | with Pro Modes                                | "Launch Control for perfect starts comes with "Pro Modes" option." · "Pit Lane Limiter for precise pit lane speeds also included with the "Pro Modes" option."                           |
+| Shift assistant                  | standard                                      | "Shift Assistant Pro for fast up and down shifting without clutch, standard."                                                                                                            |
+| DTC, ABS Pro                     | standard                                      | "The new RR is fitted with ABS Pro and Dynamic Traction Control DTC as standard."                                                                                                        |
+| Display                          | 6.5 in                                        | "New instrument panel with 6.5-inch screen … featuring a Pure Ride screen as well as three Core screens."                                                                                |
+
+### `bmw-motorrad-uk-data` — BMW Motorrad UK, technical data
+
+"S 1000 RR – Technical data", bmw-motorrad.co.uk, archived 24 September 2020 (the K67 bike; the German page, archived 14 October 2019, prints the same figures except the length, see below).
+<https://web.archive.org/web/20200924024933/https://www.bmw-motorrad.co.uk/en/models/sport/s1000rr/technicaldata.html>
+
+| Used for                | Value                                       | Wording in the source                                                                                                             |
+| ----------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Engine type             | in-line four, ShiftCam                      | "Water/oil-cooled 4-cylinder 4-stroke in-line engine, four titanium valves per cylinder, BMW ShiftCam"                            |
+| Capacity, bore x stroke | 999 cc, 80 x 49.7 mm                        | "80 mm x 49.7 mm" · "999 ccm"                                                                                                     |
+| Power, torque           | 152 kW (207 hp) at 13,500; 113 Nm at 11,000 | "152 kW (207 hp) at 13,500 rpm" · "113 Nm at 11,000 rpm"                                                                          |
+| Compression ratio       | 13.3:1                                      | "13.3:1"                                                                                                                          |
+| Top speed               | 299 km/h                                    | "Maximum speed: 299 km/h" (German page: "Höchstgeschwindigkeit 299 km/h")                                                         |
+| Gearbox, drive          | 6-speed; chain 525 17/45                    | "Constant-mesh 6-speed gearbox with straight cut gears" · "Chain 525 17/45"                                                       |
+| Frame                   | bridge-type, cast aluminium                 | "Bridge-type frame, cast aluminium, load-bearing engine"                                                                          |
+| Fork                    | 45 mm upside-down                           | "Upside-down telescopic fork Ø 45 mm, compression and rebound stage adjustable, adjustable preload"                               |
+| Rear suspension         | "WSBK" aluminium swingarm, Full Floater Pro | ""WSBK" Aluminium swing arm, full floater pro, compression and rebound damping adjustable, adjustable preload"                    |
+| Travel, geometry        | 120 / 117 mm; 1,441 mm; 93.9 mm; 66.9°      | Spring travel front / rear "120 mm / 117 mm" · Wheelbase "1,441 mm" · Castor "93.9 mm" · Steering head angle "66.9°"              |
+| Wheels, tyres           | 3.50x17 / 6.00x17; 120/70 / 190/55 ZR 17    | "Aluminium cast wheels" · "3.50" x 17" / 6.00" x 17"" · "120/70 ZR 17 / 190/55 ZR 17"                                             |
+| Brakes                  | 2 x 320 mm, 4-piston; 220 mm, 1-piston      | "Twin disc brake, 4-piston fixed caliper, diameter 320 mm" · "Single disc brake, single piston floating caliper, diameter 220 mm" |
+| ABS Pro                 | Rain, Road, Dynamic; off in Race            | "ABS Pro settings for RAIN, ROAD, DYNAMIC mode, no ABS in RACE mode"                                                              |
+| Seat, inner leg curve   | 824 mm; 1,827 mm                            | Seat height "824 mm" · Inner leg curve "1,827 mm"                                                                                 |
+| Fuel tank               | 16.5 l, reserve approx. 4 l                 | "16.5 l" · Reserve "approx. 4 l"                                                                                                  |
+| Dimensions              | 2,073 x 848 x 1,151 mm                      | Length "2,073 mm" · Width (incl. mirrors) "848 mm" · Height (excl. mirrors) "1,151 mm"                                            |
+| Weight                  | 197 kg (193.5 kg with the M package)        | Unladen weight, road ready, fully fuelled: "197 kg (M Package 193.5 kg)" (footnote: at least 90% of usable tank volume)           |
+| Lights                  | LED headlight and rear light, standard      | Standard equipment: "…TFT-Display, LED-Turn Signal, LED-Headlight and Rearlight"                                                  |
+
+### `bmw-motorrad-uk-page` — BMW Motorrad UK, model page
+
+"S 1000 RR", bmw-motorrad.co.uk, archived 9 January 2021 (the German model page is archived from 30 April 2019).
+<https://web.archive.org/web/20210109154653/https://www.bmw-motorrad.co.uk/en/models/sport/s1000rr.html>
+
+| Used for        | Value                               | Wording in the source                                                                                                                                                                               |
+| --------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M carbon wheels | -1.7 kg in total                    | "With the optional M carbon wheels with a 0.5 mm thicker brake disc, the total weight of the RR is reduced by 1.7 kg."                                                                              |
+| Headlights      | LED, indicators in the mirrors      | "The standard LED headlights give the bike an absolutely dynamic and aggressive look. The front indicators have wandered from the fairing to the rearview mirrors…"                                 |
+| Rear light      | one unit, a first for BMW Motorrad  | "the number plate holder now also includes LED turn signals, tail lights and brake lights." · "For the first time at BMW Motorrad, turn signals, brake lights and tail lights are all in one unit." |
+| Rear suspension | unsprung mass; strut ratio          | "The 0.3 kg less weight significantly reduces the unsprung mass" · "By changing the strut ratio from 1.9:1 to 1.65:1…"                                                                              |
+| DDC             | 10 ms, via a bypass line            | "the damping is reduced or increased in 10 ms via this bypass line."                                                                                                                                |
+| Seat heights    | 824 mm; M sport seat 814/824/849 mm | "The standard seat height is 824 mm" · the M sport seat "is available in three seat heights (814 mm, 824 mm and 849 mm) as a special accessory."                                                    |
+
+### `bmw-s1000rr-sprint-estimate` — Estimate: the motorcycle press (not found in a BMW document)
+
+The 3.1 s that magazines print as BMW's own figure. MOTORRAD's launch report reproduces a technical-data box that reads like BMW's German press-kit table, including "Beschleunigung 0–100 km/h: 3,1 s" (motorradonline.de, "Neuvorstellung BMW S 1000 RR", 6 November 2018); Bennetts BikeSocial's 2019 performance test lists "0-60 mph | 3.1s" and calls it "the claimed 0-60 times from BMW".
+<https://www.motorradonline.de/supersportler/bmw-s-1000-rr-auf-der-eicma-supersportler-mit-207-ps-und-198-kg>
+
+| Used for   | Value                | Basis                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0–100 km/h | 3.1 s (**estimate**) | No BMW document that could be reached gives an acceleration time for the 2019 bike: the press kit's table is not online, and BMW Motorrad's own pages give none. The owner allows an estimate for a headline number BMW never published; this is the figure two magazines attribute to BMW. Bennetts' own measurement with the standard exhaust was slower ("0 - 60mph 4.50s"), so treat 3.1 s as a claim, not a test result. |
+
+### Not published, or conflicting — deliberately left out
+
+- **0–100 km/h:** not in any BMW document that could be reached; the headline number is the estimate above.
+- **Top speed:** BMW Motorrad Germany and UK give 299 km/h (used); BMW Motorrad USA gives 185 mph; the German press-kit table, as MOTORRAD reproduces it, reads "> 200 km/h". Bennetts' datalogger showed 175.1 mph.
+- **US power rating:** 151 kW (205 hp), at 13,500 rpm in the global press kit but at 13,000 rpm on BMW Motorrad USA's pages. The site uses the European 207 hp.
+- **Length:** 2,073 mm in the UK and US data (used); BMW Motorrad Germany prints 2.050 mm. Width with mirrors: 848 mm on BMW's pages, 846 mm in MOTORRAD's copy of the table.
+- **Dry weight** (175 kg without battery), **prices**, the **M Chassis Kit's** adjustment ranges, the brake caliper maker, wheel weights and the exhaust's absolute weight: not used, or not published.
+- **Front calipers:** the German data say radial four-piston fixed calipers; the UK and US data do not say radial. The site says "4-piston fixed".
+- Cycle World's dyno figure (182.7 hp) is a test result, not a BMW figure, and is not used.
+- No BMW source describes the fairing, windscreen, mirrors or handlebars in figures; those parts are not inspectable.
+
 ## Assets
 
 ### 3D model
