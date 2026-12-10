@@ -553,6 +553,101 @@ Car: **Lamborghini Aventador SVJ coupé** (launched August 2018; the 2019 model 
 - **The date the Nordschleife lap was driven**: the record release (26 July 2018) gives none.
 - **Price**: not used.
 - No Lamborghini source describes the SVJ's headlights, taillights or roof, so those parts are not inspectable.
+## Pagani Utopia
+
+Car: **Pagani Utopia coupé** (2023 on), the car Pagani revealed on 12 September 2022, in its standard specification. In the code each spec carries one of the ids below (`src/cars/pagani-utopia/info.ts`). Figures are as Pagani printed them: metric first, power as "HP" (metric horsepower) with bhp and kW alongside. Pagani's own pages and PDFs were read on 9 December 2026; the PDFs' text was copied out of a browser, so a few longer quotes are joined from fragments and abridged with "…".
+
+### `pagani-com` — Pagani Automobili, Utopia model page and specification table
+
+"Utopia", pagani.com, with its technical specification table (the same table as the PDF "Pagani Utopia – Dati tecnici", ENG, September 2022), and the launch press release PDF of September 2022 that the page's text follows.
+<https://www.pagani.com/pagani-utopia/>
+
+| Used for             | Value                                                        | Wording in the source                                                                                                                                                                      |
+| -------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Engine               | 60° V12, 5,980 cc, twin-turbo, by Mercedes-AMG               | "Pagani V12 60° 5980 cc twin turbochargers, developed on a bespoke basis by Mercedes-AMG"                                                                                                  |
+| Power                | 864 HP (635 kW) at 6,000 rpm                                 | "864 HP (635 kW) at 6000 RPM at 18 °C"                                                                                                                                                     |
+| Torque               | 1,100 Nm, 2,800–5,900 rpm                                    | "1100 Nm from 2800 RPM to 5900 RPM"                                                                                                                                                        |
+| Transmission         | 7-speed transverse, automated or manual, Xtrac               | "Pagani by Xtrac 7-speed transversal AMT (Automated Manual Transmission) or pure manual, with electro-mechanical differential"                                                             |
+| A real manual        | not a dual-clutch                                            | "a real seven-speed manual transmission has been developed" · "It would not be a dual-clutch transmission which is efficient, but heavy…"                                                  |
+| Dry weight           | 1,280 kg (2,822 lb)                                          | "1.280 Kg (2822 lb)"                                                                                                                                                                       |
+| Monocoque, subframes | Carbo-Titanium HP62 G2 / Carbo-Triax HP62; CrMo steel        | "Monocoque in Pagani Carbo-Titanium HP62 G2 and Carbo-Triax HP62 with front and rear tubular subframes in Cr-Mo alloy steel"                                                               |
+| Bodywork carbon      | new A-class carbon fibre, +38% stiffness                     | "a new type of A-class carbon fiber has been developed specifically for aesthetic applications" · "providing 38% of additional stiffness with the same density"                            |
+| Aero (prose)         | few add-ons; spoilers' job done by the shape                 | "very few aerodynamic add-ons yet is more efficient than ever" · "Where some hypercars have a multitude of spoilers, Utopia incorporates the function of these appendices…"                |
+| Dampers              | electronically controlled                                    | "Its active aerodynamics, combined with the electronically controlled shock absorbers…"                                                                                                    |
+| Suspension           | forged aluminium double wishbones, helical springs           | "Forged aluminum alloy independent double wishbone with helical springs and electronically controlled shock absorbers"                                                                     |
+| Mirrors              | set apart from the body                                      | "The side mirrors… are set apart from the body for better aerodynamic penetration"                                                                                                         |
+| Headlights (prose)   | shape after Vespa headlamps                                  | "inspired by objects from the 1950s like the streamlined headlamps of Vespa scooters"                                                                                                      |
+| Tail lights          | in the air extractors at the sides of the rear wings         | "The rear lights float at the sides of the rear wings, set into the air extractors."                                                                                                       |
+| Exhaust              | titanium, quad, ceramic-coated, just over 6 kg               | "The titanium quad exhaust, a personal monument and signature of the brand" · "It has a ceramic coating… just above 6 kilograms"                                                           |
+| Wheels               | forged monolithic aluminium, 21 in front, 22 in rear         | "APP forged monolithic aluminum alloy, 21" at the front and 22" at the rear"                                                                                                               |
+| Wheel extractor      | turbine-shaped carbon, draws hot air from the brakes         | "a turbine-shaped carbon fiber extractor which draws hot air away from the brakes"                                                                                                         |
+| Tyres                | P Zero Corsa 265/35 R21 / 325/30 R22; SottoZero              | "Pirelli PZero Corsa 265/35 R21 at the front and 325/30 R22 at the rear" · "Pirelli SottoZero for driving in low temperatures"                                                             |
+| Brakes               | Brembo carbon-ceramic, 410 x 38 / 390 x 34 mm, 6 / 4 pistons | "Pagani by Brembo 4 ventilated carbon-ceramic discs brake unit" · "410x38 mm with 6 pistons monolithic calipers at the front" · "390x34 mm with 4 pistons monolithic calipers at the rear" |
+| First series         | 99 coupés                                                    | "The first series of Utopia coupés… will be built in 99 units."                                                                                                                            |
+
+### `pagani-contents` — Pagani Automobili, "Utopia Technical Contents"
+
+"Pagani Utopia – Technical Contents", PDF, ENG, September 2022, linked from the Utopia press material.
+<https://www.pagani.com/app/uploads/2022/09/Pagani-Utopia_Contents_ENG.pdf>
+
+| Used for           | Value                                 | Wording in the source                                                                      |
+| ------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Power (bhp)        | 864 HP / 852 bhp (635 kW)             | "864 HP / 852 BHP (635 kW) at 6000 RPM"                                                    |
+| Rev limiter        | 6,700 rpm                             | "limiter to 6700 RPM"                                                                      |
+| Engine dry weight  | 262 kg                                | "Dry weight: 262 kg / 577 lb"                                                              |
+| Clutch             | triple-plate, larger diameter         | "New triple plate clutch system with increased diameter"                                   |
+| Aero balance       | 46 / 54 % front / rear                | "Aerodynamic balance of 46-54% throughout the entire speed envelope"                       |
+| Active aero        | at the rear, in the oval engine cover | "Active suspended aero on the rear, integrated within the elliptical design of the bonnet" |
+| Headlights         | faired, machined aluminium body       | "Covered front fairing headlights, with a body machined from solid aluminum alloy"         |
+| Tail lights        | styled after jet turbines             | "Suspended tail lights inspired by jet turbines"                                           |
+| Torsional rigidity | +10.5% over earlier Pagani road cars  | "+10,5% compared to previous Pagani road legal vehicles"                                   |
+| Stability control  | Bosch ESP 9.3                         | "Bosch ESP 9.3"                                                                            |
+
+### `pagani-roadster-2024` — Pagani Automobili, Utopia Roadster press release
+
+"Act Three, Scene Two: Pagani Utopia Roadster", Pagani press release, July 2024, with its technical specification PDF (linked under `utopia-top-speed-estimate` below). Used only for the car's code name (the `C10` in the corner label and spec-sheet kicker) and as the basis of the top-speed estimate below; none of the Roadster's other figures are used.
+<https://www.pagani.com/press/utopia-roadster/>
+
+| Used for  | Value                                      | Wording in the source                                                                                              |
+| --------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Code name | C10                                        | The release calls the car Project C10, "Utopia's code name" (confirmed through a web search; not quoted at length) |
+| Top speed | Roadster: 350 km/h, electronically limited | "350 km/h (217 mph) electronically limited" (Roadster specification sheet)                                         |
+
+### `caranddriver-utopia` — Car and Driver
+
+"2024 Pagani Utopia Review, Pricing, and Specs", Car and Driver, read in a browser on 9 December 2026.
+<https://www.caranddriver.com/pagani/utopia>
+
+| Used for                | Value                                             | Wording in the source                                                                                                          |
+| ----------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Doors                   | butterfly                                         | "butterfly opening doors"                                                                                                      |
+| Dimensions (model size) | 4,638 / 2,035 / 1,176 mm (182.6 / 80.1 / 46.3 in) | "Length: 182.6 in Width: 80.1 in Height: 46.3 in" (converted to metres in `manifest.ts` to size the model; not shown as specs) |
+
+### `utopia-sprint-estimate` — Estimate: Car and Driver, quoting Pagani (no Pagani document)
+
+Car and Driver's specification block lists 0–60 mph in 3.1–3.4 s, labelled "(C/D EST)", and its text says "Pagani estimates that it will reach the mile-a-minute mark in 3.1 seconds".
+<https://www.caranddriver.com/pagani/utopia>
+
+| Used for | Value                | Basis                                                                                                                                                                                                                                                                                     |
+| -------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0–60 mph | 3.1 s (**estimate**) | Pagani published no acceleration time for the coupé (none in the specification table, the technical contents or the press release; evo listed it as "TBC"). The site shows the figure Car and Driver attributes to Pagani, declared as an estimate. No Pagani document with it was found. |
+
+### `utopia-top-speed-estimate` — Estimate: Pagani's figure for the Utopia Roadster
+
+Pagani's Utopia Roadster specification sheet (July 2024; see `pagani-roadster-2024`) gives "350 km/h (217 mph) electronically limited".
+<https://pagani.com/app/uploads/2024/07/Pagani-Utopia-Roadster-Technical-Specifications-ENG.pdf>
+
+| Used for  | Value                  | Basis                                                                                                                                                                                                                                                                                                    |
+| --------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Top speed | 217 mph (**estimate**) | Pagani published no top speed for the coupé. The Roadster has the same engine, power and dry weight (1,280 kg) and is electronically limited to 350 km/h (217 mph); Car and Driver's own estimate for the coupé is the same 217 mph. Shown as an estimate, in mph as the sheet prints it alongside km/h. |
+
+### Utopia: not published — deliberately left out
+
+- **Dimensions** (length, width, height, wheelbase, track): Pagani published none for the coupé. Car and Driver's figures size the model only; Wikipedia's (4,597 / 2,037 / 1,169 mm, uncited) and the Roadster sheet's (4,673 / 2,060 / 1,165 mm) differ, so none is shown as a spec.
+- **0–100 km/h / 0–60 mph and top speed:** not published for the coupé; the headline numbers are the two estimates above.
+- **Drive layout, weight distribution, downforce, fuel tank, fuel economy and CO₂, price:** not found in Pagani's material. (Car and Driver lists an MSRP of $2,190,000 and estimated fuel economy; not used.)
+- **Door type in Pagani's own words:** Pagani's material does not name it; "butterfly" is Car and Driver's.
+- The Roadster's figures (its dimensions, the P Zero Winter tyre) are not mixed in, except the top speed used as the basis of the estimate.
 
 ## Assets
 
@@ -589,6 +684,9 @@ vecarz credits "2013 Ferrari laferrari" (https://sketchfab.com/3d-models/2013-fe
 This work is based on "Aventador SVJ Black-Ghost™️" (https://sketchfab.com/3d-models/aventador-svj-black-ghosttm-412e5ba4c1264a4fab97660ebc0695a4) by SDC PERFORMANCE™️ (https://sketchfab.com/3Duae) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/).
 
 **Modified:** repainted (paint, the carbon bonnet and roof to black metallic, the purple calipers and sill stripes and all wheel hardware to black; the badges kept with their original materials), split into separately named parts, simplified (tyres, rims, brakes, taillights and the rear mesh thinned) and compressed. **Non-commercial licence**; see the licence and provenance notes in [`MODEL.md`](MODEL.md#the-aventador-svj-model). The pipeline is `scripts/build-lamborghini-aventador-svj.sh`.
+This work is based on "Pagani Utopia 2023" (https://sketchfab.com/3d-models/pagani-utopia-2023-a8a0264c80714a21b6f3e2ab4b538b0b) by DFLEX (https://sketchfab.com/DFLEX) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+**Modified:** repainted (paint, trim, wheels and brakes to the site's black roles; the Pagani badges, the rear plate, the lamp reflectors and the engine keep their original colour textures, with their extra maps dropped), the dashboard's instrument-cluster photo replaced by the plain interior material, split into separately named parts, simplified and compressed. The file's internal names follow the _CSR Racing 2_ car-asset scheme — see the provenance note in [`MODEL.md`](MODEL.md#the-pagani-utopia-model). The pipeline is `scripts/build-pagani-utopia.sh`.
 
 ### Other assets
 
