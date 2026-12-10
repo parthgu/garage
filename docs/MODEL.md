@@ -8,6 +8,7 @@ Contents:
    - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
    - [The Mercedes-AMG GT3 Evo model](#the-mercedes-amg-gt3-evo-model): source, licence, provenance, pipeline
    - [The M3 GTR model](#the-m3-gtr-model): source, licence (non-commercial), provenance, pipeline
+   - [The McLaren Senna model](#the-mclaren-senna-model): source, licence, provenance, pipeline
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -297,6 +298,84 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bmw-m3-gt
 Built and checked with Blender 4.5.17 LTS against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b9c5b6ac9a46ae24` / `6093b60a782f6cff`. A different revision of the upload may need the constants adjusted; unknown material names are printed as `UNKNOWN MATERIALS`.
 
 Known rough edges, all in `shell_part()` / `classify()` if they want refining: shell triangles that straddle the hood's rear edge at the cowl (which has no seam strip) leave that edge slightly stepped when the hood is lifted; the door inner frames and the rear quarter panels stay with the body; the arch-flare bolts stay with the fender/body rather than a separate flare part.
+
+---
+
+## The McLaren Senna model
+
+|                 |                                                                                                                          |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Model           | ["McLaren Senna Free"](https://sketchfab.com/3d-models/mclaren-senna-free-ea3e43a6eb004853a87fe9c58422eb96)              |
+| Author          | Black Snow ([sketchfab.com/BlackSnow02](https://sketchfab.com/BlackSnow02)), the same uploader as the Porsche            |
+| Licence         | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) per the download's `license.txt`; see the provenance note below |
+| Source file     | glTF download: 276 meshes, 37 materials, no textures, 407,593 triangles, 27 MB                                           |
+| In the repo     | `public/models/mclaren-senna/car.glb` (**2.39 MB**, 349,245 triangles, 107 mesh nodes, no textures) + `binding.json`     |
+| Not in the repo | the raw download, which lives in the git-ignored `public/models/local/mclaren-senna/src/`                                |
+
+Required credit (also in the README, `docs/SOURCES.md` and the site UI), from the download's `license.txt`:
+
+> This work is based on "McLaren Senna Free" (https://sketchfab.com/3d-models/mclaren-senna-free-ea3e43a6eb004853a87fe9c58422eb96) by Black Snow (https://sketchfab.com/BlackSnow02) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: repainted, split into parts, simplified and compressed.
+
+### What this particular car is
+
+A **McLaren Senna road car** (2018 on), not the track-only Senna GTR, judged from the geometry: the double-element wing on top-mounted swan-neck pylons with tall end plates running down to the rear corners, the deck-exit exhaust with three tips (the EU fit), the two slim taillight blades on the trailing edge of the deck, the split headlight / daytime-running-light units, the roof snorkel, the rear fenders with the big upper intake and the lower brake-duct intake, and the dihedral doors that take part of the roof with them. It is painted blue in the source, with carbon splitter, bonnet centre, roof and aero.
+
+The site's copy describes the stock road car from McLaren's own press kit and specification sheet (`docs/SOURCES.md`). Things the model gets wrong or simplifies:
+
+- the **brakes** are not the Senna's CCM-R set: they are the same borrowed `amdb11_*` (Aston Martin DB11) discs and calipers as the Porsche's, with red calipers;
+- the **doors** differ: the right door has the optional glazed lower panel, the left a solid one;
+- the wing and two small side-skirt pieces are named `_GTR` in the source (`rear_spoiler_GTR`, `sideskirt_*_GTR`), the track-only car's name; the copy describes the road car regardless;
+- the **tyres** are a generic mesh with the same naming as the Porsche download's (`Object_4.00x`, material `Scene_-_Root`), and the engine, gearbox and suspension are simplified stand-ins (see the provenance note); a driveshaft and transfer case run forward to a front differential, left over from an all-wheel-drive base car (the Senna is rear-wheel drive), so the build leaves them hidden in `body` rather than in `engine`;
+- the cabin is complete but simple, and the radiators are a left/right pair in the nose rather than the Senna's single central one.
+
+### A note on provenance
+
+For the owner's information, as for the Porsche (same uploader). The download's internal names point to a **driving-sim vehicle mod** rather than to an original modelling job:
+
+- Every node is prefixed **`euansenna_`**, a name that is not the uploader's, and the source file is called `senna.fbx`.
+- The part list follows the same vehicle-mod convention as the Porsche's `TwiXeR_992_` download, often with identical names: `coilover_F/R`, `halfshaft_FL/FR/RL/RR`, `hub_F/R`, `lowerarm_mount_F/R`, `swaybar_link_F/R`, `tierod_F/R`, `steeringrack_boot`, `fuel_tank_L/R`, `radhose_*`, `skidplate`, `decals_gauges_tcs`, eleven stacked gear-indicator quads `display1..7/D/L/N/P/R`, and configurator variants (`roof_hardtop`, `flank_hardtop`, `trunklid_stock`, `rear_wheelhouse_stock_*`, `rear_spoiler_GTR`, `sideskirt_*_GTR`, and a second driver's seat, `seat_FL_stig`).
+- Half the chassis and engine materials are named after another car: **`scintilla_engine`** and **`scintilla_main`** (23 and 14 meshes). The Civetta Scintilla is a fictional car in the driving simulator BeamNG.drive, whose mods use exactly this `hardtop` / `stock` / variant layout.
+- The brakes are **`amdb11_*`** (Aston Martin DB11), borrowed from another asset, and the tyres are named `Object_4.00x` / `Scene_-_Root`, as in the Porsche download.
+- Some material names are Italian (`cuciture`, stitching; `cinture`, belts) and one is pinyin (`heiquan`, black ring), which suggests parts from more than one author.
+- The download has no textures at all, and the Sketchfab page gives no making-of evidence.
+
+So, as with the Porsche, it is likely the uploader could not actually grant CC-BY on this geometry. The owner accepted the model on the strength of its published licence. Backing out is one change: delete `public/models/mclaren-senna/car.glb` (the page then says "model unavailable"), or remove the car from `cars` in `src/cars/index.ts`.
+
+### What the pipeline does
+
+`scripts/build-mclaren-senna.sh` runs two steps:
+
+1. **`scripts/blender/build_mclaren-senna.py`** (headless Blender), copied from the Porsche script because the download is also organised by **part**: every mesh hangs under a group named after what it is (`euansenna_hood`, `euansenna_door_L`, `euansenna_flank_R`, …) and carries one material. It
+   - bakes every mesh to world space (flattening the `Sketchfab_model / senna.fbx / RootNode` wrappers);
+   - **drops the duplicate variants**: the second driver's seat (`seat_FL_stig`, 4 cm behind the first) and the eleven gear-indicator quads stacked on one spot;
+   - maps each mesh to a manifest part from its group name (wheels, tyres and brakes by position, since their group names do not say which corner) and to a **role** material from its source material. That gives the car the site's black finish: the blue paint (`sennapaint*`), the carbon (`a_carbon`), the grey trim and the red calipers all become roles;
+   - **splits three groups by connected island**, because each holds several parts: the rear clamshell (`flank_hardtop`) into the deck (`decklid`), the wing's swan-neck pylons (`wing`), the two taillight blades (`taillight_l` / `taillight_r`) and the roof snorkel (`roof`); the cabin frame (`roof_hardtop`) into the carbon roof panel (`roof`) and the pillars, sills and headliner (`body`); and the rear bumper (`bumper_R`) into the bumper and the one-piece double diffuser below it (`diffuser`);
+   - **keeps** the McLaren badge on the nose and on the wheel centres (`*__keep_badge`) and the McLaren and SENNA lettering on the tail (`decklid__keep_lettering`, `bumper_rear__keep_lettering`). They are modelled geometry with a plain light-grey material (the download has no textures);
+   - joins everything into one node per part and material, named `<part>__<material>`, so `binding.json` needs no part map.
+2. **`scripts/optimize-model.mjs`** with per-part budgets: tyre tread, calipers, the cabin, the chassis underneath, the engine and the deck's inner trim are simplified; painted panels, glass, carbon aero and lights are left alone. There are no textures; geometry is Meshopt-compressed.
+
+|           | Source             | Shipped                                               |
+| --------- | ------------------ | ----------------------------------------------------- |
+| Triangles | 407,593            | 349,245 (variants dropped; tyres, cabin, chassis cut) |
+| File size | 27 MB (glTF + bin) | 2.39 MB                                               |
+
+The binding sets **`doubleSided: true`**: every source material is double-sided and many panels (fender liners, aero blades, the deck's louvres) are single sheets, which would otherwise be see-through from behind.
+
+Parts that differ from the Porsche: new **`fender_rl` / `fender_rr`** (the rear fenders with the side intakes, which are separate panels on this car), **`taillight_l` / `taillight_r`** (two blades rather than a full-width strip) and **`glass_rear`** (the clear engine cover over the plenum, behind the cabin); no `radiator` and no `glass_side_*` (the door glass moves with the dihedral doors). `decklid` is the whole rear clamshell, `engine` the V8, turbos, intercoolers and gearbox behind the cabin, and the headlights leave with the front bumper.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to public/models/local/mclaren-senna/src/  (scene.gltf, scene.bin, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-mclaren-senna.sh
+#    -> public/models/mclaren-senna/car.glb, then prints the binding check
+```
+
+Built and checked with **Blender 5.3.1** against the download whose `scene.gltf` / `scene.bin` SHA-256 start `76206d529fbab440` / `eb27c0da113e0439`. It was not run on 4.x. The one change from the Porsche template for 5.x is that the role materials no longer set `Material.use_nodes = False` (deprecated in 5.x); nothing else in the template needed changing.
+
+Known rough edges: the island rules in `split_island()` are boxes in the model's own coordinates, so a different revision of the upload may need them adjusted; the door inner frames, sills and A-pillars stay with the body (they are one island with the roof frame), so only the door skins, glass and cards move; the rear-wheelhouse liners and the frunk tub stay in `body`; the gear-indicator quads were dropped, so the dash shows no gear.
 
 ---
 
