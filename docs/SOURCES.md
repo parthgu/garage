@@ -326,6 +326,96 @@ Car: **2001 BMW M3 GTR road version** (E46), the street-legal M3 GTR announced a
 - The engine code (P60B40) appears only in the undated BMW M magazine article, so it is not used.
 - No official source describes the road car's lights, mirrors, side gills or exhaust; those parts are not inspectable.
 
+## Ferrari LaFerrari
+
+Car: **Ferrari LaFerrari** (2013), the limited-series hybrid coupé, not the later Aperta. In the code each spec carries one of the ids below (`src/cars/ferrari-laferrari/info.ts`). Figures are **as Ferrari printed them**: metric, with power in CV. Ferrari's Media Centre copy of the launch release is behind a login, so the release is cited from PR Newswire, where Ferrari issued it ("News provided by Ferrari").
+
+### `ferrari-2013-geneva-press` — Ferrari press release, Geneva 2013 launch
+
+"The LaFerrari unveiled at Geneva", Ferrari S.p.A., 5 March 2013, with its technical specifications table.
+<https://www.prnewswire.com/news-releases/the-laferrari-unveiled-at-geneva-195229671.html>
+
+| Used for              | Value                                            | Wording in the source                                                                                                                                                                                                           |
+| --------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Launch, 499 built     | Geneva, March 2013                               | "limited-series special, of which just 499 will be built, made its world debut today at the Geneva International Motor Show"                                                                                                    |
+| 0-100 / 0-200 / 0-300 | <3 s / <7 s / 15 s                               | "0-100 km/h <3 sec" · "0-200 km/h <7 sec" · "0-300 km/h 15 sec" (table)                                                                                                                                                         |
+| Top speed             | >350 km/h                                        | "Maximum speed over 350 km/h" (table)                                                                                                                                                                                           |
+| Power                 | 963 CV combined; V12 800 CV; motor 120 kW        | "Total maximum power 963 CV" · "V12 maximum power\* 800 CV @9000 rpm", "\* with dynamic ram effect" · "Electric motor output 120 Kw (163 CV)"                                                                                   |
+| Torque                | >900 Nm combined; V12 700 Nm                     | "Total maximum torque >900 Nm" · "V12 maximum torque 700 Nm @6750 rpm"                                                                                                                                                          |
+| Engine                | 65° V12, 6,262 cc, 13.5:1, 9,250 rpm             | "65-deg. V12" · "Total displacement 6262 cc" · "Compression ratio 13.5:1" · "Maximum revs 9250 rpm"                                                                                                                             |
+| Gearbox               | 7-speed dual-clutch                              | "Gearbox 7-speed DCT" · "the F1 dual-clutch gearbox"                                                                                                                                                                            |
+| Dimensions            | 4,702 / 1,992 / 1,116 mm; wheelbase 2,650 mm     | "Length 4702 mm" · "Width 1992 mm" · "Height 1116 mm" · "Wheelbase 2650 mm"                                                                                                                                                     |
+| Weight distribution   | 41 / 59 %                                        | "Weight distribution 41% fr, 59% r"                                                                                                                                                                                             |
+| HY-KERS               | two motors; battery on the chassis floor         | "two electric motors developed in collaboration with Magneti Marelli – one powering the driven wheels and the second the ancillaries" · "a battery pack attached to the floor of the chassis"                                   |
+| Battery weight        | 60 kg                                            | "the batteries weigh just 60 kg"                                                                                                                                                                                                |
+| Chassis               | four carbon types                                | "four different types of carbon-fibre, all hand-laminated and autoclave-cured in the racing department"                                                                                                                         |
+| Seat                  | fixed; pedals and wheel adjust                   | "The seat is fixed and tailored to the driver while both the pedal box and steering wheel are adjustable."                                                                                                                      |
+| Brakes                | Brembo CCM; 398 x 223 x 36 / 380 x 253 x 34      | "Carbon ceramic brakes (Brembo)" · "Front 398 x 223 x 36 mm" · "Rear 380 x 253 x 34 mm" · "new lightweight callipers designed to guarantee correct cooling and carbon-ceramic material (CCM) discs featuring a new composition" |
+| Tyres                 | 265/30 R19, 345/30 R20, Pirelli P Zero           | "Tyres (Pirelli P-Zero)" · "Front 265/30 - 19" · "Rear 345/30 - 20"                                                                                                                                                             |
+| Active aero           | front diffusers + vane; rear diffusers + spoiler | "active aerodynamic devices front (diffusers and guide vane on the underbody) and rear (diffusers and rear spoiler)", which "deploy automatically"                                                                              |
+| Aero efficiency       | nearly 3                                         | "aerodynamic efficiency… with a coefficient of nearly 3" · "CFD analysis and… F1 Wind Tunnel"                                                                                                                                   |
+| CO2                   | 330 g/km                                         | "CO2 emissions\*\* 330 g/km", "\*\*Undergoing homologation"                                                                                                                                                                     |
+
+### `ferrari-com-laferrari` — ferrari.com model page
+
+"LaFerrari (2013)", Ferrari S.p.A., undated; read 9 December 2026.
+<https://www.ferrari.com/en-EN/auto/laferrari>
+
+| Used for          | Value                            | Wording in the source                                                                                                                                                                                                                                             |
+| ----------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0-100 km/h (note) | 2.9 s                            | The headline box reads "2.9" / "sec" / "0-100 KM/H"; the page's own table says "<3" sec, like the launch release                                                                                                                                                  |
+| CO2 (note)        | 340 g/km                         | The headline box shows 340 g/km; the page's text and table say 330 g/km                                                                                                                                                                                           |
+| Doors and sills   | T1000 carbon fibre               | "T1000 unidirectional tape and fabric was used in areas that are important for passenger compartment protection, such as the doors and the sills."                                                                                                                |
+| Tub               | T800                             | "Most of the tub was made of T800 with both fabric and unidirectional tape strategically hand laid up…"                                                                                                                                                           |
+| Front aero        | front diffuser flaps, guide vane | "flaps on the front diffuser rise to increase expansion and generate the downforce required to balance that at the rear" · "The guide vane on the front underbody, which at high speeds channels excess air away from the front radiator to reduce drag, closes…" |
+| Rear aero         | rear diffuser flaps, spoiler     | "the flaps on the rear diffuser rise to increase air expansion and thus extraction capacity" · "a large adjustable spoiler which deploys automatically only when required"                                                                                        |
+| Ram effect        | +5 CV                            | "A pair of engine air intakes on the top of the rear wheelarches boost dynamic ram effect which increases power output by 5 cv."                                                                                                                                  |
+| Stopping distance | -30 m from 200 km/h              | "a 30 m reduction in stopping distances from 200 to 0 km/h"                                                                                                                                                                                                       |
+
+### `ferrari-com-laferrari-2017-archive` — ferrari.com, earlier model page (archived)
+
+"Ferrari LaFerrari: First Hybrid with 963 CV", Ferrari S.p.A., the model page as captured by the Wayback Machine on 24 December 2017 (the original is gone).
+<http://web.archive.org/web/20171224002102/http://auto.ferrari.com:80/en_en/sports-cars-models/past-models/laferrari/>
+
+| Used for            | Value                       | Wording in the source                                                                                                                                                  |
+| ------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chassis versus Enzo | +27% / +22% / -20%          | "over the chassis of the Enzo Ferrari, with torsional rigidity increased by 27 per cent and beam stiffness up by 22 per cent, while weight has dropped by 20 per cent" |
+| Battery             | 120 cells, 8 modules, 60 kg | "120 cells assembled into eight 15-cell modules … weighing just 60 kg"                                                                                                 |
+| Seat                | part of the chassis         | "the seat structure which is part of the chassis"                                                                                                                      |
+
+### `ferrari-mag-definitive-2024` — Ferrari Magazine
+
+"The Definitive Ferrari", Ferrari Magazine, 27 June 2024.
+<https://www.ferrari.com/en-EN/magazine/articles/the-definitive-ferrari-laferrari>
+
+| Used for | Value     | Wording in the source                                                                        |
+| -------- | --------- | -------------------------------------------------------------------------------------------- |
+| Doors    | Butterfly | Photo caption: "the dramatic butterfly doors just added to the LaFerrari's sense of theatre" |
+
+### `ferrari-mag-trailblazer-2023` — Ferrari Magazine
+
+"The LaFerrari: A true trailblazer", Ferrari Magazine, 18 July 2023.
+<https://www.ferrari.com/en-EN/magazine/articles/the-laferrari-a-true-trailblazer>
+
+| Used for   | Value      | Wording in the source        |
+| ---------- | ---------- | ---------------------------- |
+| Production | 499 coupés | "Just 499 coupés were built" |
+
+### LaFerrari: not published, or conflicting — deliberately left out
+
+- **No estimates.** Ferrari published all three headline numbers.
+- **0-100 km/h:** "<3 sec" in the launch release and in the tables of both ferrari.com pages; the current page's headline box says 2.9 sec. The site uses "<3" and gives 2.9 in the note.
+- **0-200 km/h:** "<7 sec" in 2013; Ferrari Magazine later wrote 6.9 seconds. The site uses the 2013 figure.
+- **Top speed:** "over 350 km/h" in 2013 and "> 350" on the current page; Ferrari Magazine (2023) writes a plain 350 km/h.
+- **CO2:** 330 g/km (2013, "undergoing homologation") against 340 g/km in the current page's headline box; the site shows 330 and notes the other. Ferrari published no fuel-consumption figure.
+- **Weight:** Ferrari published no dry or kerb weight for the coupé, only the 41/59 distribution. Left out.
+- **Downforce:** no figure in kg or N in any Ferrari source, only the "nearly 3" efficiency coefficient. Left out.
+- **Brake discs:** printed as "398 x 223 x 36" and "380 x 253 x 34" mm without saying which number is which; the site prints them as Ferrari did.
+- **Rear tyre:** 345/30 R20 in every table; the prose of two ferrari.com pages says "345/20 R 20s", a typo.
+- **Bore and stroke:** the 2013 release prints "94 x 752 mm" (a typo for the 94 x 75.2 mm on the current page); left out.
+- **Chassis code:** the "F150" project code does not appear in these Ferrari documents, so the site does not use it.
+- **Lights, mirrors, tailpipes, roof:** no Ferrari source describes them, so those parts are not inspectable. The roof opens the chassis copy (the tub's carbon fibre), not a roof-specific claim.
+
 ## Assets
 
 ### 3D model
@@ -347,6 +437,14 @@ The model's Sketchfab description thanks "Gin Kern Creative Cloud" for sharing i
 This work is based on "BMW M3 GTR E46 Street ACschnitzer BlackEdition" (https://sketchfab.com/3d-models/bmw-m3-gtr-e46-street-acschnitzer-blackedition-7f060f9d44b74c34a5184399a6cfc6d7) by Alex.Ka. (https://sketchfab.com/Alex.Ka.) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/).
 
 **Modified:** repainted (paint to black metallic, wheels and trim to black; original badges, plates, lamp and grille-mesh textures kept), a dashboard decal removed, split into separately named parts and compressed. **Non-commercial licence**; the uploader states the geometry comes from the game _Need for Speed: Most Wanted_ (2005) — see the licence and provenance notes in [`MODEL.md`](MODEL.md#the-m3-gtr-model). The pipeline is `scripts/build-bmw-m3-gtr-e46.sh`.
+
+**Ferrari LaFerrari.** This work is based on "Ferrari Laferrari | www.vecarz.com" (https://sketchfab.com/3d-models/ferrari-laferrari-wwwvecarzcom-979f7085012e4d6399f38de3f9c39012) by vecarz (https://sketchfab.com/heynic) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+vecarz credits "2013 Ferrari laferrari" (https://sketchfab.com/3d-models/2013-ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48) by XENVOR creations (srineshchethiya) (https://sketchfab.com/srineshchethiya), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+**Modified:** repainted (paint to black metallic, the carbon, wheel and brake hardware to the site's own materials; the badges and lettering, the wheel centre caps and the cabin's sticker sheet kept with their original textures), split into separately named parts, simplified and compressed. The pipeline is `scripts/build-ferrari-laferrari.sh`; see [`MODEL.md`](MODEL.md#the-laferrari-model), which also has a provenance note.
+
+**Licence of the modified model:** `public/models/ferrari-laferrari/car.glb` is an adaptation of a CC-BY-NC-SA-4.0 work, so it is licensed under [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) as well: non-commercial use only, and adaptations of it must carry the same licence. This applies to the model file only, not to the site's code.
 
 ### Other assets
 
