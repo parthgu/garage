@@ -1,0 +1,19 @@
+{
+  "name": "Lamborghini Urus - \"Urus Absolut™️\" by SDC PERFORMANCE™️, CC-BY-NC-4.0, modified",
+  "file": "car.glb",
+  "forward": "+z",
+  "defaultRole": "trim",
+  "materials": {
+    "keep_*": "keep"
+  },
+  "doubleSided": true,
+  "credit": {
+    "title": "Urus Absolut™️",
+    "author": "SDC PERFORMANCE™️",
+    "license": "CC-BY-NC-4.0",
+    "url": "https://sketchfab.com/3d-models/urus-absoluttm-914bbca2f7f54783a00062a695bae0ea",
+    "authorUrl": "https://sketchfab.com/3Duae",
+    "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+    "changes": "modified: repainted, split into parts, simplified and compressed"
+  }
+}
