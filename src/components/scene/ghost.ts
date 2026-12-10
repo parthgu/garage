@@ -24,6 +24,8 @@ const ORDER = { prepass: 6, solid: 6.5, glass: 7 };
 
 /** fills a slot of a multi-material copy that has nothing to draw there */
 const SKIP = new MeshBasicMaterial({ visible: false });
+// (shared by every car: it is not freed with one of them, see `releaseModel`)
+SKIP.userData.shared = true;
 
 const depthOnly = new Map<Side, Material>();
 
@@ -31,7 +33,11 @@ const depthOnly = new Map<Side, Material>();
 function prepassFor(m: Material): Material {
   // cut-outs have to discard the same pixels as the material itself, so they bring its shader along
   if (m.alphaTest > 0 || m.alphaHash) return asPrepass(cloneMaterial(m));
-  if (!depthOnly.has(m.side)) depthOnly.set(m.side, asPrepass(new MeshBasicMaterial({ side: m.side })));
+  if (!depthOnly.has(m.side)) {
+    const shared = asPrepass(new MeshBasicMaterial({ side: m.side }));
+    shared.userData.shared = true;
+    depthOnly.set(m.side, shared);
+  }
   return depthOnly.get(m.side)!;
 }
 

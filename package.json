@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "model:inspect": "node scripts/inspect-model.mjs",
-    "model:optimize": "node scripts/optimize-model.mjs"
+    "model:optimize": "node scripts/optimize-model.mjs",
+    "car:check": "tsx scripts/check-car.mts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

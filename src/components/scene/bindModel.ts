@@ -64,6 +64,8 @@ export function patternToRegex(pattern: string) {
  */
 const PICK_MATERIAL = "pick";
 const pickOnly = new MeshBasicMaterial({ visible: false });
+// (shared by every car: it is not freed with one of them, see `releaseModel`)
+pickOnly.userData.shared = true;
 
 /** GLTFLoader sanitises node names; the original is kept in userData.name. */
 const nameOf = (o: Object3D) => (typeof o.userData?.name === "string" ? o.userData.name : o.name) as string;

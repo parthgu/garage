@@ -10,7 +10,7 @@ import type { CarManifest } from "@/cars/types";
 import { useGarage } from "@/state/store";
 import { partTravel } from "./bindModel";
 import { ContactShadow } from "./ContactShadow";
-import { bindOnce, loadBinding, modelUrl } from "./loadModel";
+import { bindOnce, holdModel, loadBinding, modelUrl } from "./loadModel";
 import { applyGhost } from "./ghost";
 import { type CarSlot, runtime } from "./runtime";
 import { LAYER_OUTLINE, stage } from "./stage";
@@ -59,6 +59,7 @@ export function Car({ car, index }: { car: CarManifest; index: number }) {
     const reducedMotion = useGarage.getState().reducedMotion;
     const mine: CarSlot = { bound, group: group.current!, arrive: reducedMotion ? 0 : 1, nudge: 0, shadowVersion: 0 };
     runtime.cars[index] = mine;
+    holdModel(car.slug, modelUrl(dir, binding), bound);
     setSlot(mine);
     useGarage.getState().settle(car.slug, "ready", { standIn: !!binding.standIn, name: binding.name, credit: binding.credit ?? null });
     // The lineup shows only the front of a car: the rest of it (rear lights, plate, the
@@ -78,8 +79,10 @@ export function Car({ car, index }: { car: CarManifest; index: number }) {
     return () => {
       t?.kill();
       if (runtime.cars[index] === mine) runtime.cars[index] = null;
+      // unloaded (see Scene): the row waits for its car again
+      useGarage.getState().settle(car.slug, "idle");
     };
-  }, [bound, binding, car, index, invalidate, get]);
+  }, [bound, binding, car, dir, index, invalidate, get]);
 
   // ---- warm up the "ghosted" shader variants so the first inspect doesn't hitch -----
   useEffect(() => {

@@ -39,8 +39,8 @@ interface GarageState {
   /** per car slug */
   status: Record<string, ModelStatus>;
   meta: Record<string, ModelMeta>;
-  /** the lowest lineup row that has been on screen so far: models load in order, a little ahead of it */
-  reach: number;
+  /** the lineup rows on screen (first..last): models load around them, and the cars far from them are unloaded */
+  rows: { first: number; last: number };
   reducedMotion: boolean;
   /** a car is on its way into the viewer or back to its row (the lineup doesn't scroll meanwhile) */
   swooping: boolean;
@@ -60,7 +60,7 @@ interface GarageState {
   setExplode: (v: number) => void;
   toggleAirflow: () => void;
   settle: (slug: string, status: ModelStatus, meta?: ModelMeta) => void;
-  setReach: (row: number) => void;
+  setRows: (first: number, last: number) => void;
   setReducedMotion: (v: boolean) => void;
   setSwooping: (v: boolean) => void;
 }
@@ -78,7 +78,7 @@ export const useGarage = create<GarageState>((set, get) => ({
   specs: false,
   status: {},
   meta: {},
-  reach: 0,
+  rows: { first: 0, last: 0 },
   reducedMotion: false,
   swooping: false,
 
@@ -88,7 +88,7 @@ export const useGarage = create<GarageState>((set, get) => ({
     const status = get().status[car.slug] ?? "idle";
     if (status === "missing" || !runtime.cars[index]) {
       // not there (yet): keep the wish, and make sure this car's model is being loaded
-      if (status !== "missing") set({ pending: index, reach: Math.max(get().reach, index) });
+      if (status !== "missing") set({ pending: index });
       return;
     }
     // the viewer's code reads the car on show imperatively: make it this one before anything renders
@@ -127,8 +127,9 @@ export const useGarage = create<GarageState>((set, get) => ({
       else if (status === "missing") set({ pending: null });
     }
   },
-  setReach: (row) => {
-    if (row > get().reach) set({ reach: row });
+  setRows: (first, last) => {
+    const { rows } = get();
+    if (rows.first !== first || rows.last !== last) set({ rows: { first, last } });
   },
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
   setSwooping: (swooping) => {

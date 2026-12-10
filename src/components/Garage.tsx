@@ -159,8 +159,9 @@ export function Garage({ initial }: { initial?: string }) {
         if (counter.current) counter.current.textContent = two(nearest + 1);
       }
       if (hint.current) hint.current.style.opacity = String(1 - smooth(8, 140, scroll));
-      // models load a row ahead of the lowest row that has been on screen
-      useGarage.getState().setReach(Math.floor((scroll + size.h - layout.intro) / layout.rowH));
+      // the rows on screen: the models around them are loaded, the ones far from them unloaded (see scene/Scene)
+      const row = (y: number) => Math.min(cars.length - 1, Math.max(0, Math.floor((y - layout.intro) / layout.rowH)));
+      useGarage.getState().setRows(row(scroll), row(scroll + size.h));
     };
 
     // Once, as soon as the real size is known: a car's own address starts at that car's row,
