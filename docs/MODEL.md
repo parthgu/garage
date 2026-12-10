@@ -8,6 +8,7 @@ Contents:
    - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
    - [The Mercedes-AMG GT3 Evo model](#the-mercedes-amg-gt3-evo-model): source, licence, provenance, pipeline
    - [The M3 GTR model](#the-m3-gtr-model): source, licence (non-commercial), provenance, pipeline
+   - [The Rolls-Royce Ghost model](#the-rolls-royce-ghost-model): source, licence, provenance (a likely BeamNG mod), pipeline
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -297,6 +298,91 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bmw-m3-gt
 Built and checked with Blender 4.5.17 LTS against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b9c5b6ac9a46ae24` / `6093b60a782f6cff`. A different revision of the upload may need the constants adjusted; unknown material names are printed as `UNKNOWN MATERIALS`.
 
 Known rough edges, all in `shell_part()` / `classify()` if they want refining: shell triangles that straddle the hood's rear edge at the cowl (which has no seam strip) leave that edge slightly stepped when the hood is lifted; the door inner frames and the rear quarter panels stay with the body; the arch-flare bolts stay with the fender/body rather than a separate flare part.
+
+---
+
+## The Rolls-Royce Ghost model
+
+|                 |                                                                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Model           | ["Rolls-Royce Ghost"](https://sketchfab.com/3d-models/rolls-royce-ghost-4a590f4afa094fa8b407a14db77a63a8) (first generation, Series II) |
+| Author          | Black Snow ([sketchfab.com/BlackSnow02](https://sketchfab.com/BlackSnow02)), the uploader of the Porsche                                |
+| Licence         | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) per the download's `license.txt`. See the provenance note below                |
+| Source file     | glTF download: 374 nodes, 281 meshes, 70 materials, no textures, 765,829 triangles, 37 MB                                               |
+| In the repo     | `public/models/rolls-royce-ghost/car.glb` (**2.44 MB**, 350,333 triangles, 98 mesh nodes, no textures) + `binding.json`                 |
+| Not in the repo | the raw download, which lives in the git-ignored `public/models/local/rolls-royce-ghost/source/`                                        |
+
+Required credit (also in the README, `docs/SOURCES.md` and the site UI), from the download's `license.txt`:
+
+> This work is based on "Rolls-Royce Ghost" (https://sketchfab.com/3d-models/rolls-royce-ghost-4a590f4afa094fa8b407a14db77a63a8) by Black Snow (https://sketchfab.com/BlackSnow02) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: repainted, split into parts, simplified and compressed.
+
+### What this particular car is
+
+The listing says only "Rolls-Royce Ghost", a name Rolls-Royce has used for two generations (2009–2020 and 2020 on), each with a "Series II" facelift (2014 and 2024). The geometry is the **first-generation Ghost in its Series II form (2014–2020)**:
+
+- the body is the first generation's: the upright rear with the number-plate recess under a full-width bright strip and the RR badge, the vertical inverted-U tail lamps, and the indicator repeater with an RR badge low on each front wing. The 2020 car's flush, smoother body and slimmer lamps are not there;
+- the headlamps are the 2014 Series II units, which Rolls-Royce describes as re-sculpted and framed by an unbroken daytime running light (`docs/SOURCES.md`, `rr-ghost-ii-kit-2014`): in the model the running light is a line drawn beneath and around each lamp;
+- the bonnet has the tapered "wake channel" that Series II introduced: two creases running back from the Spirit of Ecstasy.
+
+It is a standard-wheelbase car (3.21 m between the axles in the model's own units), right-hand drive, with coach doors at the rear, a sunroof, and screens and wooden tables in the backs of the front seats. The download is painted two-tone, grey with a black bonnet and grille shell, which the site repaints black like every other car.
+
+Things the model gets wrong or simplifies, and the site's copy (which describes the stock car from Rolls-Royce's own material) does not follow:
+
+- the wheels are a split five-spoke design that could not be matched to any wheel in Rolls-Royce's Series II material (19-inch standard, 21-inch forged optional);
+- the brakes are borrowed from another car's asset (`amdb11_*`, see below), with purple calipers;
+- the engine is a stand-in built from game parts (see below), not a V12;
+- the proportions are slightly off: scaled to the real car's 5.40 m length, the model's wheelbase is 3.25 m (the real one is 3.295 m);
+- the materials are flat colours: the download carries no textures, so badges and dials are modelled shapes only.
+
+### A note on provenance
+
+The names inside the download point to a mod for the driving simulator **BeamNG.drive**, as the Porsche's did to a game:
+
+- **`etk_engine_i6`**, **`etk_wheel_05a`** and **`gavril_v8`** are material names. ETK and Gavril are fictional car brands of BeamNG.drive, and the names read as that game's own engine and wheel materials: the engine under the bonnet is shaded with the materials of that game's inline-six and V8, and the wheel's polished faces use an ETK wheel material.
+- **`vehicle_generic_glasswindows2`** (the windscreen's material) is a shared BeamNG material name.
+- The part list follows a BeamNG vehicle's jbeam layout, prefixed with the mod's name **`rrghost_`**: `engbaycrap`, `strutbrace_F`, `radsupport`, `tierod_F`, `swaybar_R`, `halfshaft_F`, `bumperbar_F`, `decals_gauges_abs` / `_esc` / `_tcs` / `_parkingbrake`, `needle_speedo`, `needle_tacho`, and a `_b` variant beside most parts (`trunk_b`, `fender_R_b`, `grille_b`, `exhausttip_L_b`), as mod configurators lay out alternatives. Two tailpipe variants sit in the same place.
+- The brakes are named **`amdb11_*`** (Aston Martin DB11) and the tyres `Object_4.00x` with the material `Scene_-_Root`: the same borrowed brake and tyre assets, under the same names, as in this uploader's Porsche download.
+- The Sketchfab file was converted from `rolls-royce ghost.fbx` (generator `Sketchfab-15.83.0`), and carries no textures.
+
+So it is likely the uploader could not grant CC-BY on this geometry, as with the Porsche. The owner accepted this model on the strength of its published licence. Backing out is one change: delete `public/models/rolls-royce-ghost/car.glb` (the page then says "model unavailable"), or remove the car from `cars` in `src/cars/index.ts`.
+
+### What the pipeline does
+
+`scripts/build-rolls-royce-ghost.sh` runs two steps:
+
+1. **`scripts/blender/build_rolls-royce-ghost.py`** (headless Blender), copied from the Porsche script: the download is organised by **part** (each mesh hangs under a group such as `rrghost_door_FL`, `rrghost_hood`, `rrghost_taillightglass_R` and has one material), so the script mostly renames. It
+   - bakes every mesh to world space (flattening the `Sketchfab_model / rolls-royce ghost.fbx / RootNode` wrappers);
+   - drops the duplicate tailpipe variants, the transparent RR decals on the headrests (alpha 0), the two-triangle warning-lamp decals on the dash and a decal on each caliper;
+   - maps each mesh to a manifest part from its group name (wheels, tyres and brakes by position) and to a **role** material from its source material. The four doors are separate parts (`door_fl`, `door_fr`, `door_rl`, `door_rr`), each with its window and door card; the fixed quarter windows are `glass_side_*`; the strip of running lights behind the bumper is split between the two headlights;
+   - **keeps** the Rolls-Royce badges with their original materials: the RR on the grille, on the boot lid and on the two indicator repeaters (`*__keep_badge`), and the RR on the engine cover (`engine__keep_badge_engine`). The Spirit of Ecstasy is modelled as part of the grille's bright metal and is shaded with it (`grille__chrome`);
+   - cuts the **roof** out of the body shell. The real roof has no shut line, so the shell is sliced along three planes (along the cant rails at `ROOF_Z`, and across the roof just behind the windscreen and just ahead of the rear window, `ROOF_Y`) and the panel between them becomes `roof`, with the sunroof and the headlining;
+   - **decimates** the cabin (207k triangles, 89k of them in the dashboard) and the mesh in the lower front grilles in Blender. They are made of many small open pieces, and the optimiser locks open borders, so it could not thin them;
+   - joins everything into one node per part and material, named `<part>__<material>`, so `binding.json` needs no part map.
+
+2. **`scripts/optimize-model.mjs`** with per-part budgets: the 21-inch rims (44k triangles each), the tyre tread, the cabin, the chassis underneath, the engine and the grille vanes are simplified, with a looser error bound (`--error 0.005`) that applies only to simplified nodes. Painted panels, glass and lamps are left alone. Geometry is Meshopt-compressed.
+
+|           | Source                    | Shipped |
+| --------- | ------------------------- | ------- |
+| Triangles | 765,829                   | 350,333 |
+| Wheels    | 228k (44k rim + 13k tyre) | 72k     |
+| Cabin     | 207k                      | 52k     |
+| File size | 37 MB (glTF + bin)        | 2.44 MB |
+
+Parts: the same ids as the Porsche where the car has the part, plus **`grille`** and four doors (`door_fl` / `door_fr` / `door_rl` / `door_rr`); no `wing`, `diffuser`, `radiator` or `skirt_*`. The binding does not set `doubleSided`.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/rolls-royce-ghost/source/  (scene.gltf, scene.bin, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-rolls-royce-ghost.sh
+#    -> public/models/rolls-royce-ghost/car.glb, then prints the binding check
+```
+
+Built and checked with **Blender 5.3.1** against the download whose `scene.gltf` / `scene.bin` SHA-256 start `63e2da6284eeca13` / `46d46b58d9969b55`. The script only skips `Material.use_nodes = False` on Blender 5 (deprecated there); it should also run on 4.5 LTS.
+
+Known rough edges: the roof is a straight three-plane cut (the real car has no roof seam to follow); the rear quarter panels, sills and C-pillars stay with the body; the front wings carry the headlamp surrounds while the lamps leave separately; the Spirit of Ecstasy is part of `grille` rather than its own part; the cabin is decimated hard and shows it at close range.
 
 ---
 
