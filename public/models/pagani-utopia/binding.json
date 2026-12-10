@@ -1,0 +1,19 @@
+{
+  "name": "Pagani Utopia - \"Pagani Utopia 2023\" by DFLEX, CC-BY-4.0, modified",
+  "file": "car.glb",
+  "forward": "+z",
+  "defaultRole": "trim",
+  "materials": {
+    "keep_*": "keep"
+  },
+  "doubleSided": true,
+  "credit": {
+    "title": "Pagani Utopia 2023",
+    "author": "DFLEX",
+    "license": "CC-BY-4.0",
+    "url": "https://sketchfab.com/3d-models/pagani-utopia-2023-a8a0264c80714a21b6f3e2ab4b538b0b",
+    "authorUrl": "https://sketchfab.com/DFLEX",
+    "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+    "changes": "modified: repainted, split into parts, simplified and compressed"
+  }
+}
