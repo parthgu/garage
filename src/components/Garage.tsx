@@ -6,7 +6,7 @@ import { carBySlug, cars } from "@/cars";
 import { carTitle } from "@/cars/metadata";
 import { AUTHOR, REPO, SITE_TITLE } from "@/site";
 import { useGarage } from "@/state/store";
-import { facing, lineupLayout, rowTravel } from "./lineup/layout";
+import { facing, lineupLayout, rowLayout, rowTravel } from "./lineup/layout";
 import { frameListeners, stage as sceneStage } from "./scene/stage";
 import { CarMenu } from "./ui/CarMenu";
 import { Chrome } from "./ui/Chrome";
@@ -277,7 +277,7 @@ export function Garage({ initial }: { initial?: string }) {
   };
 
   const wordStyle = (i: number): CSSProperties => {
-    const { x0, x1, hug, baseline, cap } = layout.word;
+    const { x0, x1, hug, baseline, cap } = rowLayout(layout, cars[i]).word;
     const m = metrics ?? { capRatio: 0.7, baselineRatio: 0.85, widths: [] };
     // (the words are italic: the top of the last letter leans out past the word's own box)
     const fontSize = Math.min(cap / m.capRatio, (x1 - x0) / ((m.widths[i] ?? 2) + ITALIC_OVERHANG));
@@ -376,7 +376,7 @@ export function Garage({ initial }: { initial?: string }) {
             <ol style={{ paddingTop: layout.intro }}>
               {cars.map((car, i) => {
                 const carLeft = facing(i) > 0;
-                const { x0, x1, top } = layout.caption;
+                const { x0, x1, top } = rowLayout(layout, car).caption;
                 // the caption stands on the far side of the car and starts from its nose
                 const alignLeft = carLeft;
                 const state = status[car.slug] ?? "idle";

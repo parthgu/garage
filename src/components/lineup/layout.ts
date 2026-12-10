@@ -10,6 +10,9 @@
  * Positions are for a car on the LEFT; a car on the right is the mirror image.
  */
 
+import type { CarManifest } from "@/cars/types";
+import { stagingFor } from "../scene/staging";
+
 /** share of a car's length that is on screen */
 const SHOW = 0.6;
 /** a typical car, metres: every car is drawn at the same scale, sized for this one */
@@ -87,6 +90,29 @@ export function lineupLayout(w: number, h: number): LineupLayout {
     noseX,
     word: { x0: noseX - 0.62 * ppm, x1: w - margin, hug: "car", baseline, cap: baseline - 0.07 * rowH },
     caption: { x0: noseX + 0.3 * ppm, x1: w - margin, top: groundY + Math.round(0.045 * rowH) },
+  };
+}
+
+/**
+ * The layout of one vehicle's row. A car's nose stands at the lineup's nose line, and its own
+ * length decides how much of it the edge crops: this is `layout` itself. A motorcycle is drawn
+ * at the same scale, so standing there it would be under half a car long and float whole in the
+ * row, with paper between it and the edge. Instead it moves towards its edge until the staging's
+ * share of its length is on screen - cropped by the edge like the cars - and the word and the
+ * caption, which hang off the nose, move with it.
+ */
+export function rowLayout(layout: LineupLayout, car: CarManifest): LineupLayout {
+  const show = stagingFor(car).lineupShow;
+  if (show === null) return layout;
+  const noseX = Math.min(layout.noseX, show * car.dimensions[0] * layout.ppm);
+  const dx = noseX - layout.noseX;
+  // (on a phone the word hangs off the far edge and the caption spans the row: only the vehicle moves)
+  if (layout.portrait) return { ...layout, noseX };
+  return {
+    ...layout,
+    noseX,
+    word: { ...layout.word, x0: layout.word.x0 + dx },
+    caption: { ...layout.caption, x0: layout.caption.x0 + dx },
   };
 }
 

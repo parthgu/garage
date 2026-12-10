@@ -73,8 +73,17 @@ export interface PartDef {
   viewDistance?: number;
 }
 
+/**
+ * What sort of vehicle it is. The experience is the same for every kind; the kind only sets
+ * the proportions it is staged at (the lineup's crop, the viewer's framing, the ground ring,
+ * the shadow, the airflow - see `src/components/scene/staging.ts`) and the odd word of copy.
+ */
+export type VehicleKind = "car" | "motorcycle";
+
 export interface CarManifest {
   id: string;
+  /** default "car" */
+  kind?: VehicleKind;
   /** URL segment (`/<slug>`) and the name of the car's model folder (`public/models/<slug>/`) */
   slug: string;
   /** manufacturer, as shown in front of the name (e.g. "BMW") */
