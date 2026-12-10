@@ -1,0 +1,26 @@
+{
+  "name": "Ferrari LaFerrari - \"Ferrari Laferrari | www.vecarz.com\" by vecarz (credits \"2013 Ferrari laferrari\" by XENVOR creations); CC-BY-NC-SA-4.0, modified",
+  "file": "car.glb",
+  "forward": "+z",
+  "defaultRole": "trim",
+  "materials": {
+    "keep_*": "keep"
+  },
+  "doubleSided": true,
+  "credit": {
+    "title": "Ferrari Laferrari | www.vecarz.com",
+    "author": "vecarz",
+    "license": "CC-BY-NC-SA-4.0",
+    "url": "https://sketchfab.com/3d-models/ferrari-laferrari-wwwvecarzcom-979f7085012e4d6399f38de3f9c39012",
+    "authorUrl": "https://sketchfab.com/heynic",
+    "licenseUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "basedOn": {
+      "title": "2013 Ferrari laferrari",
+      "author": "XENVOR creations (srineshchethiya)",
+      "license": "CC-BY-4.0",
+      "url": "https://sketchfab.com/3d-models/2013-ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48",
+      "authorUrl": "https://sketchfab.com/srineshchethiya"
+    },
+    "changes": "modified: repainted, split into parts, simplified and compressed; this adaptation is also CC-BY-NC-SA-4.0"
+  }
+}
