@@ -8,6 +8,7 @@ Contents:
    - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
    - [The Mercedes-AMG GT3 Evo model](#the-mercedes-amg-gt3-evo-model): source, licence, provenance, pipeline
    - [The M3 GTR model](#the-m3-gtr-model): source, licence (non-commercial), provenance, pipeline
+   - [The Bugatti Tourbillon model](#the-bugatti-tourbillon-model): source, licence (non-commercial, ShareAlike), provenance, pipeline
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -297,6 +298,77 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bmw-m3-gt
 Built and checked with Blender 4.5.17 LTS against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b9c5b6ac9a46ae24` / `6093b60a782f6cff`. A different revision of the upload may need the constants adjusted; unknown material names are printed as `UNKNOWN MATERIALS`.
 
 Known rough edges, all in `shell_part()` / `classify()` if they want refining: shell triangles that straddle the hood's rear edge at the cowl (which has no seam strip) leave that edge slightly stepped when the hood is lifted; the door inner frames and the rear quarter panels stay with the body; the arch-flare bolts stay with the fender/body rather than a separate flare part.
+
+---
+
+## The Bugatti Tourbillon model
+
+|             |                                                                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Model       | ["2026 Bugatti Tourbillon"](https://sketchfab.com/3d-models/2026-bugatti-tourbillon-4f63f5a74611477989cefd9861b9784a)                 |
+| Author      | Ddiaz Design ([sketchfab.com/ddiaz-design](https://sketchfab.com/ddiaz-design))                                                       |
+| Licence     | [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) (from `license.txt`). See the licence and provenance notes below |
+| Source file | glTF download: 2,500 nodes, 1,240 meshes, 26 materials, 37 textures, 368,141 triangles, 21 MB                                         |
+| In the repo | `public/models/bugatti-tourbillon/car.glb` (**1.89 MB**, 266,137 triangles, 95 mesh nodes, 9 textures) + `binding.json`               |
+| Not in repo | the raw download, which lives in the git-ignored `public/models/local/bugatti-tourbillon/src/`                                        |
+
+Required credit (also in the README, `docs/SOURCES.md` and the site UI), from the download's `license.txt`:
+
+> This work is based on "2026 Bugatti Tourbillon" (https://sketchfab.com/3d-models/2026-bugatti-tourbillon-4f63f5a74611477989cefd9861b9784a) by Ddiaz Design (https://sketchfab.com/ddiaz-design) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/). Modified: repainted, split into parts, simplified and compressed. The modified model (`public/models/bugatti-tourbillon/car.glb`) is licensed under CC-BY-NC-SA-4.0.
+
+### Licence and provenance
+
+- **Licence.** CC-BY-NC-SA-4.0, the same terms as the M4: credit (above), **non-commercial** use only (the owner has confirmed the site is non-commercial), and **ShareAlike**: our `car.glb` is an adaptation, so it is CC-BY-NC-SA-4.0 too. That applies to the model file only, not to the site's code.
+- **Provenance.** For the owner's information, the download carries several signs of a game asset rather than an original model:
+  - A node is called `Calliper1_A_A(Clone)_01`. "(Clone)" is the suffix Unity adds to an object instantiated at run time, so this node was most likely captured from a running Unity game.
+  - Every mesh and material follows a car-asset scheme with level-of-detail names: `b:Paint_Geo_lodA_…`, `b:Light_Geo_lodA_…`, `Bugatti_Tourbillon_2026GrilleNoAlpha5A_Material1`, `…ManufacturerPlateA…`, `…InteriorTillingColourZoneA…`, `3DWheel Front L`, `CalliperZone Rear R`. It is the **same scheme as the M4's download** in this repo (`GrilleNoAlpha5A…9A`, `ManufacturerPlate`, `bBMW_M4…`), which this doc already flags as a racing game's.
+  - The wheels and brakes are cut into ~1,200 tiny meshes (`polySurface1` … `polySurface1157`), and the FBX the upload came from is named `FINAL_MODEL_T.fbx`.
+  - The same uploader's "2025 BMW M4 Competition" says it is "Based on a Racing Kingdom 3d model" (see [Candidates](#candidates)); Racing Kingdom is a mobile racing game. Two materials here do not follow the scheme (`col_2`, the dark second paint, and `red_glass`), which looks like the uploader's own edits on top of an extracted model.
+
+  So the uploader may not hold the rights to grant even a non-commercial licence. The owner accepted this model knowing that; the site relies on the published licence, as for the other cars. Backing out is one change: delete `public/models/bugatti-tourbillon/car.glb` (the page then says "model unavailable"), or remove the car from `cars` in `src/cars/index.ts`.
+
+### What this particular car is
+
+The stock **Bugatti Tourbillon** as unveiled in 2024: the horseshoe grille with the slim four-element headlights in the front fenders, the long dihedral doors, two openings in the rear deck over the V16 with the central spine between them, the active wing flush in the tail, the full-width tail light and the deep diffuser. The model's proportions match Bugatti's figures closely (1.195 m high and 2.185 m wide over the mirrors once scaled to the 4,671 mm length; Bugatti gives 1,189 mm and 2,165 mm), and its tyres are staggered front to rear like the real car's. The download is painted like the launch car, blue at the front and on the doors and dark at the rear; the site repaints it black like every other car.
+
+Things it gets wrong or simplifies: the brake discs are flat, low-polygon faces drawn into the wheel's texture; the V16 under the deck is a simplified stand-in; the cabin is complete but low-detail; the instrument cluster is not the real watch-like piece. The site's copy describes the real car from Bugatti's press material (`docs/SOURCES.md`), not the mesh.
+
+### What the pipeline does
+
+`scripts/build-bugatti-tourbillon.sh` runs two steps:
+
+1. **`scripts/blender/build_bugatti-tourbillon.py`** (headless Blender). The download is organised by _material_ like the M4's, so `build_m4.py` is the template, with two differences:
+   - the **wheels and brakes** are ~1,200 small meshes under one group per corner (`3DWheel Front L`, `CalliperZone Rear R`, `CalliperBadge …`). The script places each by its group and splits it by its radius about the hub: tyre vs rim, and, for the brakes, disc (the faces that go all the way round, plus the disc faces drawn deep in the wheel group) vs caliper (the hardware in the sector around the caliper badge);
+   - the big meshes are coarser than the M4's: one island holds the nose and both front fenders, another the roof, rear deck and rear quarters, another the whole carbon tub with its sills and diffuser. So every island is first **split along its UV / normal seams** and each sub-island is classified by where it is and what it is made of (`classify`, `place`). The nose / front-fender island has no seams, so it is cut face by face (`split_faces`): the hood's shut line is a groove modelled into the surface, across the car at y = -1.62 and then diagonally out to the A-pillar base (`HOOD_FRONT`, `hood_edge`).
+
+   It drops a stray, material-less icosphere and the inner layer of the windscreen and side glass (`WindowInside`); gives every piece a role material (the blue `Paint` and the dark `col_2` both become `paint`, `Carbon1` is `carbon`, the bright trim lines (C-line, window surrounds) are `chrome`, the full-width lamp bar is `light_emissive_rear` behind its smoked `light_glass` lens); and keeps the badges (the macaron, the tricolour, the engine-cover lettering), the rear plate, the headlamp internals, the caliper badges and the engine texture as `keep_*`. Nodes are named `<part>__<material>`, so `binding.json` needs no part map.
+
+2. **`scripts/optimize-model.mjs`**: the cabin (128k triangles, scenery only) is simplified hardest, then the V16 bay, the carbon tub, the rims, calipers, diffuser and exhaust. Painted panels, glass and lamps are left alone. Textures go to 512 px WebP; geometry is Meshopt-compressed.
+
+|           | Source                       | Shipped       |
+| --------- | ---------------------------- | ------------- |
+| Triangles | 368,141                      | 266,137       |
+| File size | 21 MB (glTF + bin + 37 PNGs) | 1.89 MB       |
+| Nodes     | 2,500 (1,240 meshes)         | 95 mesh nodes |
+
+The binding sets **`doubleSided: true`**: as on the M4, the source's materials are double-sided and some pieces are single sheets.
+
+Parts: `hood`, `grille` (the horseshoe), `bumper_front`, `fender_fl/fr`, `headlight_l/r`, `door_l/r`, `mirror_l/r`, `skirt_l/r`, `wheel_*`, `brake_*`, `roof` (with the A-pillars), `glass_windshield`, `glass_side_l/r`, `wing`, `decklid` (the rear deck with the spine and its brake light), `engine` (the V16 seen through the deck), `taillight` (one full-width part), `bumper_rear`, `diffuser`, `exhaust`, and `body`.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/bugatti-tourbillon/src/
+#    (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bugatti-tourbillon.sh
+#    -> public/models/bugatti-tourbillon/car.glb, then prints the binding check
+```
+
+Built and checked with Blender 5.3.1 (the script uses no API that changed since 4.2; Blender 5 prints a deprecation warning for `Material.use_nodes`, which is harmless). Coordinates in the script are metres after normalising: nose to -Y, the car's right to -X, front axle at y = -1.29.
+
+Known rough edges, all in `classify()` / `place()` / `split_faces()`: the bumper / front-fender cut is a straight line at fixed stations (y = -2.0, |x| = 0.5) through large triangles, so its edge is slightly stepped; the rear quarters and the C-line trim stay with the body; the door inner skins and cards stay with the body (only the painted door, its glass and the mirror move); the exhaust outlets are taken by position from a badge and a trim mesh.
 
 ---
 
