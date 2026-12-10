@@ -8,6 +8,7 @@ Contents:
    - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
    - [The Mercedes-AMG GT3 Evo model](#the-mercedes-amg-gt3-evo-model): source, licence, provenance, pipeline
    - [The M3 GTR model](#the-m3-gtr-model): source, licence (non-commercial), provenance, pipeline
+   - [The S 1000 RR model](#the-s-1000-rr-model): the first motorcycle; source, licence (NC-SA), provenance (a game rig), pipeline
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -297,6 +298,81 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bmw-m3-gt
 Built and checked with Blender 4.5.17 LTS against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b9c5b6ac9a46ae24` / `6093b60a782f6cff`. A different revision of the upload may need the constants adjusted; unknown material names are printed as `UNKNOWN MATERIALS`.
 
 Known rough edges, all in `shell_part()` / `classify()` if they want refining: shell triangles that straddle the hood's rear edge at the cowl (which has no seam strip) leave that edge slightly stepped when the hood is lifted; the door inner frames and the rear quarter panels stay with the body; the arch-flare bolts stay with the fender/body rather than a separate flare part.
+
+---
+
+## The S 1000 RR model
+
+|             |                                                                                                                                          |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Model       | ["BMW S1000RR 2019"](https://sketchfab.com/3d-models/bmw-s1000rr-2019-f842e86791ae4820aa7d45f76ecc94dc), a motorcycle: the site's first  |
+| Author      | VTX ([sketchfab.com/VTX_car](https://sketchfab.com/VTX_car)), the uploader of the M4 model                                               |
+| Licence     | [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) (from `license.txt`): **non-commercial**, **ShareAlike**. See below |
+| Source file | glTF download: 50 meshes, 30 materials, 35 textures, 272,653 triangles, 33 MB                                                            |
+| In the repo | `public/models/bmw-s1000rr/car.glb` (**1.30 MB**, 208,471 triangles, 58 mesh nodes, 4 textures) + `binding.json`                         |
+| Not in repo | the raw download, which lives in the git-ignored `public/models/local/bmw-s1000rr/source/`                                               |
+
+Required credit (also in the README, `docs/SOURCES.md` and the site UI, from the download's `license.txt`):
+
+> This work is based on "BMW S1000RR 2019" (https://sketchfab.com/3d-models/bmw-s1000rr-2019-f842e86791ae4820aa7d45f76ecc94dc) by VTX (https://sketchfab.com/VTX_car) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/). Modified: repainted, add-on parts removed, split into parts, simplified and compressed. The modified model (`public/models/bmw-s1000rr/car.glb`) is licensed under CC-BY-NC-SA-4.0.
+
+### Licence
+
+The same three conditions as the M4's bind this repo: **attribution** (the credit above, in the README, `docs/SOURCES.md` and on the Sources page from `binding.json`); **non-commercial** (the owner has confirmed the site is non-commercial; if that changes, this model goes with the M4); and **ShareAlike**: our `car.glb` is an adaptation, so it is distributed under CC-BY-NC-SA-4.0 too. That applies to the model file only, not to the code. The owner accepted this model and its terms.
+
+### What this particular bike is
+
+A 2019 S 1000 RR (K67, the generation launched at EICMA in November 2018) in the **Motorsport** livery (Light White, Racing Blue, Racing Red, with the S1000 RR lettering on the fairing), which BMW offered with the M package. Otherwise it is the standard bike: cast-look wheels rather than the M package's carbon wheels, and the stock exhaust (see below). Two things on it are not on the 2019 bike, and the build drops them: a pair of **winglets** on the side fairings (`bmws19_wings`, an add-on), and an **aftermarket slip-on exhaust** (`bmws19_exh_1`: its own headers, link pipe, tail hanger and a black silencer with a maker's label) drawn over the stock one. The stock silencer is in the file too, but the upload hides it behind a fully transparent material, so on Sketchfab the aftermarket can is the one that shows.
+
+The site paints the bike black metallic like every car, which removes the livery; the stock bike was also offered in Black Storm metallic. The copy describes the standard 2019 S 1000 RR from BMW Motorrad's press material (`docs/SOURCES.md`), not the M package.
+
+### A note on provenance
+
+For the owner's information, as for the other cars:
+
+- Every mesh is skinned to a motorcycle rig whose bone names are the **GTA V vehicle skeleton** for bikes: `chassis`, `chassis_dummy`, `forks_u` / `forks_l`, `wheel_lf` / `wheel_lr`, `bikedisc_f` / `bikedisc_r`, `swingarm`, `petroltank`, `overheat`, `handlebars`, `hbgrip_l` / `hbgrip_r`, `dials`, `dashglow`, `bodyshell`, `platelight`, `extra_1`, and the mod-kit slots `misc_a` .. `misc_g`.
+- Several material names are GTA V vehicle shader and texture names: `vehicle_generic_glasswindows2`, `vehicle_generic_smallspecmap`, `vehicle_licenseplate`, `script_rt_dials_race` (a render-target dial face).
+- The nodes are prefixed `bmws19_` (`bmws19_94`, `bmws19_wings_3`, `bmws19_exh_1_100`, `bmws19_null_11`) inside `GLTF_created_0` .. `GLTF_created_4` wrappers, one per armature. The winglets and the aftermarket exhaust are separate rigs (`bmws19_wings`, `bmws19_exh_1`), the way an add-on vehicle mod packages its tuning parts.
+- The frame-and-engine texture carries a mirrored, VIN-style string that starts with BMW Motorrad's manufacturer code `WB1` (not reproduced here: it may be a real bike's), and BMW's own decals (warning labels, caliper lettering).
+
+So the geometry most likely comes from a GTA V add-on vehicle mod, converted, rather than from the uploader; the M4 from the same uploader showed a similar pattern. A Creative Commons label only covers what the uploader could license. The site relies on the published licence, as it does for the other cars; that is the owner's call. Backing out is one change: delete `public/models/bmw-s1000rr/car.glb` (the row then says the model is not in the build), or remove the bike from `cars` in `src/cars/index.ts`.
+
+### What the pipeline does
+
+`scripts/build-bmw-s1000rr.sh` runs two steps:
+
+1. **`scripts/blender/build_bmw-s1000rr.py`** (headless Blender, written against 5.3). The download is organised by _material_, like the M4's, but every mesh is also skinned rigidly to one bone, so the source object already says which assembly it is: the fork, the front wheel, the swingarm, the headlights. The script:
+   - imports the glTF and bakes every mesh to world space (the rigs are at rest), flattening the wrappers;
+   - drops the winglets, the aftermarket exhaust and two 12-triangle helper boxes (`DROP`), and keeps the stock exhaust: headers, the pre-silencer under the engine, link pipe and silencer;
+   - maps each remaining object to a part (`SOURCES`). Only the three big meshes are split by connected island: the painted panels (`classify_paint`: nose, side fairings, tank cover, tail), the black panels (`classify_black`; one island holds both lower fairings and the belly, cut at the centreline) and the frame-and-engine atlas (`classify_chassis`: the bridge frame and rear subframe rails, the radiator, the engine). Fasteners, and trim pieces that sit in the panels, go to the nearest part (a KD-tree over the classified faces), so they come away with what they hold;
+   - assigns **role materials** (`paint`, `trim`, `chrome`, `rim`, `tire`, `disc`, `caliper`, `glass`, ...): that is what makes it black metallic. The livery is in the paint texture and goes black with it;
+   - **keeps the two BMW roundels**: they are printed in the livery texture (whose UVs repeat outside 0..1), so the faces under each are copied 0.4 mm above the paint as a decal, textured with a crop of that roundel, transparent outside its black ring (`add_badges`). The headlight internals keep their original material (`keep_light`);
+   - joins everything into one node per part and material, named `<part>__<material>`, so `binding.json` has no part map. The binding sets `doubleSided: true`: every source material is double-sided, and the panels are single sheets.
+2. **`scripts/optimize-model.mjs`**: the engine, the switch gear on the bars, the exhaust, the calipers and the swingarm are simplified, with the Mercedes' looser error bound (`--error 0.002`, which only applies to the nodes being simplified); the painted panels, windscreen and lamps are left alone. Textures go to 512 px WebP.
+
+|           | Source                    | Built                            |
+| --------- | ------------------------- | -------------------------------- |
+| Triangles | 272,653                   | 208,471 (add-ons dropped, ~20 k) |
+| File size | 33 MB (glTF + bin + PNGs) | 1.30 MB                          |
+
+Parts: `wheel_f` / `wheel_r`, `brake_fl` / `brake_fr` (a disc and caliper each) and `brake_r`, `fork`, `mudguard`, `radiator`, `fairing_front` (the nose), `headlight_l` / `headlight_r`, `windscreen`, `dash`, `handlebars`, `mirror_l` / `mirror_r`, `fairing_l` / `fairing_r`, `tank`, `seat`, `tail`, `swingarm` (with the chain and the hugger), `exhaust`, `taillight`, `plate`, and the static `frame`, `engine` and `body`. `_l` / `_r` are the rider's left and right.
+
+**A motorcycle in the app.** The manifest says `kind: "motorcycle"`; the scene then stages it at a bike's proportions (`src/components/scene/staging.ts`): in the lineup it is drawn at the cars' scale, but moved towards its edge so that 78% of its length shows (`rowLayout` in `src/components/lineup/layout.ts`); in the viewer it is framed closer, on a 1.35 m ring, with a contact shadow and an airflow wake sized to it.
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/bmw-s1000rr/source/   (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bmw-s1000rr.sh
+#    -> public/models/bmw-s1000rr/car.glb, then prints the binding check
+# 3. pnpm dev and open /bmw-s1000rr
+```
+
+Built and checked with Blender 5.3.1 against the download whose `scene.gltf` / `scene.bin` SHA-256 start `02a9631899aaac3a` / `ba2e89cfd82d0d73`. Object names (`Object_39`, ...) are the download's own; a different revision of the upload may need `SOURCES` updated (the script prints `UNCLASSIFIED` for any object it does not know).
+
+Known rough edges, all in the `classify_*` functions: the lower fairings and the belly pan are one island in the source, cut straight at the centreline; the roundels move with the side fairings, as on the bike, but their decal patches follow the source's triangles, so they are slightly larger than the roundel (transparent outside it); the brake discs are solid (the source draws their drilling in a texture, which the `disc` role does not use); the airbox and throttle bodies under the tank stay with the frame (`body`); the rear shock and footrest hangers are part of the frame, not the swingarm.
 
 ---
 

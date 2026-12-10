@@ -433,6 +433,10 @@ This work is based on "BMW M3 GTR E46 Street ACschnitzer BlackEdition" (https://
 
 **Modified:** repainted (paint to black metallic, wheels and trim to black; original badges, plates, lamp and grille-mesh textures kept), a dashboard decal removed, split into separately named parts and compressed. **Non-commercial licence**; the uploader states the geometry comes from the game _Need for Speed: Most Wanted_ (2005) — see the licence and provenance notes in [`MODEL.md`](MODEL.md#the-m3-gtr-model). The pipeline is `scripts/build-bmw-m3-gtr-e46.sh`.
 
+**BMW S 1000 RR.** This work is based on "BMW S1000RR 2019" (https://sketchfab.com/3d-models/bmw-s1000rr-2019-f842e86791ae4820aa7d45f76ecc94dc) by VTX (https://sketchfab.com/VTX_car) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+**Modified:** repainted (the Motorsport livery and its lettering to black metallic, wheel, brake, frame and engine hardware to black; the two BMW roundels on the fairing and the headlight internals kept with their original look, the roundels cropped into their own textures), add-on winglets and an aftermarket exhaust removed in favour of the stock one, split into separately named parts, simplified and compressed. The pipeline is `scripts/build-bmw-s1000rr.sh`; see [`MODEL.md`](MODEL.md#the-s-1000-rr-model), which also has a provenance note. **Licence of the modified model:** `public/models/bmw-s1000rr/car.glb` is an adaptation of a CC-BY-NC-SA-4.0 work, so it is licensed under [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) as well: non-commercial use only, and adaptations of it must carry the same licence. This applies to the model file only, not to the site's code.
+
 ### Other assets
 
 | Asset                                                                                                                           | Author                        | Licence                                                       | Source                                                                                                                                                                                           |
