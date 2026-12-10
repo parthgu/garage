@@ -8,6 +8,7 @@ Contents:
    - [The Porsche 911 GT3 RS model](#the-porsche-911-gt3-rs-model): the same, for the 992 GT3 RS
    - [The Mercedes-AMG GT3 Evo model](#the-mercedes-amg-gt3-evo-model): source, licence, provenance, pipeline
    - [The M3 GTR model](#the-m3-gtr-model): source, licence (non-commercial), provenance, pipeline
+   - [The Pagani Utopia model](#the-pagani-utopia-model): source, licence, provenance (a CSR Racing 2 asset), pipeline
 2. [Candidates](#candidates): the earlier research, covering what else exists and why most "free" M4s are not usable
 3. [How models plug into the app](#how-models-plug-into-the-app): folders, `binding.json`, naming convention, material roles
 4. [Remapping a new model](#remapping-a-new-model)
@@ -297,6 +298,86 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-bmw-m3-gt
 Built and checked with Blender 4.5.17 LTS against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b9c5b6ac9a46ae24` / `6093b60a782f6cff`. A different revision of the upload may need the constants adjusted; unknown material names are printed as `UNKNOWN MATERIALS`.
 
 Known rough edges, all in `shell_part()` / `classify()` if they want refining: shell triangles that straddle the hood's rear edge at the cowl (which has no seam strip) leave that edge slightly stepped when the hood is lifted; the door inner frames and the rear quarter panels stay with the body; the arch-flare bolts stay with the fender/body rather than a separate flare part.
+
+---
+
+## The Pagani Utopia model
+
+|                 |                                                                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model           | ["Pagani Utopia 2023"](https://sketchfab.com/3d-models/pagani-utopia-2023-a8a0264c80714a21b6f3e2ab4b538b0b), uploaded 7 Mar 2024               |
+| Author          | DFLEX ([sketchfab.com/DFLEX](https://sketchfab.com/DFLEX))                                                                                     |
+| Licence         | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) per the download's `license.txt` (also on the listing). See the provenance note below |
+| Source file     | glTF download: 130 meshes, 33 materials, 38 textures, 332,319 triangles, 24 MB                                                                 |
+| In the repo     | `public/models/pagani-utopia/car.glb` (**2.38 MB**, 255,981 triangles, 94 mesh nodes, 3 textures) + `binding.json`                             |
+| Not in the repo | the raw download, which lives in the git-ignored `public/models/local/pagani-utopia/source/`                                                   |
+
+Required credit (also in the README, `docs/SOURCES.md` and the site UI), from the download's `license.txt`:
+
+> This work is based on "Pagani Utopia 2023" (https://sketchfab.com/3d-models/pagani-utopia-2023-a8a0264c80714a21b6f3e2ab4b538b0b) by DFLEX (https://sketchfab.com/DFLEX) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: repainted, split into parts, simplified and compressed.
+
+### What this particular car is
+
+The stock **Utopia coupé** (2023 on), and it matches Pagani's description where the two can be compared: two round headlights per side under a fairing, set in the front clamshell; four round tail lamps at the outer ends of the tail; the quad exhaust in a round surround in the middle of the tail; mirrors on stalks, set apart from the body; two flaps in the tail (the active rear aero) and no fixed wing; larger wheels at the rear, with a turbine-shaped carbon piece on each wheel face; two windows in the roof and one in the engine cover. The site's copy describes the real car from Pagani's own material (`docs/SOURCES.md`).
+
+Things the model gets wrong or simplifies: the paint is bronze in the download (repainted here, as every car is); the caliper badges and the rear plate are blank; the V12, its gearbox and the frame around them are a game-level approximation (the gearbox texture carries label-like artwork); the cabin is low detail, and its instrument cluster is a photograph (dropped, see below).
+
+### A note on provenance
+
+For the owner's information, who accepted this model on the strength of its published licence, as with the other cars:
+
+- **The materials follow the _CSR Racing 2_ car-asset scheme**: `CSR2_CarPaint`, `CSR2_Coloured`, `CSR2_Interior`, `CSR2_ManufacturerPlate`, `CSR2_Light`, `CSR2_Wheel1A_Rim`, `CSR2_CalliperBadge`, … and their textures (`CSR2_Badge_baseColor.png`, …). It is the same scheme as the M4 download and the rejected CSR2 rips in [Candidates](#candidates), and the same layout: `Sketchfab_model / root / GLTF_SceneRootNode`, one material per mesh, extra maps on UV sets 1–3. Pagani and Zynga put the Utopia into CSR Racing 2 the week it was revealed (a limited-time event from 16 September 2022, announced by Zynga on 12 September 2022), and the upload came 18 months later. So the geometry most likely comes from the game rather than from the uploader.
+- **Every group node is named `desirefx_me_<n>`.** desirefx.me is a site known for re-sharing paid assets. The names say the file passed through that site at some point; they do not say what it was before.
+- The dashboard carries a **photograph of an instrument cluster** as a texture (`Material.001`), of unknown origin. The build drops it (that mesh gets the plain `interior` role).
+- The listing describes the model as "HIGH END / high poly / fully editable / rigable / interiour" and gives no making-of evidence; its tags include `pubg`, `pubgmodel`, `ford` and `fordmustang`. Sketchfab lists it at 588,502 faces; the download has 332,319 triangles.
+
+A CC-BY label only covers what the uploader had the right to license, so it is likely DFLEX could not grant it on this geometry. The owner accepted the model regardless. Backing out is one change: delete `public/models/pagani-utopia/car.glb` (the page then says "model unavailable"), or remove the car from `cars` in `src/cars/index.ts`.
+
+### What the pipeline does
+
+`scripts/build-pagani-utopia.sh` runs two steps:
+
+1. **`scripts/blender/build_pagani-utopia.py`** (headless Blender), copied from `build_m4.py`. The download has one material per mesh, like the M4's, but its meshes are already grouped by **assembly**: the front clamshell, the rear clamshell, each door, each mirror and each wheel and brake are their own meshes. The main painted shell (roof, sills, lower nose and tail) is one mesh of separate islands. The script:
+   - imports the glTF and bakes every mesh to world space, which flattens the wrapper nodes. The model is used at its own scale (about 2.17 units to the metre); the app rescales it;
+   - finds each mesh's connected islands and classifies every island by **which source mesh it comes from**, where it is and what it is made of (`classify`): the two clamshells become `hood` and `decklid` whole, as on the real car; the headlights and the four tail lamps are taken out of them by position; the lower nose and splitter become `bumper_front`, the lower tail, rear mesh and plate `bumper_rear`, the carbon undertray `diffuser`, the two flaps in the tail `wing`, the round surround and the four pipes `exhaust`, and the V12, its carbon airbox and the tubular frame around it `engine`;
+   - cuts the **roof** out of the central shell face by face (`split_faces`): every face above a fixed height between the windscreen and the rear window, plus the two roof windows and their frames. It is a straight cut; on the real car the roof is part of the tub;
+   - replaces materials with **roles** (`paint`, `carbon`, `trim`, `glass`, `rim`, …) that the app shades itself, which turns the download's bronze paint black metallic;
+   - **keeps** the original textured materials, as `keep_*`, for the Pagani badges (nose, flanks, the lettering on the intake and the tail), the rear plate, the lamp reflectors (their texture sheet carries the PAGANI lettering) and the engine. Those materials keep only their colour texture: the CSR2 metal/roughness, normal, occlusion and specular maps and the UV sets 1–3 they use are dropped, with flat metal/roughness values instead (`KEEP_FINISH`);
+   - drops one stray two-triangle helper mesh (`wire_177088027`);
+   - joins everything into one node per part and material, named `<part>__<material>`, so `binding.json` needs no part map.
+2. **`scripts/optimize-model.mjs`** with per-part budgets and a looser error bound (`--error 0.002`, which only applies to simplified nodes): the engine, the cabin, the hardware in `body`, the lamp reflectors, the rims, tyres and calipers are simplified; painted panels and glass are left alone. Textures go to 512 px WebP; geometry is Meshopt-compressed.
+
+|           | Source                       | Shipped |
+| --------- | ---------------------------- | ------- |
+| Triangles | 332,319                      | 255,981 |
+| File size | 24 MB (glTF + bin + 38 PNGs) | 2.38 MB |
+
+The binding sets **`doubleSided: true`**, as for the M4: the CSR2 materials are authored double-sided and some pieces are single sheets.
+
+Parts: `hood` is the front clamshell (bonnet, front fenders and nose) and `decklid` the rear clamshell (engine cover and rear fenders); there is no separate `fender_*`, `grille` or `gill_*`. `wing` is the pair of active flaps in the tail, `engine` the V12 under the rear clamshell. The door windows move with the doors (no `glass_side_*`).
+
+### Rebuilding it
+
+```bash
+# 1. download the glTF ("Autoconverted format (glTF)") from Sketchfab (needs a free account)
+#    and unzip it to  public/models/local/pagani-utopia/source/
+#    (scene.gltf, scene.bin, textures/, license.txt)
+# 2. build
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender scripts/build-pagani-utopia.sh
+#    -> public/models/pagani-utopia/car.glb, then prints the binding check
+# 3. pnpm dev and open /pagani-utopia
+```
+
+Built and checked with **Blender 5.3.1** against the download whose `scene.gltf` / `scene.bin` SHA-256 start `b52a80d0ba2468c0` / `2219f6bf7a9a9306`. The script classifies by source mesh name (`Object_25`, `Object_453`, …), so a different revision of the upload may need those adjusted; unknown material names are printed as `UNKNOWN MATERIALS`, and islands that nothing claims as `UNCLASSIFIED`.
+
+Known rough edges, all in `classify()` / `split_faces()` if they want refining:
+
+- The **roof** is a straight horizontal cut out of the shell (`ROOF_Z`, `ROOF_Y`), not a real shut line; on the real car it is part of the tub.
+- **`engine`** takes everything of the engine material within about a metre of the centreline behind the cabin, so the tubular subframe struts and some rear suspension links rise with the V12.
+- The small lamps low in the nose stay with the front clamshell (`hood`), not with the headlights; the side marker lamps follow the clamshells by position.
+- The active-aero actuators under the rear flaps and the clamshell hinges stay in `body` / `decklid`; only the flap skins are `wing`.
+- `bumper_front` is the lower nose and splitter plus the central intake ducting behind them, so at full explode it carries a fair amount of black hardware.
+- The door windows move with the doors; there are no `glass_side_*` parts.
 
 ---
 
