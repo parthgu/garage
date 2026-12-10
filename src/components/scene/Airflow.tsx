@@ -4,10 +4,12 @@ import { useFrame, useThree } from "@react-three/fiber";
 import gsap from "gsap";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BufferAttribute, BufferGeometry, Color, DoubleSide, type Mesh, ShaderMaterial, Vector2, Vector3 } from "three";
+import { cars } from "@/cars";
 import { useGarage } from "@/state/store";
 import type { BoundCar } from "./bindModel";
 import { runtime } from "./runtime";
 import { COLORS } from "./stage";
+import { type Staging, stagingFor } from "./staging";
 
 /**
  * Airflow mode: stylised streamlines, not CFD.
@@ -22,8 +24,8 @@ import { COLORS } from "./stage";
  */
 
 const POINTS = 88; // samples per streamline
-const AHEAD = 3.2; // metres of clean air shown in front of the nose
-const BEHIND = 5.8; // ...and of wake behind the tail
+// (how much clean air is shown in front of the nose, and of wake behind the tail, is the
+// vehicle's: see ./staging)
 const BINS = 96;
 const PAD = 0.09; // clearance between the smoothed envelope and the lines hugging it, metres
 const SQUARENESS = 3.2; // superellipse exponent of the body cross-section (2 = ellipse, higher = boxier)
@@ -91,11 +93,11 @@ function envelope(car: BoundCar) {
   };
 }
 
-function buildGeometry(car: BoundCar) {
+function buildGeometry(car: BoundCar, { airAhead, airBehind }: Staging) {
   const body = envelope(car);
   const { min, max } = car.bounds;
-  const x0 = max.x + AHEAD;
-  const x1 = min.x - BEHIND;
+  const x0 = max.x + airAhead;
+  const x1 = min.x - airBehind;
   const halfWidth = Math.max(Math.abs(min.z), max.z);
   const top = max.y;
 
@@ -261,7 +263,10 @@ export function Airflow() {
   if (airflow && !used) setUsed(true);
 
   // (mounted once per car in the viewer - see Scene - so `runtime.car` is the car it is for)
-  const geometry = useMemo(() => (used && runtime.car ? buildGeometry(runtime.car) : null), [used]);
+  const geometry = useMemo(
+    () => (used && runtime.car ? buildGeometry(runtime.car, stagingFor(cars[useGarage.getState().active])) : null),
+    [used],
+  );
 
   const material = useMemo(
     () =>

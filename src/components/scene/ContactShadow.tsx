@@ -19,9 +19,8 @@ import { LAYER_CAR } from "./stage";
  * others are hidden while this one is baked.
  */
 
-const WIDTH = 9.6; // metres along the car (X)
-const DEPTH = 6.4; // metres across (Z)
-const HEIGHT = 1.25; // how far above the floor still casts
+// The patch it covers - metres along the car (X) and across (Z) - and how far above the floor
+// still casts come from the vehicle's staging (./staging): 9.6 x 6.4 m and 1.25 m for a car.
 const RES = 512;
 
 const savedColor = new Color();
@@ -43,7 +42,8 @@ const heightMaterial = new ShaderMaterial({
       gl_FragColor = vec4(a * a, 0.0, 0.0, 1.0);
     }
   `,
-  uniforms: { uHeight: { value: HEIGHT } },
+  // (shared by every car: set to each one's height before its bake)
+  uniforms: { uHeight: { value: 1.25 } },
   side: DoubleSide,
   blending: NoBlending,
 });
@@ -98,7 +98,8 @@ const floorMaterial = () =>
     toneMapped: false,
   });
 
-export function ContactShadow({ slot }: { slot: CarSlot }) {
+export function ContactShadow({ slot, size }: { slot: CarSlot; size: [number, number, number] }) {
+  const [WIDTH, DEPTH, HEIGHT] = size;
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const plane = useRef<Mesh>(null);
@@ -121,7 +122,7 @@ export function ContactShadow({ slot }: { slot: CarSlot }) {
       }),
     );
     return { raw: make(), a: make(), tight: make(), soft: make(), camera, blur, material: floorMaterial(), size: new Vector2(RES, h) };
-  }, []);
+  }, [WIDTH, DEPTH, HEIGHT]);
 
   useEffect(
     () => () => {
@@ -147,6 +148,7 @@ export function ContactShadow({ slot }: { slot: CarSlot }) {
     const prevColor = gl.getClearColor(savedColor);
     scene.background = null;
     scene.overrideMaterial = heightMaterial;
+    heightMaterial.uniforms.uHeight.value = HEIGHT;
     gl.setClearColor(0x000000, 1);
     r.camera.updateMatrixWorld();
     gl.setRenderTarget(r.raw);

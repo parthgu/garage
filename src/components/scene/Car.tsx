@@ -13,6 +13,7 @@ import { ContactShadow } from "./ContactShadow";
 import { bindOnce, holdModel, loadBinding, modelUrl } from "./loadModel";
 import { applyGhost } from "./ghost";
 import { type CarSlot, runtime } from "./runtime";
+import { stagingFor } from "./staging";
 import { LAYER_OUTLINE, stage } from "./stage";
 
 /** Which parts stay solid / get outlined for a given part id. */
@@ -190,7 +191,7 @@ export function Car({ car, index }: { car: CarManifest; index: number }) {
           onClick={inViewer ? onClick : undefined}
         />
       </Bvh>
-      {slot && <ContactShadow slot={slot} />}
+      {slot && <ContactShadow slot={slot} size={stagingFor(car).shadow} />}
     </group>
   );
 }

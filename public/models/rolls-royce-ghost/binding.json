@@ -1,0 +1,18 @@
+{
+  "name": "Rolls-Royce Ghost (first generation, Series II) - \"Rolls-Royce Ghost\" by Black Snow, CC-BY-4.0, modified",
+  "file": "car.glb",
+  "forward": "+z",
+  "defaultRole": "trim",
+  "materials": {
+    "keep_*": "keep"
+  },
+  "credit": {
+    "title": "Rolls-Royce Ghost",
+    "author": "Black Snow",
+    "license": "CC-BY-4.0",
+    "url": "https://sketchfab.com/3d-models/rolls-royce-ghost-4a590f4afa094fa8b407a14db77a63a8",
+    "authorUrl": "https://sketchfab.com/BlackSnow02",
+    "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+    "changes": "modified: repainted, split into parts, simplified and compressed"
+  }
+}

@@ -8,3 +8,4 @@ next-env.d.ts
 public/models/local/
 !.env.example
 .vercel
+.claude/worktrees/

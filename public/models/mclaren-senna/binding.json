@@ -1,0 +1,19 @@
+{
+  "name": "McLaren Senna - \"McLaren Senna Free\" by Black Snow, CC-BY-4.0, modified",
+  "file": "car.glb",
+  "forward": "+z",
+  "defaultRole": "trim",
+  "materials": {
+    "keep_*": "keep"
+  },
+  "doubleSided": true,
+  "credit": {
+    "title": "McLaren Senna Free",
+    "author": "Black Snow",
+    "license": "CC-BY-4.0",
+    "url": "https://sketchfab.com/3d-models/mclaren-senna-free-ea3e43a6eb004853a87fe9c58422eb96",
+    "authorUrl": "https://sketchfab.com/BlackSnow02",
+    "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+    "changes": "modified: repainted, split into parts, simplified and compressed"
+  }
+}
