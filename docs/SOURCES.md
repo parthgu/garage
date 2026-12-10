@@ -326,6 +326,70 @@ Car: **2001 BMW M3 GTR road version** (E46), the street-legal M3 GTR announced a
 - The engine code (P60B40) appears only in the undated BMW M magazine article, so it is not used.
 - No official source describes the road car's lights, mirrors, side gills or exhaust; those parts are not inspectable.
 
+## Lamborghini Aventador SVJ
+
+Car: **Lamborghini Aventador SVJ coupé** (launched August 2018; the 2019 model year), the stock car, not the modified "Black-Ghost" build the 3D model shows (see [`MODEL.md`](MODEL.md#the-aventador-svj-model)). In the code each spec carries one of the ids below (`src/cars/lamborghini-aventador-svj/info.ts`). Figures are **metric, as Lamborghini published them**. Lamborghini's English press releases give power in hp, its model page in CV (metric horsepower); the site uses the press release's "770 hp" and notes the CV figure.
+
+### `lamborghini-svj-2019` — Automobili Lamborghini press release
+
+"The new Lamborghini Aventador SVJ: Mighty Arrival in Hong Kong, China", Lamborghini Media Center (regional news), Hong Kong, 19 February 2019. Its text is that of the SVJ's launch release (Sant'Agata Bolognese / Monterey, 23 August 2018). The live page redirects to lamborghini.com, so the link is the Internet Archive's copy.
+<https://web.archive.org/web/20190915222509/https://media.lamborghini.com/english/regional-news/the-new-lamborghini-aventador-svj---mighty-arrival-in-hong-kong/s/93ed7d66-6c12-4bb4-b6d0-878d22733a56>
+
+| Used for                     | Value                                    | Wording in the source                                                                                                                                          |
+| ---------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Power                        | 770 hp (566 kW) at 8,500 rpm             | "an increase in power to 770 hp (566 kW) at maximum 8,500 rpm"                                                                                                 |
+| Most powerful V12            | most powerful series-production V12 car  | "the most powerful series production V12-engined car produced to date by Lamborghini"                                                                          |
+| Torque                       | 720 Nm at 6,750 rpm                      | "720 Nm of torque at 6,750 rpm"                                                                                                                                |
+| Dry weight, weight-to-power  | 1,525 kg; 1.98 kg/hp                     | "a dry weight of just 1,525 kg gives the SVJ a weight-to-power ratio of 1.98 kg/hp"                                                                            |
+| 0–100 km/h, 0–200 km/h       | 2.8 s; 8.6 s                             | "from standing to 100 km/h in 2.8 seconds and from 0 to 200 km/h in 8.6 seconds"                                                                               |
+| Top speed, braking           | > 350 km/h; 100–0 km/h in 30 m           | "A top speed of more than 350 km/h is complemented by a braking distance of 100 km/h to 0 in 30 meters"                                                        |
+| Nordschleife, production run | 6:44.97 over 20.6 km; 900 units          | "completing the 20.6 km lap in just 6:44.97 minutes" · "Production is limited to 900 units"                                                                    |
+| Name                         | SV = Superveloce, J = Jota               | "SV historically stands for Superveloce - meaning 'superfast' - takes the 'Jota' suffix"                                                                       |
+| Downforce, drag              | +40% on both axles; drag -1%; vs SV      | "+40% on both axles with an improved drag coefficient -1%" (compared to "the previous Aventador SV")                                                           |
+| Front bumper, splitter       | side fins, new intake, detached          | "a new front bumper with integrated side fins features a new air intake" · "The disconnected front splitter … providing a channel for airflow"                 |
+| Bonnet outlet                | three-dimensional outlet                 | "A tri-dimensional air outlet on the hood directs airflow, improves both drag and downforce"                                                                   |
+| Upper body / underbody       | 70% / 30% of the downforce gain          | "The upper body aerodynamic optimization has contributed 70%" · underbody, diffusers and fins "contributes 30% to the total downforce improvement"             |
+| Rockers, side intakes        | new 'Y' rocker; bigger intakes           | "The SVJ's rocker is entirely new, adopting the 'Y' theme" · "The bigger side air intakes and the new front side fins reduce drag and improve overall cooling" |
+| Rear wing                    | carbon fibre, new aerofoil, winglets     | "a new high-mounted rear wing is produced entirely in carbon fiber" · "based on a new air foil; an optimized ALA 2.0 system; and side winglets"                |
+| Exhaust                      | high-mounted, lighter                    | "the high-mounted naked exhaust … saving weight due to its proximity to the engine: the exhaust system itself is also lighter" · "reduces backpressure"        |
+| Rear bumper, diffuser        | Omega shape, divergent fins              | "The Omega-shape rear bumper incorporates a massive new diffuser" · "a new, extreme-design rear diffuser, together with divergent fins"                        |
+| Engine bonnet                | carbon fibre, quick-release, 'Y' theme   | "made from lightweight carbon fiber and removable via quick release clips" · "It also adopts the 'Y' theme"                                                    |
+| Wheels                       | 'Nireo' aluminium                        | "Super-light 'Nireo' aluminum rims are designed specifically for the SVJ"                                                                                      |
+| ALA 2.0: flaps, response     | front splitter + engine bonnet; < 500 ms | "active flaps in the front splitter and on the engine bonnet" · "the ALA system flaps are activated in less than 500 milliseconds"                             |
+| ALA 2.0: on / off            | off = downforce; on = less drag          | "When ALA is off, the active flaps are closed, generating the desired high downforce" · "the flaps on the engine bonnet open in order to stall the wing"       |
+| Aero vectoring               | split channel; +30% on the inner wheel   | "the rear wing's inner air channel is split right and left, allowing aero vectoring" · "improve the aero-loading effects on the inner wheel by 30%"            |
+
+### `lamborghini-svj-com` — lamborghini.com model page and technical specifications
+
+"Aventador SVJ", lamborghini.com (Models › Aventador › Aventador SVJ), with its "Technical specifications" table. Archived 14 June 2019; the live page now redirects.
+<https://web.archive.org/web/20190614135618/https://www.lamborghini.com/en-en/models/aventador/aventador-svj>
+
+| Used for            | Value                                              | Wording in the source                                                                                                                         |
+| ------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Engine              | V12, 60°, 6,498 cc, dry sump                       | "Type V12, 60°, MPI" · "Displacement 6498 cc" · "Lubrication Dry sump"                                                                        |
+| Power in CV         | 770 CV                                             | "Max. Power 566 kW (770 CV) at 8.500 rpm"                                                                                                     |
+| Transmission        | 7-speed ISR                                        | "GEARBOX 7 speed ISR" · "The ISR (Independent Shifting Rods) transmission"                                                                    |
+| Drive, steering     | 4WD Haldex IV; LDS + LRS                           | "4WD with Haldex generation IV" · "acts on all four wheels via Lamborghini Dynamic Steering (LDS) and Lamborghini Rear-wheel Steering (LRS)"  |
+| Rear steering       | opposite at low speed, parallel at high            | "at low speeds the rear axle steers in the opposite direction of the front axle" · "At high speed, instead, the two axles rotate in parallel" |
+| Chassis, body       | carbon monocoque; aluminium bonnet, fenders, doors | "Carbon fiber monocoque with aluminium front and rear frames" · "aluminium front bonnet, fenders and doors"                                   |
+| Side intakes        | fixed; larger than before                          | "fixed side air inlets" · "air intakes that are both different and larger than on any previous model"                                         |
+| Rockers             | larger side skirts                                 | "larger side skirts" · "new rocker cover with increased air inlets"                                                                           |
+| Mirrors             | heated, electric, folding                          | "Heated, electrically adjustable and foldable external mirrors"                                                                               |
+| Wheels              | 9J x 20 front, 13J x 21 rear                       | "RIMS - FRONT 9"J X 20" H2 ET32.2" · "RIMS - REAR 13"JX21" H2 ET 66.7"                                                                        |
+| Tyres               | 255/30 ZR 20, 355/25 ZR 21, P Zero Corsa           | "New Pzero Corsa 255/30 ZR 20 92Y" · "New Pzero Corsa 355/25 ZR 21 107Y"                                                                      |
+| Brakes              | CCB; 400 x 38 front, 380 x 38 rear                 | "front and rear CCB, (6-cylinder brake calipers, Ø 400 x 38 mm)" · "(4-cylinder brake calipers, Ø 380 x 38 mm)"                               |
+| Dimensions          | 4,943 / 2,098 (2,273) / 1,136; 2,700 mm            | "Length 4943 mm" · "Width Excl. Mirrors 2098 mm" · "Width Incl. Mirrors 2273 mm" · "Height 1136 mm" · "Wheelbase 2700 mm"                     |
+| Weight distribution | 43 / 57                                            | "Weight distribution (front – rear) 43% - 57%"                                                                                                |
+
+### Aventador SVJ: not published — deliberately left out
+
+- **No estimates.** All three headline numbers are Lamborghini's own.
+- **0–300 km/h** (24.0 s): only in the technical data of the August 2018 launch release PDF, whose text could not be extracted to check the wording; left out.
+- **Gearbox shift time**, an absolute **drag coefficient** or **downforce** in kg, **wing**, **exhaust** and **wheel weights**: Lamborghini gives none for the SVJ (only "amazingly fast" shifts, "-1%" drag, "lighter" exhaust).
+- **The date the Nordschleife lap was driven**: the record release (26 July 2018) gives none.
+- **Price**: not used.
+- No Lamborghini source describes the SVJ's headlights, taillights or roof, so those parts are not inspectable.
+
 ## Assets
 
 ### 3D model
@@ -347,6 +411,10 @@ The model's Sketchfab description thanks "Gin Kern Creative Cloud" for sharing i
 This work is based on "BMW M3 GTR E46 Street ACschnitzer BlackEdition" (https://sketchfab.com/3d-models/bmw-m3-gtr-e46-street-acschnitzer-blackedition-7f060f9d44b74c34a5184399a6cfc6d7) by Alex.Ka. (https://sketchfab.com/Alex.Ka.) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/).
 
 **Modified:** repainted (paint to black metallic, wheels and trim to black; original badges, plates, lamp and grille-mesh textures kept), a dashboard decal removed, split into separately named parts and compressed. **Non-commercial licence**; the uploader states the geometry comes from the game _Need for Speed: Most Wanted_ (2005) — see the licence and provenance notes in [`MODEL.md`](MODEL.md#the-m3-gtr-model). The pipeline is `scripts/build-bmw-m3-gtr-e46.sh`.
+
+This work is based on "Aventador SVJ Black-Ghost™️" (https://sketchfab.com/3d-models/aventador-svj-black-ghosttm-412e5ba4c1264a4fab97660ebc0695a4) by SDC PERFORMANCE™️ (https://sketchfab.com/3Duae) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/).
+
+**Modified:** repainted (paint, the carbon bonnet and roof to black metallic, the purple calipers and sill stripes and all wheel hardware to black; the badges kept with their original materials), split into separately named parts, simplified (tyres, rims, brakes, taillights and the rear mesh thinned) and compressed. **Non-commercial licence**; see the licence and provenance notes in [`MODEL.md`](MODEL.md#the-aventador-svj-model). The pipeline is `scripts/build-lamborghini-aventador-svj.sh`.
 
 ### Other assets
 
