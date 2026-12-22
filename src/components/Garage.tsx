@@ -1,20 +1,19 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type MouseEvent, Suspense, useEffect, useRef, useState } from "react";
 import { carBySlug, cars } from "@/cars";
 import { carTitle } from "@/cars/metadata";
+import type { ModelSources } from "@/cars/types";
 import { AUTHOR, REPO, SITE_TITLE } from "@/site";
 import { useGarage } from "@/state/store";
 import { facing, lineupLayout, rowLayout, rowTravel } from "./lineup/layout";
+import { Scene } from "./scene/Scene";
 import { frameListeners, stage as sceneStage } from "./scene/stage";
 import { CarMenu } from "./ui/CarMenu";
 import { Chrome } from "./ui/Chrome";
 import { displayMetrics, WORD_STYLE } from "./ui/displayMetrics";
+import { Loader } from "./ui/Loader";
 import { Wordmark } from "./ui/Wordmark";
-
-// three.js needs a browser: the canvas is client-only and code-split from the shell
-const Scene = dynamic(() => import("./scene/Scene"), { ssr: false });
 
 /** how far the slant carries the top of a giant word's last letter beyond its box, per px of font size */
 const ITALIC_OVERHANG = 0.14;
@@ -59,6 +58,8 @@ interface Metrics {
  * the address becomes `/<slug>`. Opening `/<slug>` directly shows the lineup at
  * that car's row and opens it as soon as its model has loaded.
  *
+ * Until the first cars are standing in their rows, a loading screen covers it all (ui/Loader).
+ *
  * The lineup scrolls natively, but nothing you see is in the scrolling flow: a stage
  * is pinned to the viewport and holds, back to front -
  *   1. the giant model words (DOM)
@@ -68,7 +69,7 @@ interface Metrics {
  * - and 1 to 3 are moved by the scroll position in the same frame. (Letting the DOM
  * scroll natively under a pinned canvas would put the type a frame ahead of the cars.)
  */
-export function Garage({ initial }: { initial?: string }) {
+export function Garage({ initial, models }: { initial?: string; models: ModelSources }) {
   const scroller = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLDivElement>(null);
@@ -77,6 +78,7 @@ export function Garage({ initial }: { initial?: string }) {
   const counter = useRef<HTMLSpanElement>(null);
   const hint = useRef<HTMLParagraphElement>(null);
   const placed = useRef(false);
+  const wordmark = useRef<HTMLButtonElement>(null);
 
   // the server (and the first client render) lay out for a typical desktop; the real size follows on mount
   const [size, setSize] = useState({ w: 1440, h: 900, measured: false });
@@ -84,10 +86,11 @@ export function Garage({ initial }: { initial?: string }) {
   const [hover, setHover] = useState(-1);
   const status = useGarage((s) => s.status);
   const pending = useGarage((s) => s.pending);
+  const intro = useGarage((s) => s.intro);
   const inLineup = useGarage((s) => s.mode === "lineup");
   // the lineup scrolls only once a car is all the way back in its row: scrolling while it is on
   // its way would pull the rows (and the row it is aiming for) about underneath it
-  const scrollable = useGarage((s) => s.mode === "lineup" && !s.swooping);
+  const scrollable = useGarage((s) => s.mode === "lineup" && !s.swooping && s.intro !== "loading");
 
   const layout = lineupLayout(size.w, size.h);
   const total = layout.intro + cars.length * layout.rowH + layout.footer;
@@ -159,9 +162,9 @@ export function Garage({ initial }: { initial?: string }) {
         if (counter.current) counter.current.textContent = two(nearest + 1);
       }
       if (hint.current) hint.current.style.opacity = String(1 - smooth(8, 140, scroll));
-      // the rows on screen: the models around them are loaded, the ones far from them unloaded (see scene/Scene)
+      // the rows on screen: the models around them are loaded, the ones far from them unloaded (see scene/Cars)
       const row = (y: number) => Math.min(cars.length - 1, Math.max(0, Math.floor((y - layout.intro) / layout.rowH)));
-      useGarage.getState().setRows(row(scroll), row(scroll + size.h));
+      if (size.measured) useGarage.getState().setRows(row(scroll), row(scroll + size.h));
     };
 
     // Once, as soon as the real size is known: a car's own address starts at that car's row,
@@ -302,6 +305,7 @@ export function Garage({ initial }: { initial?: string }) {
       {/* `clip`, not `hidden`: this must not become a scroll container, or focusing a row would scroll it instead of the page */}
       <div
         ref={stage}
+        inert={intro === "loading"}
         className={`sticky top-0 h-full overflow-clip transition-opacity duration-500 ${metrics ? "opacity-100" : "opacity-0"}`}
       >
         {/* ---- header: stays put ---- */}
@@ -317,11 +321,13 @@ export function Garage({ initial }: { initial?: string }) {
             className={`absolute top-[1.5625rem] left-1/2 -translate-x-1/2 text-ink sm:top-[1.8125rem] ${inLineup ? "" : "max-sm:hidden"}`}
           >
             <button
+              ref={wordmark}
               type="button"
               onClick={() => useGarage.getState().close()}
               aria-label="Garage: all cars"
               tabIndex={inLineup ? -1 : 0}
-              className={inLineup ? "" : "pointer-events-auto cursor-pointer"}
+              // (the loading screen's wordmark lands here, and is this one from then on)
+              className={`block ${intro === "done" ? "" : "opacity-0"} ${inLineup ? "" : "pointer-events-auto cursor-pointer"}`}
             >
               <Wordmark />
             </button>
@@ -367,7 +373,9 @@ export function Garage({ initial }: { initial?: string }) {
 
           {/* ---- 2. the cars. In the lineup the rows in front take the pointer; in the viewer the canvas does. ---- */}
           <div className={`absolute inset-0 z-10 ${inLineup ? "pointer-events-none" : ""}`} aria-hidden>
-            <Scene />
+            <Suspense>
+              <Scene models={models} />
+            </Suspense>
           </div>
 
           {/* ---- 3. the rows: one link per car ---- */}
@@ -495,6 +503,8 @@ export function Garage({ initial }: { initial?: string }) {
           <span className="h-6 w-px bg-current" />
         </p>
       </div>
+
+      <Loader models={models} home={wordmark} />
 
       {/* the stage takes one screen of the scroll height; this is the rest */}
       <div aria-hidden style={{ height: Math.max(0, total - size.h) }} />

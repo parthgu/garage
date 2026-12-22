@@ -154,3 +154,15 @@ export interface ModelBinding {
   doubleSided?: boolean;
   credit?: ModelCredit;
 }
+
+/** A model file in this build, and how it binds to its car. */
+export interface ModelSource {
+  /** the GLB's address, with a hash of its contents */
+  url: string;
+  /** its size once unpacked: what download progress is measured against */
+  bytes: number;
+  binding: ModelBinding;
+}
+
+/** By car slug; null for a car whose model is not in this build. */
+export type ModelSources = Record<string, ModelSource | null>;
