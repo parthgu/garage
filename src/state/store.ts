@@ -11,6 +11,13 @@ import { stage } from "@/components/scene/stage";
  */
 export type Mode = "lineup" | "explore" | "inspect";
 
+/**
+ * loading - the loading screen is up: the first cars are being downloaded and made ready to draw
+ * leaving - everything is in place behind it, and it is on its way out
+ * done    - gone
+ */
+export type Intro = "loading" | "leaving" | "done";
+
 /** idle: not asked for yet, or still loading. missing: the model could not be loaded. */
 export type ModelStatus = "idle" | "ready" | "missing";
 
@@ -22,6 +29,7 @@ export interface ModelMeta {
 }
 
 interface GarageState {
+  intro: Intro;
   mode: Mode;
   /** index (in `cars`) of the car in the viewer, or the one that was there last */
   active: number;
@@ -39,7 +47,7 @@ interface GarageState {
   /** per car slug */
   status: Record<string, ModelStatus>;
   meta: Record<string, ModelMeta>;
-  /** the lineup rows on screen (first..last): models load around them, and the cars far from them are unloaded */
+  /** the lineup rows on screen (first..last; none until the page has been measured): models load around them, and the cars far from them are unloaded */
   rows: { first: number; last: number };
   reducedMotion: boolean;
   /** a car is on its way into the viewer or back to its row (the lineup doesn't scroll meanwhile) */
@@ -50,6 +58,9 @@ interface GarageState {
    * If its model is still loading, it opens when that has finished.
    */
   open: (index: number) => void;
+  /** the first cars are ready (or have taken too long): lift the loading screen, and open the car the address asked for */
+  reveal: () => void;
+  introDone: () => void;
   /** straight back to the lineup, from anywhere */
   close: () => void;
   setSpecs: (open: boolean) => void;
@@ -68,6 +79,7 @@ interface GarageState {
 const lineup = { mode: "lineup" as const, focus: null, hover: null, explode: 0, airflow: false, specs: false, pending: null };
 
 export const useGarage = create<GarageState>((set, get) => ({
+  intro: "loading",
   mode: "lineup",
   active: 0,
   pending: null,
@@ -78,7 +90,7 @@ export const useGarage = create<GarageState>((set, get) => ({
   specs: false,
   status: {},
   meta: {},
-  rows: { first: 0, last: 0 },
+  rows: { first: 0, last: -1 },
   reducedMotion: false,
   swooping: false,
 
@@ -86,8 +98,8 @@ export const useGarage = create<GarageState>((set, get) => ({
     const car = cars[index];
     if (!car || (get().mode !== "lineup" && index === get().active)) return;
     const status = get().status[car.slug] ?? "idle";
-    if (status === "missing" || !runtime.cars[index]) {
-      // not there (yet): keep the wish, and make sure this car's model is being loaded
+    if (status === "missing" || !runtime.cars[index] || get().intro === "loading") {
+      // not there (yet), or nobody could see it: keep the wish, and make sure this car's model is being loaded
       if (status !== "missing") set({ pending: index });
       return;
     }
@@ -98,6 +110,13 @@ export const useGarage = create<GarageState>((set, get) => ({
     if (get().mode !== "lineup") stage.explode = 0;
     set({ mode: "explore", active: index, pending: null, focus: null, hover: null, explode: 0, airflow: false, specs: false });
   },
+  reveal: () => {
+    if (get().intro !== "loading") return;
+    set({ intro: "leaving" });
+    const { pending } = get();
+    if (pending !== null) get().open(pending);
+  },
+  introDone: () => set({ intro: "done" }),
   close: () => set(lineup),
   inspect: (partId) => {
     if (get().mode === "lineup" || !infoForPart(partId)) return;
@@ -136,6 +155,17 @@ export const useGarage = create<GarageState>((set, get) => ({
     if (get().swooping !== swooping) set({ swooping });
   },
 }));
+
+/** how many rows beyond the screen a model is loaded ahead of time: it is usually there before its row scrolls in */
+export const LOAD_AHEAD = 1;
+
+/** How many rows a car's row is from the screen (0: on it). */
+export const rowsAway = (rows: GarageState["rows"], i: number) => (i < rows.first ? rows.first - i : i > rows.last ? i - rows.last : 0);
+
+/** The cars the loading screen waits for: the rows on screen, and the ones the first bit of scrolling brings in. */
+export function firstCars(rows: GarageState["rows"]) {
+  return rows.last < 0 ? [] : [...cars.keys()].filter((i) => rowsAway(rows, i) <= LOAD_AHEAD);
+}
 
 /** What the model of the car in the viewer says about itself. */
 export const useActiveMeta = () => useGarage((s) => s.meta[cars[s.active].slug]);

@@ -1,16 +1,15 @@
 "use client";
 
-import { Bvh, useGLTF } from "@react-three/drei";
+import { Bvh } from "@react-three/drei";
 import { type ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import gsap from "gsap";
-import { use, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type Group, MathUtils, type Object3D } from "three";
-import { getCar, infoForPart, modelDirFor } from "@/cars";
-import type { CarManifest } from "@/cars/types";
-import { useGarage } from "@/state/store";
-import { partTravel } from "./bindModel";
+import { getCar, infoForPart } from "@/cars";
+import type { CarManifest, ModelBinding } from "@/cars/types";
+import { rowsAway, useGarage } from "@/state/store";
+import { type BoundCar, partTravel } from "./bindModel";
 import { ContactShadow } from "./ContactShadow";
-import { bindOnce, holdModel, loadBinding, modelUrl } from "./loadModel";
 import { applyGhost } from "./ghost";
 import { type CarSlot, runtime } from "./runtime";
 import { stagingFor } from "./staging";
@@ -34,18 +33,12 @@ const partOf = (o: Object3D) => o.userData.partId as string | undefined;
  * treat world space as car space. In the lineup a car is just scenery; once it is
  * the car in the viewer, its parts take the pointer, explode and ghost.
  */
-export function Car({ car, index }: { car: CarManifest; index: number }) {
-  const dir = modelDirFor(car);
-  const binding = use(loadBinding(dir));
-  // Meshopt is decoded locally; Draco is off so nothing is fetched from a third-party CDN.
-  const gltf = useGLTF(modelUrl(dir, binding), false, true);
+export function Car({ car, index, bound, binding }: { car: CarManifest; index: number; bound: BoundCar; binding: ModelBinding }) {
   const invalidate = useThree((s) => s.invalidate);
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
-  const get = useThree((s) => s.get);
 
-  const bound = useMemo(() => bindOnce(gltf.scene, binding, car), [gltf, binding, car]);
   const group = useRef<Group>(null);
   const [slot, setSlot] = useState<CarSlot | null>(null);
   const applied = useRef(0);
@@ -57,33 +50,23 @@ export function Car({ car, index }: { car: CarManifest; index: number }) {
 
   // ---- arrive -------------------------------------------------------------------
   useEffect(() => {
-    const reducedMotion = useGarage.getState().reducedMotion;
-    const mine: CarSlot = { bound, group: group.current!, arrive: reducedMotion ? 0 : 1, nudge: 0, shadowVersion: 0 };
+    // A car that arrives in a row that is on screen slides in from its own edge. Any other is simply
+    // there: behind the loading screen, or in a row that has yet to scroll in.
+    const { reducedMotion, rows, intro } = useGarage.getState();
+    const seen = !reducedMotion && intro !== "loading" && rowsAway(rows, index) === 0;
+    const mine: CarSlot = { bound, group: group.current!, arrive: seen ? 1 : 0, nudge: 0, shadowVersion: 0 };
     runtime.cars[index] = mine;
-    holdModel(car.slug, modelUrl(dir, binding), bound);
     setSlot(mine);
     useGarage.getState().settle(car.slug, "ready", { standIn: !!binding.standIn, name: binding.name, credit: binding.credit ?? null });
-    // The lineup shows only the front of a car: the rest of it (rear lights, plate, the
-    // double-sided panels) is culled there, so its shaders would first be compiled
-    // mid-swoop, freezing everything on screen while the camera pulls back. Compile the
-    // whole car once it is at rest in its row (in parallel, where the browser can).
-    const precompile = () => {
-      const { gl, camera, scene } = get();
-      void gl.compileAsync(mine.bound.root, camera, scene);
-    };
-    // the car slides into its row from its own edge of the screen
-    const t = reducedMotion
-      ? null
-      : gsap.to(mine, { arrive: 0, duration: 1.25, ease: "expo.out", onUpdate: invalidate, onComplete: precompile });
-    if (!t) precompile();
+    const t = seen ? gsap.to(mine, { arrive: 0, duration: 1.25, ease: "expo.out", onUpdate: invalidate }) : null;
     invalidate();
     return () => {
       t?.kill();
       if (runtime.cars[index] === mine) runtime.cars[index] = null;
-      // unloaded (see Scene): the row waits for its car again
+      // unloaded (see ./Cars): the row waits for its car again
       useGarage.getState().settle(car.slug, "idle");
     };
-  }, [bound, binding, car, dir, index, invalidate, get]);
+  }, [bound, binding, car, index, invalidate]);
 
   // ---- warm up the "ghosted" shader variants so the first inspect doesn't hitch -----
   useEffect(() => {

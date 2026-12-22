@@ -2,6 +2,7 @@
 
 import { useFrame, useThree } from "@react-three/fiber";
 import { useRef } from "react";
+import { useGarage } from "@/state/store";
 import { runtime } from "./runtime";
 
 /**
@@ -11,7 +12,9 @@ import { runtime } from "./runtime";
  * being rendered back to back (a transition, an orbit, airflow) the average
  * frame time is watched: if it stays above ~22 ms the pixel ratio steps down
  * (to 1 at the lowest), and it only creeps back up after a long run of fast
- * frames. Isolated frames - the scene renders on demand - are ignored.
+ * frames. Isolated frames - the scene renders on demand - are ignored, and so are the
+ * ones around a model arriving: they are slow because of the loading, not the
+ * resolution, and must not cost the page its sharpness.
  */
 const WINDOW = 20; // frames per measurement
 const SLOW = 1 / 45;
@@ -20,7 +23,7 @@ const STEP = 0.25;
 
 export function AdaptiveResolution() {
   const setDpr = useThree((s) => s.setDpr);
-  const s = useRef({ dpr: 0, max: 0, time: 0, frames: 0, fastRuns: 0, settle: 0 });
+  const s = useRef({ dpr: 0, max: 0, time: 0, frames: 0, fastRuns: 0, settle: 0, cars: 0 });
 
   useFrame((state, dt) => {
     const m = s.current;
@@ -28,8 +31,14 @@ export function AdaptiveResolution() {
       m.max = Math.min(window.devicePixelRatio || 1, 2);
       m.dpr = state.viewport.dpr;
     }
-    // not part of a continuous run, or still loading / compiling shaders
-    if (dt > 0.1 || !runtime.cars.some(Boolean)) {
+    const loaded = runtime.cars.filter(Boolean).length;
+    if (loaded !== m.cars) {
+      m.cars = loaded;
+      m.time = m.frames = 0;
+      m.settle = 10;
+    }
+    // not part of a continuous run, or still loading
+    if (dt > 0.1 || loaded === 0 || useGarage.getState().intro !== "done") {
       m.time = m.frames = 0;
       return;
     }
